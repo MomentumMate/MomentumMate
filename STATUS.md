@@ -47,6 +47,7 @@ Kvar är uppföljning: månadsprövningen **30 november** – första under 2.0 
 | #81 | Överlevnadsbias nedre gräns: 44,0 → 36,4 %; bara S&P 500 31,7 → 17,5 |
 | #82 | 2.0 faller mindre i snabba nedgångar, mer i utdragna |
 | strat 2026-11-18 | A = 43,2 / 1,25 / 1,03 / −42,0. Gap, bredd, sektortak, omvänd volatilitet – alla faller på regeln. Ingen ändring. |
+| test3 2026-12-01 | T15 studsen efter kraftiga fall: sålda aktier studsar (+5 % på 1 mån, +10 % efter marknadsfall) men ersättarna går om från 3 mån och mest just efter kraftiga fall. Ingen fördröjningsregel. Ingen ändring. |
 | test3 2026-11-25 (3) | T13/T14 kombination: 2.0 blandad med Berkshire, S&P 500 eller defensiv lågvolatilitet – ingen blandning ger högre Sharpe; nedgång 7–9 pe grundare med Berkshire till priset av 8–14 pe CAGR. Ingen ändring. |
 | test3 2026-11-25 (2) | T12 riktkurser (USA 2015–2026): störst uppsida −3,2 pe på 6 mån, sämre än minst uppsida → varning i Price target; revideringar ~1 pe → 2027-testet stryks. Ingen ändring. |
 | test3 2026-11-25 | T11 rekylzonen som köpläge: zonen 0,5 pe sämre än toppen på 6 mån, 69 % bryter zonen inom 3 mån – klarar inte regeln. Ingen ändring. |

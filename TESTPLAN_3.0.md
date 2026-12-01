@@ -229,6 +229,23 @@ den sålda slår ersättaren i minst 55 % av fallen på både 1 och 3 mån; medi
 Samma villkor för KRAFTIGT + MARKNADSFALL ger en snävare T16-variant; med färre än 30 försäljningar redovisas den gruppen som indikation.
 Annars är frågan besvarad: studsen räcker inte för att vänta.
 
+### T15 utfall (Actions `test3.yml` #46641143362, gren `test3-bounce`, 2026-12-01; 235 försäljningar på SMA200 under tio år)
+
+Median, såld aktie / ersättare (såld − ersättare i pe; andel där den sålda var bäst):
+
+| Grupp | n | 1 mån | 3 mån | 6 mån | 12 mån |
+|---|---|---|---|---|---|
+| **KRAFTIGT** (−20 % eller mer) | 75 | +4,9 / +1,8 (+2,1; 54 %) | +7,2 / +5,4 (−4,5; 48 %) | +18,3 / +24,6 (−9,1; 38 %) | +16,0 / +64,9 (−42,8; 33 %) |
+| MÅTTLIGT (−10 till −20 %) | 84 | −0,2 / −3,0 (+2,5; 57 %) | +9,0 / +5,4 (−2,5; 48 %) | +5,5 / +18,6 (−9,6; 42 %) | +22,3 / +31,7 (−18,5; 42 %) |
+| ÖVRIGA | 76 | +3,4 / +2,6 (+1,5; 51 %) | +9,5 / +6,5 (+3,1; 55 %) | +7,3 / +6,7 (−3,8; 47 %) | +24,1 / +31,7 (−19,2; 39 %) |
+| **MARKNADSFALL** (universum −5 % eller mer) | 47 | +9,7 / +5,9 (+2,2; 60 %) | +7,7 / +12,3 (−8,6; 38 %) | +22,1 / +28,1 (−11,0; 34 %) | +27,8 / +64,9 (−54,8; 22 %) |
+| KRAFTIGT + MARKNADSFALL | 25 | +7,8 / +6,3 (−1,8; 48 %) | +7,2 / +13,6 (−21,2; 24 %) | +13,2 / +28,1 (−11,0; 24 %) | +27,8 / +71,6 (−68,3; 17 %) |
+
+**Klarar inte regeln** (KRAFTIGT: 1 mån +2,1 pe men 54 % < 55 %; 3 mån −4,5 pe; 6 mån −9,1 pe). Studsen finns – kraftigt fallna aktier stiger ca 5 % första månaden,
+efter marknadsfall ca 10 % – men ersättarna studsar också, och från tre månader är ersättarna klart bättre; skillnaden är *störst* just efter kraftiga fall och
+marknadsfall (12 mån: +16 mot +65 %). Efter en bred nedgång köper modellen de aktier som leder nästa uppgång. En fördröjningsregel (T16) testas inte.
+Den ensidiga studsen på en månad (ca 2 pe, strax över hälften av fallen) är för liten och för osäker att bygga en regel på.
+
 ## Utfall – körda 2026-11-23 (Actions `test3.yml` #45177208027, grenarna `test3-after`, `test3-pullback`, `test3-sectorsale`)
 
 **Slutsats: ingen ändring av modell 2.0.** T6 stryks enligt T5, T7 faller på beslutsregeln, T8 har för få signaler för att avgöras.

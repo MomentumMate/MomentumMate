@@ -150,6 +150,7 @@ Innehav med mindre än tolv kalendermånaders historik kan inte prövas (saknar 
 | Jämna/lugna trender som avgörare (R², lägst volatilitet, tak 100 + R²) | T10 2026-11-23 | CAGR 22–26 mot 42,8 %, Sharpe inte högre – branta trender är avkastningskällan |
 | Rekylzonen (Fibonacci 61,8–78,6 %) som köpläge | T11 2026-11-25 (händelsestudie) | 6 mån median −2,6 pe mot universum, 0,5 pe sämre än köp nära toppen, sämre i båda halvorna; 69 % bryter zonen inom 3 mån |
 | Riktkursens uppsida (Price target) och revideringar som köpsignal | T12 2026-11-25 (händelsestudie, USA 2015–2026) | störst uppsida −3,2 pe på 6 mån (median), sämre än minst uppsida; höjda riktkurser bara ~1 pe bättre än sänkta |
+| Vänta med försäljningen efter kraftigt fall (studsen) | T15 2026-12-01 (diagnos, 235 försäljningar) | sålda efter −20 % på en månad: +2 pe mot ersättaren på 1 mån (54 %), −4,5 pe på 3 mån, −9 pe på 6, −43 pe på 12; ännu sämre efter marknadsfall – ingen fördröjningsregel |
 
 ## 12. Information som visas men inte styr
 
