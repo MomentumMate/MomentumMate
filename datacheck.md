@@ -1,4 +1,4 @@
-# Datakontroll 2026-12-01T10:26:43Z – WARN
+# Datakontroll 2026-12-01T10:31:11Z – WARN
 
 
 | Marknad | Aktier | Senaste stängning | Tysta | Flaggade |
