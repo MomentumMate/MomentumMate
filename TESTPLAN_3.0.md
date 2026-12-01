@@ -207,6 +207,28 @@ i sig: 6,4 % per år och −42,5 % i covid – låg volatilitet utan lönsamhets
 i backtestet, men den siffran bär överlevnadsbias (räkna med hälften, SPEC § 14) och perioden gynnade momentum. **Modell 2.0 och allokeringsvyn oförändrade;**
 hur stor del av kapitalet som ligger i strategin förblir ägarens beslut (SPEC § 15). En riktig kvalitets-/värdestrategi återstår otestad (kräver bokslutshistorik).
 
+## T15 Studsen efter kraftiga fall (ägarbeslut 2026-12-01, regel skriven före körning)
+
+Ägarens iakttagelse vid månadsprövningen 30 nov: aktier som fallit kraftigt och snabbt (MU −26 %, NVDA −29 %, MRVL −34 % på en månad) säljs på SMA200-regeln
+"på botten", och den snabba studsen missas. T5 mätte alla försäljningar ihop (såld − ersättare: +0,6 pe på 1 mån, −0,2 på 3, −8,9 på 6, −21,7 på 12).
+T15 delar upp samma försäljningar (diagnos, `--strat bounce`; ändrar inget):
+
+| Grupp | Definition (känd på försäljningsdagen) |
+|---|---|
+| **KRAFTIGT** | aktien föll minst 20 % de senaste 21 handelsdagarna |
+| MÅTTLIGT | föll 10–20 % |
+| ÖVRIGA | föll mindre än 10 % |
+| **MARKNADSFALL** | universumets likaviktade snitt föll minst 5 % samma 21 dagar |
+| KRAFTIGT + MARKNADSFALL | båda |
+
+Mått per grupp: den sålda aktiens avkastning 1/3/6/12 mån efter försäljningen (T+1), ersättarens, skillnaden (median, medel), andel där den sålda slog ersättaren.
+
+**Beslutsregel** – en fördröjningsregel ("vänta en månad med försäljningen när aktien fallit minst 20 % senaste månaden", T16, prövas då som strategikörning
+mot TESTPLAN_2.0 § 9) testas bara om gruppen KRAFTIGT uppfyller ALLA: minst 30 försäljningar; median såld − ersättare > 0 på både 1 och 3 mån;
+den sålda slår ersättaren i minst 55 % av fallen på både 1 och 3 mån; median såld − ersättare på 6 mån inte sämre än −5 pe.
+Samma villkor för KRAFTIGT + MARKNADSFALL ger en snävare T16-variant; med färre än 30 försäljningar redovisas den gruppen som indikation.
+Annars är frågan besvarad: studsen räcker inte för att vänta.
+
 ## Utfall – körda 2026-11-23 (Actions `test3.yml` #45177208027, grenarna `test3-after`, `test3-pullback`, `test3-sectorsale`)
 
 **Slutsats: ingen ändring av modell 2.0.** T6 stryks enligt T5, T7 faller på beslutsregeln, T8 har för få signaler för att avgöras.
