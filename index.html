@@ -432,7 +432,7 @@ function dataStatusHTML(){
   return`<div class="stat ${g?"BAD":"WAIT"}" style="margin:0 0 8px;font-size:11.5px"><b>${g?"⛔ DATAPROBLEM":"✅ Datakontroll "+dhm(DC.updated)}</b> ${g?esc(g):row}${DC.own_flagged&&DC.own_flagged.length?"<br>Egna innehav flaggade: "+DC.own_flagged.map(esc).join(", "):""}${DC.gone&&DC.gone.length?"<br>Borta ur listorna sedan i går: "+DC.gone.length:""}${g?(scanGate()?runLink("scan.yml","<br>Starta skanningen nu ›"):runLink("datacheck.yml","<br>Kör datakontrollen nu ›")):""}</div>`}
 
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-01-a";
+const APPV="2026-12-01-b";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -959,7 +959,7 @@ function act(a,d){
     case"psel":P.cur=d.id;save();location.hash="#/portfolio/"+d.id;break;
     case"tab":Ui.mtab=d.v;route(true);break;
     case"more":Ui.shown[d.k]=(Ui.shown[d.k]||40)+40;route(true);break;
-    case"news":Ui.news=d.v;route(true);break;
+    case"news":Ui.news=d.v;if(/^#\/news\/./.test(location.hash)){history.replaceState(null,"","#/news")}route(true);break;   // 2026-12-01: kom man in via en enskild nyhet (#/news/<id>) nollställdes filtret till Alla vid varje val
     case"dpick":{const on=dayPick()===d.t;setPick(on?null:d.t);toast(on?"Borttagen":"★ Vald som din aktie idag");route(true);break}
     case"mopen":$("#mb").classList.remove("on");mateSheet();break;
     case"matetab":Ui.mateTab=d.v;closeSheet();setTimeout(mateSheet,260);break;
