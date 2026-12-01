@@ -1,11 +1,11 @@
-# Datakontroll 2026-11-28T12:14:29Z – WARN
+# Datakontroll 2026-12-01T10:26:43Z – WARN
 
 
 | Marknad | Aktier | Senaste stängning | Tysta | Flaggade |
 |---|---|---|---|---|
-| Norden | 201 | 2026-11-27 | 0 | 0 |
-| USA | 1595 | 2026-11-27 | 8 | 13 |
-| Europa | 497 | 2026-11-27 | 3 | 3 |
+| Norden | 201 | 2026-11-30 | 0 | 0 |
+| USA | 1595 | 2026-11-30 | 8 | 13 |
+| Europa | 497 | 2026-11-30 | 3 | 3 |
 
 **Flaggade aktier (16):**
 - 1COV.DE: tyst sedan 2026-11-11
