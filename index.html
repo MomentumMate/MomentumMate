@@ -111,7 +111,7 @@ h4[data-i]{cursor:pointer}
 .cv .lay{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
 .cv .lay .chip{font-size:11px;padding:4px 9px}
 .cv .lay .chip.off{opacity:.45}
-.chip.dis{opacity:.18;pointer-events:none}
+.chip.dis{opacity:.3}
 .cv svg{width:100%;display:block;touch-action:pinch-zoom;background:#0f0c08;border-radius:14px;border:1px solid var(--bd)}
 .cv .cpath{stroke-dasharray:4000;stroke-dashoffset:4000;animation:cdraw 1.1s ease-out forwards}
 @keyframes cdraw{to{stroke-dashoffset:0}}
@@ -432,7 +432,7 @@ function dataStatusHTML(){
   return`<div class="stat ${g?"BAD":"WAIT"}" style="margin:0 0 8px;font-size:11.5px"><b>${g?"⛔ DATAPROBLEM":"✅ Datakontroll "+dhm(DC.updated)}</b> ${g?esc(g):row}${DC.own_flagged&&DC.own_flagged.length?"<br>Egna innehav flaggade: "+DC.own_flagged.map(esc).join(", "):""}${DC.gone&&DC.gone.length?"<br>Borta ur listorna sedan i går: "+DC.gone.length:""}${g?(scanGate()?runLink("scan.yml","<br>Starta skanningen nu ›"):runLink("datacheck.yml","<br>Kör datakontrollen nu ›")):""}</div>`}
 
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-11-25-g";
+const APPV="2026-12-01-a";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -987,8 +987,8 @@ function act(a,d){
     case"sigsheet":sigSheet();break;
     case"cvrng":CV.rng=d.r;chartView(CV.t,d.r);break;
     case"cvr":cvState(d.t).rng=d.r;fillCharts();break;
-    case"cvl":{const st=cvState(d.t);st.lay[d.k]=!st.lay[d.k];fillCharts();break}
-    case"cvlay":CV.lay[d.k]=!CV.lay[d.k];chartView(CV.t);break;
+    case"cvl":{const st=cvState(d.t);if(d.k==="sma"&&(st.rng==="1d"||st.rng==="1w")){toast("SMA 50/200 räknas på dagskurser och visas i intervallen 1M och längre.");break}st.lay[d.k]=!st.lay[d.k];fillCharts();break}
+    case"cvlay":if(d.k==="sma"&&(CV.rng==="1d"||CV.rng==="1w")){toast("SMA 50/200 räknas på dagskurser och visas i intervallen 1M och längre.");break}CV.lay[d.k]=!CV.lay[d.k];chartView(CV.t);break;
     case"cash":cashSheet(d.pid);break;
     case"rebdone":{const p=getP(d.pid);if(p&&p.reb){p.reb.last=todayISO();save();route(true);toast("Ombalansering noterad")}break}
     case"proprefresh":{const p=getP(d.pid);if(!p)break;Ui.pcol[d.pid]=false;try{localStorage.setItem("mm_pcol",JSON.stringify(Ui.pcol))}catch(e){}refreshAll(d.pid,p.cashHint||0,!!p.cashIncl);break}
@@ -2253,7 +2253,7 @@ function cvSvg(s,h,rng,lay,R){
   const pmn=Math.min(...vals),pmx=Math.max(...vals),pad=Math.max((pmx-pmn)*0.6,pmx*0.015),near=v=>v>=pmn-pad&&v<=pmx+pad;
   vals=vals.concat(lv.map(z=>z.lvl).filter(near));
   const FZ=lay.fz&&s.fz?s.fz:null;if(FZ)vals=vals.concat([FZ.z618,FZ.z786].filter(near));
-  if(tp)vals=vals.concat([tp.stop,tp.t1].filter(near));
+  if(tp)vals=vals.concat([tp.stop,tp.t1,tp.entry,tp.eLo,tp.eHi].filter(v=>typeof v==="number"&&near(v)));
   const mn=Math.min(...vals),mx=Math.max(...vals),sp=(mx-mn)||1;
   const sw=rng==="1d"&&r.t&&r.t.length===n?sessionWin(r.t[n-1],s.t):null;
   const XS=sw?r.t.map(ts=>6+Math.max(0,Math.min(1,(ts-sw.open)/(sw.close-sw.open)))*(W-12)):null;
@@ -2272,9 +2272,16 @@ function cvSvg(s,h,rng,lay,R){
   if(FZ){const a=Math.min(mx,FZ.z618),b=Math.max(mn,FZ.z786);if(a>b){g+=`<rect class="cfade" x="6" y="${Y(a)}" width="${W-12}" height="${Math.max(2,Y(b)-Y(a))}" fill="#2b8fa3" opacity=".28"/><text class="cfade" x="${W-9}" y="${Y(a)+10}" fill="#6fd0e0" font-size="8.5" text-anchor="end" font-weight="600">Rekylzon ${f(FZ.z618,0)}–${f(FZ.z786,0)}</text>`;
     if(FZ.z786>=mn)g+=`<line class="cfade" x1="6" x2="${W-6}" y1="${Y(FZ.z786)}" y2="${Y(FZ.z786)}" stroke="#6fd0e0" stroke-width="1" stroke-dasharray="4 3"/><text class="cfade" x="9" y="${Y(FZ.z786)+10}" fill="#6fd0e0" font-size="8">bruten under</text>`}}
   // handelsplan
-  if(tp){const L=(v,col,lbl)=>{if(v<mn||v>mx)return"";const y=Y(v);return`<line class="cfade" x1="6" x2="${W-6}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="1.2" stroke-dasharray="2 3"/><text class="cfade" x="${W-9}" y="${y+9}" fill="${col}" font-size="8.5" text-anchor="end" font-weight="600">${lbl} ${f(v,2)}</text>`};
-    g+=L(tp.stop,"#e2a07a","Stopp")+L(tp.t1,"#f0d070","Mål 1");
-    if(tp.eLo>=mn&&tp.eHi<=mx)g+=`<rect class="cfade" x="6" y="${Y(tp.eHi)}" width="${W-12}" height="${Math.max(2,Y(tp.eLo)-Y(tp.eHi))}" fill="#9ad4a0" opacity=".18"/><text class="cfade" x="${W-9}" y="${Y(tp.eHi)-3}" fill="#9ad4a0" font-size="8.5" text-anchor="end">Köpzon</text>`}
+  // Handelsplan (2026-12-01): nivåer utanför grafens kursintervall visas som kantmarkering (▲ över / ▼ under) i stället för att försvinna;
+  // köpzonen ritas så långt den ryms; inträdesnivån ritas som egen linje.
+  if(tp){let up=0,dn=0;const L=(v,col,lbl)=>{if(typeof v!=="number")return"";
+      if(v>mx)return`<text class="cfade" x="9" y="${pt+10+11*up++}" fill="${col}" font-size="8.5" font-weight="600">▲ ${lbl} ${f(v,2)} (över grafen)</text>`;
+      if(v<mn)return`<text class="cfade" x="9" y="${Hp-4-11*dn++}" fill="${col}" font-size="8.5" font-weight="600">▼ ${lbl} ${f(v,2)} (under grafen)</text>`;
+      const y=Y(v);return`<line class="cfade" x1="6" x2="${W-6}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="1.2" stroke-dasharray="2 3"/><text class="cfade" x="${W-9}" y="${y+9}" fill="${col}" font-size="8.5" text-anchor="end" font-weight="600">${lbl} ${f(v,2)}</text>`};
+    g+=L(tp.t1,"#f0d070","Mål 1")+(tp.entry>tp.eHi*1.001?L(tp.entry,"#9ad4a0","Inträde över"):"")+L(tp.stop,"#e2a07a","Stopp");
+    const za=Math.min(mx,tp.eHi),zb=Math.max(mn,tp.eLo);
+    if(za>zb)g+=`<rect class="cfade" x="6" y="${Y(za)}" width="${W-12}" height="${Math.max(2,Y(zb)-Y(za))}" fill="#9ad4a0" opacity=".18"/><text class="cfade" x="9" y="${Y(za)+10}" fill="#9ad4a0" font-size="8.5">Köpzon ${f(tp.eLo,2)}–${f(tp.eHi,2)}</text>`;
+    else g+=L(tp.eHi<mn?tp.eHi:tp.eLo,"#9ad4a0","Köpzon")}
   // SMA
   if(lay.sma&&daily){const base=h["2y"].p,s50=smaSeries(base,50).slice(off),s200=smaSeries(base,200).slice(off);
     const path=(arr,col)=>{let d="",st=false;arr.forEach((v,i)=>{if(v==null||v<mn||v>mx){st=false;return}d+=(st?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)+" ";st=true});return d?`<path class="cfade" d="${d}" fill="none" stroke="${col}" stroke-width="1.2" opacity=".85"/>`:""};
