@@ -1111,6 +1111,12 @@ def after_sale(close, vol, cfg_a):
             if rep: dsel = di; break
         r = {"datum": str(d_.date()), "ticker": t_, "orsak": why, "hållen_d": int(held), "bredd": round(float(br.iat[i]), 2),
              "återköpt_3m": any(0 < q - i <= 63 for q in buy_pos.get(t_, []))}
+        if i >= 21:   # T15: fallet månaden före försäljningen (känt på försäljningsdagen)
+            a0, a1 = pxf.iat[i - 21, col[t_]], pxf.iat[i, col[t_]]
+            r["fall21"] = float(a1 / a0 - 1) if (a0 == a0 and a1 == a1 and a0 > 0) else None
+            um = (pxf.iloc[i] / pxf.iloc[i - 21] - 1); um = um[(um > -0.95) & (um < 10)]
+            r["marknad21"] = float(um.mean()) if len(um) else None
+        else: r["fall21"] = r["marknad21"] = None
         for h in H:
             sv = fwd(t_, i, h)
             rv = [x for x in (fwd(b, i + dsel, h) for b in rep) if x is not None]
@@ -1148,6 +1154,25 @@ def after_sale(close, vol, cfg_a):
     trig = bool(a_.get("63d") and a_.get("126d") and a_["63d"]["diff_median_pe"] > 0 and a_["126d"]["diff_median_pe"] > 0 and a_["återköpt_3m_%"] > 25)
     print(f"   => T6 {'KÖRS' if trig else 'STRYKS'} (3 mån {a_.get('63d', {}).get('diff_median_pe')} pe, 6 mån {a_.get('126d', {}).get('diff_median_pe')} pe, återköpta {a_['återköpt_3m_%']} %)")
     res["per_år"] = per_year; res["t6_körs"] = trig; res["rader"] = rows
+    # ---- T15 (TESTPLAN_3.0, 2026-12-01): studsen efter kraftiga fall
+    print(f"\n########## T15 Studsen efter kraftiga fall – försäljningar på SMA200 uppdelade efter fallet månaden före ##########")
+    sm = [r for r in rows if r["orsak"] == "under SMA200" and r.get("fall21") is not None]
+    G = {"KRAFTIGT (aktien −20 % eller mer på 21 d)": [r for r in sm if r["fall21"] <= -0.20],
+         "MÅTTLIGT (−10 till −20 %)": [r for r in sm if -0.20 < r["fall21"] <= -0.10],
+         "ÖVRIGA (mindre än −10 %)": [r for r in sm if r["fall21"] > -0.10],
+         "MARKNADSFALL (universum −5 % eller mer på 21 d)": [r for r in sm if (r.get("marknad21") or 0) <= -0.05],
+         "KRAFTIGT + MARKNADSFALL": [r for r in sm if r["fall21"] <= -0.20 and (r.get("marknad21") or 0) <= -0.05]}
+    T15 = {k: summ(v, k) for k, v in G.items()}
+    def ok(o):
+        try:
+            return bool(o["n"] >= 30 and o["21d"]["diff_median_pe"] > 0 and o["63d"]["diff_median_pe"] > 0 and o["21d"]["andel_såld_bättre_%"] >= 55
+                        and o["63d"]["andel_såld_bättre_%"] >= 55 and o["126d"]["diff_median_pe"] >= -5)
+        except Exception: return False
+    k1, k2 = "KRAFTIGT (aktien −20 % eller mer på 21 d)", "KRAFTIGT + MARKNADSFALL"
+    v1, v2 = ok(T15[k1]), ok(T15[k2])
+    print(f"\n   Regel (skriven före körning): n ≥ 30, såld − ersättare > 0 på 1 och 3 mån, såld bättre i ≥ 55 % på 1 och 3 mån, 6 mån inte sämre än −5 pe.")
+    print(f"   => KRAFTIGT: {'KLARAR – T16 fördröjningsregel testas' if v1 else 'klarar inte'} · KRAFTIGT + MARKNADSFALL: {'KLARAR' if v2 else 'klarar inte'}{' (indikation, n < 30)' if T15[k2]['n'] < 30 else ''}")
+    res["T15"] = dict(T15, regel={"kraftigt": v1, "kraftigt_marknadsfall": v2})
     return res, trig, e
 
 def sector_sale(close, vol, eqA, thr_list=(0.20, 0.25, 0.30), holds=(126, 252), stops=(None, 0.25), modes=("abs", "rel")):
@@ -1548,7 +1573,7 @@ def main():
     ap.add_argument("--fulln", action="store_true", help="antal innehav i fullt läge under 2.0: 15/20/25/30 vid 10 Mkr och 600 tkr, dubbla kostnader, förskjutet kvartal")
     ap.add_argument("--survive", action="store_true", help="överlevnadsbias: S&P 500-medlemmar som kandidater först från sitt inträdesdatum (Wikipedia)")
     ap.add_argument("--parity", action="store_true", help="paritet backtest↔app: köp vid månadsslut, 12-1 i kalendermånader, appens överhettningsformel")
-    ap.add_argument("--strat", default="", help="strategitester 2026-11-18 (TESTPLAN § 9): gap | breadth | sector | invvol | all; 3.0 (2026-11-23): after | smabuf | pullback | sectorsale | t3; 2026-11-25: fibzone (T11), ptarget (T12), combo (T13/T14)")
+    ap.add_argument("--strat", default="", help="strategitester 2026-11-18 (TESTPLAN § 9): gap | breadth | sector | invvol | all; 3.0 (2026-11-23): after | smabuf | pullback | sectorsale | t3; 2026-11-25: fibzone (T11), ptarget (T12), combo (T13/T14); 2026-12-01: bounce (T15)")
     a = ap.parse_args()
 
     if a.universe:
@@ -1720,6 +1745,10 @@ def main():
         if which == "fibzone":
             res = fib_study(close)
             with open(a.out, "w", encoding="utf-8") as f: json.dump({"skapad": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "test": "T11 rekylzon", "aktier": int(close.shape[1]), "resultat": res}, f, ensure_ascii=False, indent=1)
+            print(f"\nSkrev {a.out}"); return
+        if which == "bounce":
+            T5, _, _ = after_sale(close, vol, M2)
+            with open(a.out, "w", encoding="utf-8") as f: json.dump({"skapad": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "test": "T15 studs", "resultat": {k: v for k, v in T5.items() if k != "rader"}}, f, ensure_ascii=False, indent=1)
             print(f"\nSkrev {a.out}"); return
         if which in ("after", "t3"):
             T5, trig, _ = after_sale(close, vol, M2)
