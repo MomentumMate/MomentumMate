@@ -1,11 +1,11 @@
-# Datakontroll 2026-12-01T10:31:11Z – WARN
+# Datakontroll 2026-12-02T00:12:23Z – WARN
 
 
 | Marknad | Aktier | Senaste stängning | Tysta | Flaggade |
 |---|---|---|---|---|
-| Norden | 201 | 2026-11-30 | 0 | 0 |
-| USA | 1595 | 2026-11-30 | 8 | 13 |
-| Europa | 497 | 2026-11-30 | 3 | 3 |
+| Norden | 201 | 2026-12-01 | 0 | 0 |
+| USA | 1595 | 2026-12-01 | 9 | 13 |
+| Europa | 497 | 2026-12-01 | 3 | 3 |
 
 **Flaggade aktier (16):**
 - 1COV.DE: tyst sedan 2026-11-11
@@ -15,7 +15,7 @@
 - ITGR: tyst sedan 2026-11-16
 - LQDA: dagsrörelse -57 % den 2026-09-30
 - LXP: tyst sedan 2026-10-30
-- PCRX: dagsrörelse -99 % den 2026-11-12
+- PCRX: tyst sedan 2026-11-11
 - QRVO: tyst sedan 2026-10-02
 - RAMP: tyst sedan 2026-10-30
 - REC.MI: tyst sedan 2026-11-24
