@@ -1,17 +1,18 @@
-# Datakontroll 2026-12-02T00:12:23Z – WARN
+# Datakontroll 2026-12-03T02:59:56Z – WARN
 
 
 | Marknad | Aktier | Senaste stängning | Tysta | Flaggade |
 |---|---|---|---|---|
-| Norden | 201 | 2026-12-01 | 0 | 0 |
-| USA | 1595 | 2026-12-01 | 9 | 13 |
-| Europa | 497 | 2026-12-01 | 3 | 3 |
+| Norden | 201 | 2026-12-02 | 0 | 0 |
+| USA | 1595 | 2026-12-02 | 10 | 14 |
+| Europa | 497 | 2026-12-02 | 2 | 3 |
 
-**Flaggade aktier (16):**
+**Flaggade aktier (17):**
 - 1COV.DE: tyst sedan 2026-11-11
 - ACA: tyst sedan 2026-10-22
 - BLFS: tyst sedan 2026-10-05
-- INDV: tyst sedan 2026-11-05
+- DV: tyst sedan 2026-11-27
+- INDV: tyst sedan 2026-11-02
 - ITGR: tyst sedan 2026-11-16
 - LQDA: dagsrörelse -57 % den 2026-09-30
 - LXP: tyst sedan 2026-10-30
@@ -19,7 +20,7 @@
 - QRVO: tyst sedan 2026-10-02
 - RAMP: tyst sedan 2026-10-30
 - REC.MI: tyst sedan 2026-11-24
-- SDR.L: tyst sedan 2026-10-01
+- SDR.L: ingen kursdata (tom serie)
 - SSNLF: nollvolym 5 dagar; stillastående 10 dagar
 - TCBI: tyst sedan 2026-11-09
 - TOELY: ingen kursdata (tom serie)

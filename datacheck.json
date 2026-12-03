@@ -1,30 +1,30 @@
 {
-"updated": "2026-12-02T00:12:23Z",
+"updated": "2026-12-03T02:59:56Z",
 "status": "warn",
 "red": [],
 "markets": {
 "Norden": {
 "antal": 201,
-"senaste": "2026-12-01",
+"senaste": "2026-12-02",
 "tysta": 0,
 "flaggade": 0
 },
 "USA": {
 "antal": 1595,
-"senaste": "2026-12-01",
-"tysta": 9,
-"flaggade": 13
+"senaste": "2026-12-02",
+"tysta": 10,
+"flaggade": 14
 },
 "Europa": {
 "antal": 497,
-"senaste": "2026-12-01",
-"tysta": 3,
+"senaste": "2026-12-02",
+"tysta": 2,
 "flaggade": 3
 }
 },
 "n": 2293,
 "silent": 12,
-"flagged": 16,
+"flagged": 17,
 "gone": [],
 "own_flagged": [],
 "issues": {
@@ -37,8 +37,11 @@
 "BLFS": [
 "tyst sedan 2026-10-05"
 ],
+"DV": [
+"tyst sedan 2026-11-27"
+],
 "INDV": [
-"tyst sedan 2026-11-05"
+"tyst sedan 2026-11-02"
 ],
 "ITGR": [
 "tyst sedan 2026-11-16"
@@ -62,7 +65,7 @@
 "tyst sedan 2026-11-24"
 ],
 "SDR.L": [
-"tyst sedan 2026-10-01"
+"ingen kursdata (tom serie)"
 ],
 "SSNLF": [
 "nollvolym 5 dagar",
@@ -83,20 +86,20 @@
 "Norden": {
 "har": 202,
 "antal": 203,
-"kalla": "2026-12-01",
-"skanning": "2026-12-01T22:39Z"
+"kalla": "2026-12-02",
+"skanning": "2026-12-02T22:56Z"
 },
 "USA": {
-"har": 1584,
+"har": 1581,
 "antal": 1598,
-"kalla": "2026-12-01",
-"skanning": "2026-12-01T22:39Z"
+"kalla": "2026-12-02",
+"skanning": "2026-12-02T22:56Z"
 },
 "Europa": {
 "har": 494,
 "antal": 497,
-"kalla": "2026-12-01",
-"skanning": "2026-12-01T22:39Z"
+"kalla": "2026-12-02",
+"skanning": "2026-12-02T22:56Z"
 }
 },
 "sources": {
