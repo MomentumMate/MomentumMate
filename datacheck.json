@@ -1,35 +1,34 @@
 {
-"updated": "2026-12-08T14:51:32Z",
-"status": "warn",
-"red": [],
+"updated": "2026-12-09T17:16:14Z",
+"status": "red",
+"red": [
+"skanningen saknar senaste stängningen: Europa 42/497 har 2026-12-09"
+],
 "markets": {
 "Norden": {
 "antal": 201,
-"senaste": "2026-12-07",
+"senaste": "2026-12-08",
 "tysta": 0,
 "flaggade": 0
 },
 "USA": {
-"antal": 1594,
-"senaste": "2026-12-07",
+"antal": 1595,
+"senaste": "2026-12-08",
 "tysta": 8,
-"flaggade": 13
+"flaggade": 12
 },
 "Europa": {
 "antal": 497,
-"senaste": "2026-12-07",
+"senaste": "2026-12-09",
 "tysta": 2,
-"flaggade": 3
+"flaggade": 4
 }
 },
-"n": 2292,
+"n": 2293,
 "silent": 10,
 "flagged": 16,
 "gone": [
-"AES",
-"TCBI",
-"TECH",
-"VAL"
+"BLFS"
 ],
 "own_flagged": [],
 "issues": {
@@ -39,7 +38,7 @@
 "ACA": [
 "tyst sedan 2026-10-22"
 ],
-"BLFS": [
+"CPR.MI": [
 "ingen kursdata (tom serie)"
 ],
 "DV": [
@@ -88,20 +87,20 @@
 "Norden": {
 "har": 203,
 "antal": 203,
-"kalla": "2026-12-07",
-"skanning": "2026-12-08T13:50Z"
+"kalla": "2026-12-08",
+"skanning": "2026-12-09T15:39Z"
 },
 "USA": {
-"har": 1585,
-"antal": 1597,
-"kalla": "2026-12-07",
-"skanning": "2026-12-08T13:50Z"
+"har": 1586,
+"antal": 1598,
+"kalla": "2026-12-08",
+"skanning": "2026-12-09T15:39Z"
 },
 "Europa": {
-"har": 494,
+"har": 42,
 "antal": 497,
-"kalla": "2026-12-07",
-"skanning": "2026-12-08T13:50Z"
+"kalla": "2026-12-09",
+"skanning": "2026-12-09T15:39Z"
 }
 },
 "sources": {
@@ -120,7 +119,7 @@
 "IBEX": 20,
 "MIB": 20,
 "SP400": 399,
-"SP600": 601,
+"SP600": 602,
 "STOXX600": 590,
 "ADR": 84,
 "SMSN": 2
@@ -447,7 +446,6 @@
 "BKU",
 "BKW.SW",
 "BL",
-"BLFS",
 "BLK",
 "BLKB",
 "BLND.L",
@@ -955,6 +953,7 @@
 "FRES.L",
 "FRO.OL",
 "FRPT",
+"FRSH",
 "FRT",
 "FSKRS.HE",
 "FSLR",
@@ -1883,6 +1882,7 @@
 "RUI.PA",
 "RUN",
 "RUSHA",
+"RUSHB",
 "RVRC.ST",
 "RVTY",
 "RWE.DE",
