@@ -1,19 +1,15 @@
-# Datakontroll 2026-12-09T17:16:14Z – RED
+# Datakontroll 2026-12-10T03:44:09Z – WARN
 
-- **RÖTT:** skanningen saknar senaste stängningen: Europa 42/497 har 2026-12-09
 
 | Marknad | Aktier | Senaste stängning | Tysta | Flaggade |
 |---|---|---|---|---|
-| Norden | 201 | 2026-12-08 | 0 | 0 |
-| USA | 1595 | 2026-12-08 | 8 | 12 |
-| Europa | 497 | 2026-12-09 | 2 | 4 |
+| Norden | 201 | 2026-12-09 | 0 | 0 |
+| USA | 1595 | 2026-12-09 | 8 | 12 |
+| Europa | 497 | 2026-12-09 | 2 | 3 |
 
-**Borta sedan i går (1):** BLFS
-
-**Flaggade aktier (16):**
+**Flaggade aktier (15):**
 - 1COV.DE: tyst sedan 2026-11-11
 - ACA: tyst sedan 2026-10-22
-- CPR.MI: ingen kursdata (tom serie)
 - DV: tyst sedan 2026-11-27
 - HZO: tyst sedan 2026-11-30
 - INDV: tyst sedan 2026-11-02

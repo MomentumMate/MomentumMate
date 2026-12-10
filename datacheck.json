@@ -1,19 +1,17 @@
 {
-"updated": "2026-12-09T17:16:14Z",
-"status": "red",
-"red": [
-"skanningen saknar senaste stängningen: Europa 42/497 har 2026-12-09"
-],
+"updated": "2026-12-10T03:44:09Z",
+"status": "warn",
+"red": [],
 "markets": {
 "Norden": {
 "antal": 201,
-"senaste": "2026-12-08",
+"senaste": "2026-12-09",
 "tysta": 0,
 "flaggade": 0
 },
 "USA": {
 "antal": 1595,
-"senaste": "2026-12-08",
+"senaste": "2026-12-09",
 "tysta": 8,
 "flaggade": 12
 },
@@ -21,15 +19,13 @@
 "antal": 497,
 "senaste": "2026-12-09",
 "tysta": 2,
-"flaggade": 4
+"flaggade": 3
 }
 },
 "n": 2293,
 "silent": 10,
-"flagged": 16,
-"gone": [
-"BLFS"
-],
+"flagged": 15,
+"gone": [],
 "own_flagged": [],
 "issues": {
 "1COV.DE": [
@@ -37,9 +33,6 @@
 ],
 "ACA": [
 "tyst sedan 2026-10-22"
-],
-"CPR.MI": [
-"ingen kursdata (tom serie)"
 ],
 "DV": [
 "tyst sedan 2026-11-27"
@@ -85,22 +78,22 @@
 "xcheck": [],
 "scan": {
 "Norden": {
-"har": 203,
+"har": 202,
 "antal": 203,
-"kalla": "2026-12-08",
-"skanning": "2026-12-09T15:39Z"
+"kalla": "2026-12-09",
+"skanning": "2026-12-10T03:39Z"
 },
 "USA": {
-"har": 1586,
+"har": 1587,
 "antal": 1598,
-"kalla": "2026-12-08",
-"skanning": "2026-12-09T15:39Z"
+"kalla": "2026-12-09",
+"skanning": "2026-12-10T03:39Z"
 },
 "Europa": {
-"har": 42,
-"antal": 497,
+"har": 452,
+"antal": 496,
 "kalla": "2026-12-09",
-"skanning": "2026-12-09T15:39Z"
+"skanning": "2026-12-10T03:39Z"
 }
 },
 "sources": {
