@@ -1,23 +1,23 @@
 {
-"updated": "2026-12-11T09:37:20Z",
+"updated": "2026-12-12T00:27:29Z",
 "status": "warn",
 "red": [],
 "markets": {
 "Norden": {
 "antal": 201,
-"senaste": "2026-12-10",
+"senaste": "2026-12-11",
 "tysta": 0,
 "flaggade": 0
 },
 "USA": {
 "antal": 1595,
-"senaste": "2026-12-10",
+"senaste": "2026-12-11",
 "tysta": 8,
 "flaggade": 12
 },
 "Europa": {
 "antal": 497,
-"senaste": "2026-12-10",
+"senaste": "2026-12-11",
 "tysta": 2,
 "flaggade": 3
 }
@@ -78,22 +78,22 @@
 "xcheck": [],
 "scan": {
 "Norden": {
-"har": 202,
+"har": 201,
 "antal": 203,
-"kalla": "2026-12-10",
-"skanning": "2026-12-11T06:23Z"
+"kalla": "2026-12-11",
+"skanning": "2026-12-11T22:29Z"
 },
 "USA": {
-"har": 1587,
+"har": 1586,
 "antal": 1598,
-"kalla": "2026-12-10",
-"skanning": "2026-12-11T06:23Z"
+"kalla": "2026-12-11",
+"skanning": "2026-12-11T22:29Z"
 },
 "Europa": {
-"har": 452,
+"har": 494,
 "antal": 497,
-"kalla": "2026-12-10",
-"skanning": "2026-12-11T06:23Z"
+"kalla": "2026-12-11",
+"skanning": "2026-12-11T22:29Z"
 }
 },
 "sources": {
