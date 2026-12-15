@@ -1,11 +1,13 @@
-# Datakontroll 2026-12-12T00:27:29Z – WARN
+# Datakontroll 2026-12-15T23:43:55Z – WARN
 
 
 | Marknad | Aktier | Senaste stängning | Tysta | Flaggade |
 |---|---|---|---|---|
-| Norden | 201 | 2026-12-11 | 0 | 0 |
-| USA | 1595 | 2026-12-11 | 8 | 12 |
-| Europa | 497 | 2026-12-11 | 2 | 3 |
+| Norden | 201 | 2026-12-15 | 0 | 0 |
+| USA | 1597 | 2026-12-15 | 8 | 12 |
+| Europa | 497 | 2026-12-15 | 2 | 3 |
+
+**Borta sedan i går (1):** QRVO
 
 **Flaggade aktier (15):**
 - 1COV.DE: tyst sedan 2026-11-11
@@ -15,8 +17,8 @@
 - INDV: tyst sedan 2026-11-02
 - ITGR: tyst sedan 2026-11-16
 - LXP: tyst sedan 2026-10-30
+- OGN: dagsrörelse +241 % den 2026-12-10
 - PCRX: tyst sedan 2026-11-11
-- QRVO: ingen kursdata (tom serie)
 - RAMP: tyst sedan 2026-10-30
 - REC.MI: tyst sedan 2026-11-24
 - SDR.L: ingen kursdata (tom serie)
