@@ -1,4 +1,4 @@
-# Datakontroll 2026-12-15T23:43:55Z – WARN
+# Datakontroll 2026-12-16T00:13:14Z – WARN
 
 
 | Marknad | Aktier | Senaste stängning | Tysta | Flaggade |
@@ -6,8 +6,6 @@
 | Norden | 201 | 2026-12-15 | 0 | 0 |
 | USA | 1597 | 2026-12-15 | 8 | 12 |
 | Europa | 497 | 2026-12-15 | 2 | 3 |
-
-**Borta sedan i går (1):** QRVO
 
 **Flaggade aktier (15):**
 - 1COV.DE: tyst sedan 2026-11-11

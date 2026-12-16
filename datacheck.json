@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-15T23:43:55Z",
+"updated": "2026-12-16T00:13:14Z",
 "status": "warn",
 "red": [],
 "markets": {
@@ -25,9 +25,7 @@
 "n": 2295,
 "silent": 10,
 "flagged": 15,
-"gone": [
-"QRVO"
-],
+"gone": [],
 "own_flagged": [],
 "issues": {
 "1COV.DE": [
