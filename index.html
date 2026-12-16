@@ -21,12 +21,7 @@ a{color:inherit}
 .top .tm{font-size:12px;color:var(--mu);white-space:nowrap}
 .top .gear{color:var(--ac);display:flex;align-items:center;padding:6px;margin:-6px -6px -6px 0;cursor:pointer;align-self:center}.top .gear svg{width:20px;height:20px}
 .ptitle{display:flex;align-items:center;gap:8px;margin:2px 0 12px;min-height:30px}.ptitle .back{color:var(--ac);display:flex;align-items:center;padding:4px;margin-left:-6px;cursor:pointer}.ptitle .back svg{width:22px;height:22px}.ptitle .ttl{flex:1;min-width:0;font-size:17px;font-weight:600;letter-spacing:-.2px;color:var(--or);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ptitle .ttl .fg{display:none}
-.rfb{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;cursor:pointer;background:var(--raised);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 3px 10px rgba(0,0,0,.5);color:var(--tx);transition:background .4s}
-.rfb svg{width:18px;height:18px}
-.rfb.stale{color:var(--or);animation:rfpulse 1.6s ease-in-out infinite}
-@keyframes rfpulse{0%,100%{box-shadow:0 3px 10px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 6px rgba(196,96,28,.25),0 3px 10px rgba(0,0,0,.5)}}
 .mh h2.nowrap{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.psum{display:flex;align-items:flex-start;gap:8px}.psum>span:first-child{flex:1;min-width:0;white-space:normal}.psum .ii{flex:none;margin:0}
 .tbtn{width:36px;height:36px;display:grid;place-items:center;color:var(--ac);flex:none;cursor:pointer;line-height:1;font-size:18px}
 .tbtn .ii{margin:0;vertical-align:0;font-size:17px;color:var(--ac);font-style:normal}
 /* moduler */
@@ -35,7 +30,7 @@ a{color:inherit}
 .mh .ico{display:none}
 .mh .ico svg{width:15px;height:15px}
 .mh .ico.fg{font-size:13px}
-.mh h2{margin:0;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--mu);flex:1}
+.mh h2{margin:0;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--mu);flex:1;display:flex;align-items:center;gap:6px;min-width:0}
 .mh .go{color:var(--ac);display:flex;align-items:center;font-size:18px;line-height:1}.mh .go svg{width:16px;height:16px}
 .big{font-size:30px;font-weight:700;letter-spacing:-.6px}
 .pill{font-size:12px;background:none;color:var(--mu);padding:0;margin-left:8px;font-weight:600;letter-spacing:0;vertical-align:middle}
@@ -62,7 +57,7 @@ a{color:inherit}
 .r .l1,.r .l2,.r .l3{display:flex;align-items:center;gap:10px;min-width:0}.r .l1{align-items:baseline}.r .nn{flex:none;font-size:11px;color:var(--mu)}.r .tkr{font-size:15px;font-weight:600;white-space:nowrap}.r .mc{font-size:11px;font-weight:500;color:var(--mu);letter-spacing:.5px}.r .co{flex:1;min-width:0;font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r .rt{margin-left:auto;display:flex;align-items:baseline;gap:6px;flex:none}.r .rt b{font-size:13px;font-weight:600}.r .rt i{font-style:normal;min-width:48px;text-align:right;font-size:12px;font-weight:600}.r .chev{flex:none;width:14px;height:14px;color:var(--ac)}.r .chev svg{width:14px;height:14px;display:block;transition:transform .2s}.c.o .r .chev svg{transform:rotate(180deg)}.r .sw{font-size:11px;font-weight:600;letter-spacing:.5px}.r .mb{margin-left:auto;width:100px;height:4px;background:var(--trk);border-radius:2px;overflow:hidden;flex:none}.r .mb i{display:block;height:4px;background:var(--up)}.r .warn{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--dn)}.r .fill{flex:1}
 .r .n{margin-top:0}
 .n{width:18px;min-width:18px;font-weight:400;font-size:12px;color:var(--mu);text-align:left}
-.n.w{width:34px;min-width:34px;font-size:11px}
+.n.w{width:44px;min-width:44px;font-size:11px;white-space:nowrap}
 /* 2026-11-24: topp 3 utan guldrutor (ägarens önskemål) */
 .c.hc .al2{padding-left:14px}
 .m{flex:1;min-width:0}.m b{font-size:15px}.m>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -94,7 +89,6 @@ h4[data-i]{cursor:pointer}
 .fc.up{color:var(--up)}.fc.dn{color:var(--dn)}
 .sig.HOLD{color:var(--ac)}
 .sr.wrap .m div{white-space:normal;overflow:visible;text-overflow:clip}
-.srt{margin:0 0 14px}
 .cv{padding:0 10px 90px}
 .cv .ctl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .cv .ctl .chip{font-size:11.5px}
@@ -164,6 +158,13 @@ textarea{min-height:110px;font-size:12px}
 .or{color:var(--or)}.b{font-weight:600}.mh h2.or{color:var(--or)}.mh h2.dn{color:var(--dn)}
 .pfrows{display:flex;flex-direction:column;gap:8px;margin-top:8px}.pfr{display:flex;align-items:baseline;gap:10px;font-size:14px;cursor:pointer}.pfr .nm{flex:1;min-width:0;font-size:11px;font-weight:600;letter-spacing:1px;color:var(--or);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfr .col{width:58px;flex:none;text-align:right;font-size:12px;font-weight:600;white-space:nowrap}.pfr.hd .col{font-size:10px;letter-spacing:1px;color:var(--mu)}.pfr .col.mu{color:var(--mu)}
 .hrows{display:flex;flex-direction:column;gap:8px}.hrow{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer;min-width:0}.hrow .n{width:16px;min-width:16px}.hrow .tkr{font-weight:600;white-space:nowrap}.hrow .co{flex:1;min-width:0;color:var(--mu);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hrow .mb{width:100px;height:4px;background:var(--trk);border-radius:2px;overflow:hidden;flex:none}.hrow .mb i{display:block;height:4px;background:var(--up)}.hrow .tg{color:var(--ac);font-weight:600;letter-spacing:.5px;font-size:11px;white-space:nowrap}.hrow .age{color:var(--mu);font-size:12px;white-space:nowrap}.hrow.nw2{align-items:flex-start}.hrow.nw2 .age{line-height:20px}
+/* Portfölj 3.0 */
+.kvr{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:3px 0}.kvr>span:first-child{color:var(--mu)}.kvr>b{font-weight:600;text-align:right}
+.pfr .nm.lab{font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--mu)}
+.lh{display:flex;align-items:center;font-size:11px;font-weight:600;letter-spacing:1px;color:var(--mu);margin:4px 2px 10px;text-transform:uppercase}
+.prow{padding:12px 14px}.prow .l1,.prow .l2,.prow .l3{display:flex;align-items:center;gap:10px;min-width:0}.prow .l1{align-items:baseline}.prow .pa{width:52px;flex:none;font-size:11px}.prow .tkr{font-size:15px;font-weight:600;white-space:nowrap}.prow .mc{font-size:11px;color:var(--mu);letter-spacing:.5px}.prow .rt{margin-left:auto;display:flex;align-items:baseline;gap:6px;flex:none}.prow .rt b{font-size:13px;font-weight:600;white-space:nowrap}.prow .rt i{font-style:normal;min-width:48px;text-align:right;font-size:12px}.prow .co{flex:1;min-width:0;font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.prow .st{margin-left:auto;width:106px;font-size:12px;font-weight:600;white-space:nowrap;text-align:left}.prow .st.up{color:var(--up)}.prow .st.or{color:var(--or)}.prow .st.mu{color:var(--mu)}.prow .why{font-size:12px;color:var(--mu);line-height:1.4;white-space:normal}.prow .l3{align-items:flex-start}.prow .chev{flex:none;width:14px;height:14px;color:var(--ac)}.prow .chev svg{width:14px;height:14px;display:block}.prow .l2,.prow .l3{margin-top:5px}
+.lrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--bd);font-size:13px;cursor:pointer}.lrow:first-of-type{border-top:0}.lrow .ld{width:44px;flex:none;color:var(--mu);font-size:12px}.lrow .la{width:52px;flex:none}.lrow .lt{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lrow .ls{display:flex;flex-direction:column;align-items:flex-end;font-size:12px;line-height:1.3;flex:none;max-width:140px;text-align:right}.lrow .ls span:first-child{font-weight:600}.lrow .chev{flex:none;width:14px;height:14px;color:var(--ac)}.lrow .chev svg{width:14px;height:14px;display:block}
+.ldet{font-size:11.5px;line-height:1.45;padding:0 0 10px 54px}
 /* nav */
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;background:rgba(14,15,14,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--bd);padding:10px 10px calc(6px + env(safe-area-inset-bottom,0px));z-index:9}
 nav a{flex:1;color:var(--mu);font-size:10px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;cursor:pointer;padding:4px 6px}
@@ -195,17 +196,13 @@ details.nwd summary{cursor:pointer;list-style:none;font-size:11px;color:var(--mu
 details.nwd summary::-webkit-details-marker{display:none}details.nwd summary:after{content:" ▾"}details.nwd[open] summary:after{content:" ▴"}
 .pla{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:8px;font-size:11.5px;font-weight:700}
 .pla.S{color:var(--dn)}.pla.B{color:var(--up)}.pla.H{color:var(--ac)}.pla{background:none;padding:0}
-.plr.done{opacity:.5}.plr .btn.sm{padding:6px 10px}
 .rep{display:inline-flex;align-items:center;gap:4px;color:var(--ac);font-size:11px;font-weight:600;letter-spacing:.3px;white-space:nowrap}.rep svg{width:13px;height:13px}.rep.soon{color:var(--or)}
 .htx{color:var(--tx);font-size:11px;font-weight:600;letter-spacing:.5px;margin:0 2px;white-space:nowrap}
 .tlk{color:var(--ac);text-decoration:underline;text-decoration-color:rgba(168,159,142,.5);cursor:pointer}
-.pbody[hidden],.psum[hidden]{display:none!important}
-.pchev{margin-left:8px;color:var(--ac);font-size:15px}
 .pmh{cursor:pointer;-webkit-user-select:none;user-select:none}
 .pfc{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pfc.dragc{position:relative;z-index:8;box-shadow:0 6px 22px #000a,0 0 0 1px var(--ac);background:#1C1B19}
 .nw.hl{box-shadow:0 0 0 1px var(--ac)}
-.srt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
 .rk{display:inline-block;min-width:26px;color:var(--mu);font-weight:600;font-size:12px;margin-right:4px}
 /* ---- v3 ---- */
 .sig.WAIT{color:var(--mu)}
@@ -401,14 +398,8 @@ function dataGate(){
   const exp=dcExpected(),upd=Date.parse(DC.updated||0);
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
-function dataStatusHTML(){
-  if(!DC)return"";
-  const g=dataGate(),m=DC.markets||{};
-  const row=Object.entries(m).map(([k,v])=>`${k}: handelsdag ${v.senaste||"–"}${v.tysta?", "+v.tysta+" tysta":""}${v.flaggade?", "+v.flaggade+" flaggade":""}`).join(" · ");
-  return`<div class="stat ${g?"BAD":"WAIT"}" style="margin:0 0 8px;font-size:11.5px"><b>${g?"⛔ DATAPROBLEM":"✅ Datakontroll "+dhm(DC.updated)}</b> ${g?esc(g):row}${DC.own_flagged&&DC.own_flagged.length?"<br>Egna innehav flaggade: "+DC.own_flagged.map(esc).join(", "):""}${DC.gone&&DC.gone.length?"<br>Borta ur listorna sedan i går: "+DC.gone.length:""}${g?(scanGate()?runLink("scan.yml","<br>Starta skanningen nu ›"):runLink("datacheck.yml","<br>Kör datakontrollen nu ›")):""}</div>`}
-
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-16-c";
+const APPV="2026-12-16-d";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -710,56 +701,141 @@ function vHome(){
 }
 
 /* ---------- PORTFÖLJ ---------- */
-const PAL=["#ffd166","#e8b64a","#c99a3a","#a67c2e","#8a6a2c","#6f5a2e","#59482a","#4a3d26"];
-function pfHero(p,c,mode){
-  const hzw={};c.rows.forEach(r=>{const k=r.s?r.s.h:"none";hzw[k]=(hzw[k]||0)+r.w});const snap=(P.snap&&P.snap[p.id])||[];
-  return`<div class="mod"${mode==="list"?` data-go="#/portfolio/${p.id}" style="margin-top:10px;cursor:pointer"`:` style="margin-top:10px"`}><div class="mh"><div class="ico">${p.demo?"🧪":"◔"}</div><h2>${esc(p.name).toUpperCase()}${p.demo?' <span class="tag" style="margin-left:6px">DEMO</span>':""}</h2>${mode==="list"?'<span class="go">${IC.r}</span>':""}</div>
-   <div><span class="big">${kr(c.tot)} kr</span><span class="pill ${cls(c.day)}">${sg(c.dayPct)} idag</span></div>
-   <div class="mu" style="margin-top:2px">${c.day>=0?"+":"−"}${kr(Math.abs(c.day))} kr idag</div>
-      ${mode==="list"?"":`<div class="kv"><div><small>Insatt</small><b>${kr(c.cost)} kr</b></div><div><small>Vinst/förlust</small><b class="${cls(c.pnl)}">${c.pnl>=0?"+":"−"}${kr(Math.abs(c.pnl))} kr</b></div><div><small>Avkastning</small><b class="${cls(c.ret)}">${sg(c.ret,1)}</b></div></div>`}
-   ${c.rows.length?`<div class="alloc">${c.rows.map((r,i)=>`<i style="width:${r.w}%;background:${PAL[Math.min(i,PAL.length-1)]}"></i>`).join("")}</div>
-   <div class="leg">${c.rows.slice(0,7).map((r,i)=>`<span><i style="background:${PAL[Math.min(i,PAL.length-1)]}"></i>${esc(r.s?r.s.d:r.h.t)} ${f(r.w,0)}%</span>`).join("")}${c.rows.length>7?`<span>+${c.rows.length-7} till</span>`:""}</div>
-   ${mode==="list"?"":`<div class="chips" style="margin-top:10px">${Object.keys(hzw).sort().map(k=>`<span class="hz" style="color:${(HZ[k]||HZ.none)[1]};border-color:${(HZ[k]||HZ.none)[1]}66">${(HZ[k]||HZ.none)[0]} ${f(hzw[k],0)}%</span>`).join("")}</div>`}`:""}
-   ${mode!=="list"&&p.re?`<div class="mu" style="margin-top:10px">Realiserat resultat: <b class="${cls(p.re)}">${p.re>=0?"+":"−"}${kr(Math.abs(p.re))} kr</b></div>`:""}</div>`
-}
+/* ---------- PORTFÖLJ 3.0 (DESIGN § 6, § 13.1, § 13.3, § 13.5; 2026-12-16) ----------
+   Alla portföljer: en modul per portfölj (UTV · % · CAGR, Idag/Start) + ALLOKERING. Enskild portfölj: hero, flikarna
+   Innehav / Förslag N / Risk / Logg. Allt här läser calc(), autoPlan-resultatet (p.plan) och loggen – ingen beräkning av rader. */
+const PFCOLS=`<span class="col hd">UTV</span><span class="col hd">%</span><span class="col hd">CAGR</span>`;
+function pfBlock(p,c,x,big){const col=(v,cl)=>`<span class="col ${cl||""}">${v}</span>`;
+  return`<div class="pfr" style="align-items:baseline"><span class="nm" style="font-size:${big?26:22}px;font-weight:700;letter-spacing:-.6px;color:var(--tx);letter-spacing:-.6px;text-transform:none;white-space:nowrap">${kr(x.v)} kr</span>${PFCOLS}</div>
+  <div class="pfr"><span class="nm lab">Idag</span>${col((x.day>=0?"+":"−")+kr(Math.abs(x.day)),cls(x.day))}${col(sg(x.dayPct,1).replace("%"," %"),cls(x.dayPct))}${col("–","mu")}</div>
+  <div class="pfr"><span class="nm lab">Start</span>${col((x.pnl>=0?"+":"−")+kr(Math.abs(x.pnl)),cls(x.pnl))}${col(sg(x.ret,1).replace("%"," %"),cls(x.ret))}${col(x.cagr==null?"–":sg(x.cagr,1).replace("%"," %"),x.cagr==null?"mu":cls(x.cagr))}</div>`}
 function vPortOverview(){
   if(Ui.pfReorder){pfReorderView();return}
-  const items=P.ps.map(p=>({p,c:calc(p)})),real=items.filter(x=>!x.p.demo),tot=real.reduce((a,x)=>a+x.c.tot,0),day=real.reduce((a,x)=>a+x.c.day,0);
+  const items=P.ps.map(p=>{const c=calc(p);return{p,c,x:pfSince(p,c)}}),real=items.filter(i=>!i.p.demo);
   view(`${topbar(null)}${staleBanner()}
-  ${dropdown("ddpf","Alla portföljer",[{html:"▦ Översikt",on:true,attrs:`data-go="#/portfolio"`},{sep:true}].concat(P.ps.map(x=>({html:esc(x.name),attrs:`data-act="psel" data-id="${x.id}"`}))).concat([{sep:true},{html:"＋ Ny portfölj",attrs:`data-act="newport"`},{html:"✨ Föreslå portfölj",attrs:`data-act="newpf"`},{html:"🧪 Ny demoportfölj",attrs:`data-act="demonew"`}]).concat(P.ps.length>1?[{html:"↕ Ändra ordning",attrs:`data-act="pfreorder"`}]:[]),{icon:"pf",right:topBtn(`data-act="pmenu" data-pid="${P.cur||P.ps[0].id}"`,"⋯","Meny")+topBtn(`data-act="propinfo"`,'<span class="ii">ⓘ</span>',"Om förslagen")})}
+  ${dropdown("ddpf","Alla portföljer",[{html:"Översikt",on:true,attrs:`data-go="#/portfolio"`},{sep:true}].concat(P.ps.map(x=>({html:esc(x.name),attrs:`data-act="psel" data-id="${x.id}"`}))).concat([{sep:true},{html:"Ny portfölj",attrs:`data-act="newport"`},{html:"Föreslå portfölj",attrs:`data-act="newpf"`},{html:"Ny demoportfölj",attrs:`data-act="demonew"`}]).concat(P.ps.length>1?[{html:"Ändra ordning",attrs:`data-act="pfreorder"`}]:[]),{icon:"pf",right:`<span class="tm" style="color:var(--mu);font-size:12px;margin-right:8px">${P.ps.length} portfölj${P.ps.length===1?"":"er"}</span>`+topBtn(`data-act="pmenu" data-pid="${P.cur||P.ps[0].id}"`,"⋯","Meny")})}
   ${quoteStatus()}
-  ${real.length>1?`<div class="mu" style="margin:8px 2px 0">Totalt alla portföljer${real.length<items.length?" (utom demo)":""}: <b style="color:var(--tx)">${kr(tot)} kr</b> · <span class="${cls(day)}">${day>=0?"+":"−"}${kr(Math.abs(day))} kr idag</span></div>`:""}
-  ${items.map(x=>pfHero(x.p,x.p.demo?Object.assign({},x.c,{tot:x.c.tot+(x.p.demo.cash||0)}):x.c,"list")).join("")}
-  ${allocHTML(items)}
-  <div class="mu" style="text-align:center;margin-top:12px;font-size:12px">Tryck på en portfölj för att se innehav, förslag och signaler.</div>`)
+  ${items.map(({p,c,x})=>`<div class="mod" data-go="#/portfolio/${p.id}" style="cursor:pointer"><div class="mh"><h2 class="or">${esc(p.name).toUpperCase()}${p.demo?' <span class="tag">DEMO</span>':""}</h2><span class="go">${IC.r}</span></div><div class="pfrows" style="margin-top:0">${pfBlock(p,c,x)}</div></div>`).join("")}
+  ${allocHTML(items)}`)
 }
+function allocHTML(items){const real=items.filter(x=>!x.p.demo),inS=real.reduce((a,x)=>a+x.c.tot,0),A=P.alloc||{},other=+A.other||0,tot=inS+other,share=tot>0?inS/tot*100:100;
+  const sw=s_=>`<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s_};margin-right:4px;vertical-align:middle"></span>`;
+  return`<div class="mod"><div class="mh" data-act="allocedit" style="cursor:pointer"><h2>ALLOKERING<span class="or" style="font-size:10px;margin-left:auto;margin-right:10px;letter-spacing:.5px">SPEC § 15</span></h2><span class="go">${IC.r}</span></div>
+  <div style="display:flex;height:6px;border-radius:3px;overflow:hidden;gap:1px;margin:2px 0 6px"><span style="width:${f(share,0)}%;background:var(--up)"></span><span style="flex:1;background:var(--ac)"></span></div>
+  <div class="mu" style="font-size:11px;display:flex;flex-wrap:wrap;gap:4px 12px"><span>${sw("var(--up)")}I strategin <b style="color:var(--tx)">${f(share,0)}</b></span><span>${sw("var(--ac)")}${esc(A.note||"Utanför")} <b style="color:var(--tx)">${f(100-share,0)}</b></span></div>
+  <div class="kvr"><span>Kapital i strategin</span><b>${kr(inS)} kr · ${f(share,0)} %</b></div>
+  <div class="kvr"><span>Utanför strategin (redigerbart)</span><b>${other?kr(other)+" kr":"–"}</b></div>
+  <div class="kvr"><span>−50 % i strategin betyder</span><b class="dn">−${f(share*0.5,0)} % av hela kapitalet</b></div></div>`}
+function vPort(id){
+  if(!P.ps.length){view(topbar(null)+dropdown("ddpf","Alla portföljer",[{html:"Ny portfölj",attrs:`data-act="newport"`},{html:"Föreslå portfölj",attrs:`data-act="newpf"`},{html:"Ny demoportfölj",attrs:`data-act="demonew"`}],{icon:"pf"})+`<div class="mod"><div class="mh"><h2>KOM IGÅNG</h2></div><div class="k" style="line-height:1.45">Skapa en portfölj och registrera dina innehav – antal, inköpskurs och datum. Kurser, utveckling och signaler uppdateras vid varje skanning.</div><div class="acts" style="margin-top:10px"><button class="btn" data-act="newport" style="flex:1">Ny portfölj</button><button class="btn ghost" data-act="pimport" style="flex:1">Importera</button></div></div><div class="mod"><div class="mh"><h2>FÖRSVANN DINA PORTFÖLJER?</h2></div><div class="k mu" style="line-height:1.45">Portföljerna sparas bara i just den här appen på just den här enheten. Safari och appen på hemskärmen sparar var för sig, och sparade data försvinner om du tar bort ikonen från hemskärmen. Öppna den app där du la in dem, eller importera din säkerhetskopia.</div></div>`);return}
+  if(!id){vPortOverview();return}
+  const p=getP(id)||getP(P.cur)||P.ps[0];P.cur=p.id;save();const c=calc(p),x=pfSince(p,c);
+  try{sigRecord(p,c)}catch(e){}
+  const tab=Ui.ptab||"hold",openN=p.demo?0:logEntries(p).filter(e=>e.st==="open"&&p.plan&&e.pd===p.plan.date).length;
+  const tabs=[["hold","Innehav"],["prop",`Förslag ${p.demo?'<span class="or" style="font-weight:500">auto</span>':openN?`<span class="or">${openN}</span>`:""}`],["risk","Risk"],["log","Logg"]];
+  view(`${topbar(null)}
+  ${dropdown("ddpf",esc(p.name)+(p.demo?' <span class="tag">DEMO</span>':""),[{html:"Översikt",attrs:`data-go="#/portfolio"`},{sep:true}].concat(P.ps.map(x=>({html:esc(x.name),on:x.id===p.id,attrs:`data-act="psel" data-id="${x.id}"`}))).concat([{sep:true},{html:"Ny portfölj",attrs:`data-act="newport"`},{html:"Ny demoportfölj",attrs:`data-act="demonew"`}]),{icon:"pf",right:topBtn(`data-act="pmenu" data-pid="${p.id}"`,"⋯","Meny")})}
+  ${staleBanner()}${healthPanel(c,p)}
+  <div class="mod"><div class="pfrows" style="margin-top:0">${pfBlock(p,c,x,true)}</div></div>
+  ${p.demo?`<div class="mu" style="font-size:12px;line-height:1.45;margin:-2px 2px 10px">Modellportföljen utan avsteg: order utförs automatiskt vid första skanning efter signalen, till skanningens kurs med courtage och slippage. Räknas inte in i Alla portföljer.</div>`:""}
+  <div class="tabs">${tabs.map(t=>`<button class="${tab===t[0]?"on":""}" data-act="ptab" data-v="${t[0]}">${t[1]}</button>`).join("")}<span class="ii" data-act="${tab==="risk"?"riskinfo":tab==="log"?"loginfo":"propinfo"}" aria-label="Info">${IC.info}</span></div>
+  ${tab==="hold"?holdTab(p,c):tab==="prop"?propTab(p,c):tab==="risk"?riskTab(p,c):logTab(p)}`)
+}
+function holdTab(p,c){
+  if(!c.rows.length){const cc=cashCalc(p);return`<div class="mod"><div class="k" style="line-height:1.45">Inga innehav ännu. Lägg till det du äger, eller låt nästa prövning fylla portföljen från kassan.</div><div class="kvr" style="margin-top:8px"><span>Kassa</span><b>${cc&&!cc.ofull?kr(cc.tot)+" kr":"–"}</b></div>${p.demo?"":`<div class="acts" style="margin-top:10px"><button class="btn" data-act="pick" data-pid="${p.id}" style="flex:1">Lägg till innehav</button><button class="btn ghost" data-act="pimport" style="flex:1">Importera</button></div>`}</div>`}
+  const SORT={size:"Vikt",name:"A–Ö",ret:"Förändring",day:"Idag"},cur=Ui.psort||"size";
+  return`<div class="lh"><span>INNEHAV · ${c.rows.length}</span>${(p.archive||[]).length?`<span class="pmh" data-act="archtoggle" style="margin-left:14px;cursor:pointer">ARKIV ${Ui.archOpen?"▴":"▾"}</span>`:""}<span class="pmh" data-act="psortnext" style="margin-left:auto;display:flex;align-items:center;gap:4px;cursor:pointer">${SORT[cur].toUpperCase()} ${IC.d.replace("<svg",'<svg style="width:14px;height:14px;color:var(--ac)"')}</span></div>
+  ${Ui.archOpen?archiveHTML(p):""}
+  ${sortRows(c.rows).map(r=>holdCard(r,p)).join("")}
+  ${p.demo?"":`<div class="acts" style="margin:4px 0 8px"><button class="btn ghost" data-act="pick" data-pid="${p.id}" style="flex:1">Lägg till innehav</button></div>`}`}
+/* Förslag-fliken: alla rader i p.plan med förklaring (explainRow), status ur loggen, Registrera order / Avstå med orsak på öppna rader. */
+function propTab(p,c){
+  const gate=dataGate();if(gate)return`<div class="mod"><div class="mh"><h2 class="dn">FÖRSLAG EJ VALIDERAT – DATAPROBLEM</h2></div><div class="k mu" style="line-height:1.45">${esc(gate)} Handla inte på dagens förslag; det visas igen när datakontrollen är grön eller gul (SPEC § 16).${scanGate()?runLink("scan.yml",'<br><b style="color:var(--or)">Starta skanningen</b>'):runLink("datacheck.yml",'<br><b style="color:var(--or)">Starta om kontrollen</b>')}</div></div>`;
+  const pl=p.plan&&p.plan.items?p.plan:null,items=pl?pl.items.slice():[],MW=monthCheckWindow(p),qd=quarterDue(p);
+  const MN=["jan","feb","mar","apr","maj","jun","jul","aug","sep","okt","nov","dec"],lbl=iso=>{if(!iso)return"";const d=new Date(iso+"T12:00:00Z");return d.getUTCDate()+" "+MN[d.getUTCMonth()]};
+  const dueFor=iso=>{const d=new Date(iso+"T12:00:00Z"),e=lastTradingDay(d.getUTCFullYear(),d.getUTCMonth());return(d>=e?e:lastTradingDay(d.getUTCFullYear(),d.getUTCMonth()-1)).toISOString().slice(0,10)};
+  const hq=t=>{const h=(p.h||[]).find(x=>x.t===t);return h?h.q:0},lab=it=>it.a==="SÄLJ"&&it.q>0&&hq(it.t)>0&&it.q<hq(it.t)-1e-9?"MINSKA":it.a;
+  const act=items.filter(i=>i.a!=="BEHÅLL"),hold=items.filter(i=>i.a==="BEHÅLL");
+  const nS=act.filter(i=>lab(i)==="SÄLJ"||lab(i)==="MINSKA").length,nB=act.filter(i=>i.a==="KÖP"||i.a==="ÖKA").length;
+  const L=logEntries(p),openRows=p.demo?[]:L.filter(e=>e.st==="open"&&pl&&e.pd===pl.date);
+  const stFor=it=>{if(p.demo)return it.done?["Utförd","up"]:["Automatiskt","mu"];const e=L.filter(x=>pl&&x.pd===pl.date&&x.t===it.t&&x.a===it.a).sort((a,b)=>a.st==="open"?-1:1)[0];
+    if(it.done||(e&&(e.st==="done"||e.st==="partial")))return[(e&&e.st==="partial"?"Delvis ":"Registrerad ")+(e&&e.dD?lbl(e.dD):""),"up"];if(e&&e.st==="skipped")return["Avstådd","mu"];return["Ej registrerad","or"]};
+  const row=(it,i)=>{const s=S[it.t]||{},a=lab(it),cl=a==="SÄLJ"||a==="MINSKA"?"SELL":a==="KÖP"||a==="ÖKA"?"BUY":"HOLD",st=stFor(it),e=logOpenFor(p,it),openIt=!p.demo&&!it.done&&e;
+    let why="";try{why=explainRow(p,it,c)}catch(x){}why=why||it.why||it.note||"";
+    const amt=it.q?planAmt(it):0;
+    return`<div class="mod prow"><div class="l1"><span class="pa sigw ${cl}">${esc(a)}</span><span class="tkr">${esc(s.d||it.t)}</span><span class="mc">${mkCode(it.t)}</span><span class="rt"><b style="width:52px;text-align:left">${amt?kr(amt):"–"}</b><i class="mu" style="font-weight:500">${it.q?f(it.q,0)+" st":""}</i></span><span class="chev" data-act="gostock" data-t="${esc(it.t)}">${IC.r}</span></div>
+    <div class="l2"><span class="pa"></span><span class="co">${esc(s.n||it.n||it.t)}</span><span class="st ${st[1]}">${esc(st[0])}</span><span class="chev"></span></div>
+    ${why?`<div class="l3"><span class="pa"></span><span class="why">${esc(why)}</span></div>`:""}
+    ${openIt?`<div class="acts" style="margin-top:8px"><button class="btn sm" data-act="planapply" data-pid="${p.id}" data-i="${i}" style="flex:1">Registrera order</button><button class="btn sm ghost" data-act="logskip" data-pid="${p.id}" data-id="${e.id}" style="flex:1">Avstå med orsak</button></div>`:""}</div>`};
+  const head=pl?`<div class="lh" style="margin-bottom:8px"><span>${pl.scan?"RÄKNAT PÅ SKANNINGEN "+esc(hhmm(pl.scan)):""}${p.mchk?" · PRÖVNING "+lbl(dueFor(p.mchk)).toUpperCase():""}</span></div>`:"";
+  const status=pl?`<div class="k b" style="font-size:11px;letter-spacing:.5px;margin:0 2px 10px"><span class="dn">${nS} SÄLJ</span><span class="mu"> · </span><span class="up">${nB} KÖP</span>${!p.demo?`<span class="mu"> · </span><span class="${openRows.length?"or":"up"}">${openRows.length?openRows.length+" EJ REGISTRERADE":act.length?"KLAR":"INGA ÅTGÄRDER"}</span>`:""}${pl.scan?`<span class="mu" style="font-weight:400"> · handlas nästa handelsdag</span>`:""}</div>`:"";
+  const allN=items.length,showAll=!!Ui.pshowall;
+  const list=act.map((it,i)=>row(it,items.indexOf(it))).join("")+(showAll?hold.map(it=>row(it,items.indexOf(it))).join(""):"")+(hold.length&&!showAll?`<div class="mu" style="text-align:center;font-size:12px;padding:4px;cursor:pointer" data-act="pshowall">Visa alla ${allN} rader ${IC.d.replace("<svg",'<svg style="width:12px;height:12px;vertical-align:-2px;color:var(--ac)"')}</div>`:"");
+  const notes=twinWarn(p)+massSell(p,c)+fewWarn(p,c)+cashLine(p,c)+costLine(p,c);
+  const recalc=p.demo?"":`<div class="mod"><div class="mh"><h2>OMRÄKNING</h2></div><div class="k mu" style="font-size:12px;line-height:1.45">${MW.open?`Månadsfönstret är öppet – prövningen ${lbl(MW.dueISO)} räknas på dagens skanning.`:`Prövningen ${lbl(MW.dueISO)} ${p.mchk&&p.mchk>=MW.dueISO?"är räknad ("+esc(p.mchk)+")":"är inte räknad"}. Nästa prövning ${lbl(MW.nextISO)}.`}${qd?` Kvartalsfönstret (${esc(qd.label)}) är öppet – likaviktningen ingår.`:""} Räkna inte om flera gånger samma dag (SPEC § 10).</div>
+    <div class="acts" style="margin-top:10px;flex-direction:column"><button class="btn" data-act="${MW.open?"proprefresh":"mchkreopen"}" data-pid="${p.id}">Räkna om hela prövningen på dagens data</button><button class="btn ghost" data-act="${quarterDue(Object.assign({},p,{qrw:null}))?"qrwreopen":"proprefresh"}" data-pid="${p.id}">Räkna om bara likaviktning och kassa</button></div>
+    <div class="kvr" style="margin-top:10px"><span>Kassa att placera</span><b>${p.cashHint>0?kr(p.cashHint)+" kr":"ingen"} <span class="lnk" data-act="propcash" data-pid="${p.id}" style="margin-left:6px">Ändra</span></b></div>${pl?`<div class="kvr"><span>Förslaget</span><b><span class="lnk" data-act="plandel" data-pid="${p.id}">Ta bort</span></b></div>`:""}</div>`;
+  if(!pl)return`${notes}<div class="mod"><div class="k mu" style="line-height:1.45">Inget förslag räknat ännu.${MW.open?" Månadsfönstret är öppet – räkna om hela prövningen på dagens data.":" Nästa prövning "+lbl(MW.nextISO)+"."}</div></div>${recalc}`;
+  return`${head}${status}${notes}${list}${p.demo?demoHTML(p):""}${recalc}`}
+/* Risk-fliken (SPEC § 15): exponering som bårdar, vikt mot band, volatilitet/nedgång, hållvillkor mellan prövningarna, marknadsbredd. Information – styr inget. */
+function riskTab(p,c){
+  if(!c.rows.length)return`<div class="mod"><div class="k mu">Inga innehav – ingen risk att visa.</div></div>`;
+  const tot=c.tot||1,N=(profileFor(tot)||{}).n||MODEL.fullN,tgtW=100/N;
+  const agg=key=>{const o={};c.rows.forEach(r=>{const k=key(r);o[k]=(o[k]||0)+r.w});return Object.entries(o).sort((a,b)=>b[1]-a[1])};
+  const PAL3=["var(--up)","var(--ac)","#5A544B","var(--bl)","#7E7668","#3A362F"];
+  const bard=rows=>{const top=rows.slice(0,5),rest=rows.slice(5).reduce((a,x)=>a+x[1],0),R=rest>0?top.concat([["Övrigt",rest]]):top;
+    return`<div style="display:flex;height:6px;border-radius:3px;overflow:hidden;gap:1px;margin:2px 0 6px">${R.map((x,i)=>`<span style="width:${x[1]}%;background:${PAL3[i%PAL3.length]}"></span>`).join("")}</div><div class="mu" style="font-size:11px;display:flex;flex-wrap:wrap;gap:4px 12px">${R.map((x,i)=>`<span style="white-space:nowrap"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${PAL3[i%PAL3.length]};margin-right:4px;vertical-align:middle"></span>${esc(x[0])} <b style="color:var(--tx)">${f(x[1],0)}</b></span>`).join(" ")}</div>`};
+  const secs=agg(r=>r.s&&r.s.sec||"Okänd"),mk=agg(r=>mkGroup(r.h.t)),ccy=agg(r=>r.s?r.s.ccy:(r.h.ccy||"SEK"));
+  const secCnt={};c.rows.forEach(r=>{const k=r.s&&r.s.sec||"Okänd";secCnt[k]=(secCnt[k]||0)+1});
+  const secWarn=Object.entries(secCnt).filter(([k,n])=>n>0.4*N&&c.rows.length>=5).map(([k,n])=>`${n} av ${c.rows.length} innehav i ${k} (gräns ${Math.floor(0.4*N)})`).concat(secs.filter(([k,w])=>w>=40).map(([k,w])=>`${k} väger ${f(w,0)} % av portföljen`));
+  const mkWarn=mk[0]&&mk[0][1]>=80&&mk.length>1?`${f(mk[0][1],0)} % i ${mk[0][0]}`:"";
+  const nm=r=>r.s?r.s.d:r.h.t,over=c.rows.filter(r=>r.w>tgtW*1.25).sort((a,b)=>b.w-a.w),under=c.rows.filter(r=>r.w<tgtW*0.75).sort((a,b)=>a.w-b.w),within=c.rows.length-over.length-under.length;
+  const st=riskStats(p),br=breadth();
+  const u200=c.rows.filter(r=>r.s&&!r.s.sh&&!r.s.a200),neg=c.rows.filter(r=>r.s&&typeof r.s.m121==="number"&&r.s.m121<=0),ny=c.rows.filter(r=>r.s&&newList(r.s));
+  const dSince=r=>{const d=r.s&&r.s.u200d;return d?` · ${d} dagar`:""};
+  const M=(h,body,warn)=>`<div class="mod"><div class="mh"><h2>${h}${warn?' <span class="or" style="margin-left:8px">VARNING</span>':""}</h2></div>${body}</div>`;
+  const list=a=>a.length?a.map(x=>`<span style="display:block">${x}</span>`).join(""):"inga";
+  return`${M("EXPONERING · MARKNAD",bard(mk)+(mkWarn?`<div class="or" style="font-size:12px;margin-top:6px">Varning: ${esc(mkWarn)}</div>`:""),!!mkWarn)}
+  ${M("EXPONERING · VALUTA",bard(ccy))}
+  ${M("EXPONERING · SEKTOR",bard(secs)+(secWarn.length?`<div class="or" style="font-size:12px;margin-top:6px">Varning: ${secWarn.map(esc).join(" · ")}</div>`:""),!!secWarn.length)}
+  ${M(`VIKT MOT MÅLVIKT ${f(tgtW,1).replace(".0","")} %`,`<div class="kvr"><span>Över bandet (&gt; ${f(tgtW*1.25,2)} %)</span><b class="${over.length?"or":""}">${list(over.map(r=>esc(nm(r))+" "+f(r.w,1)+" %"))}</b></div><div class="kvr"><span>Under bandet (&lt; ${f(tgtW*0.75,2)} %)</span><b class="${under.length?"or":""}">${list(under.map(r=>esc(nm(r))+" "+f(r.w,1)+" %"))}</b></div><div class="kvr"><span>Inom bandet</span><b>${within} av ${c.rows.length}</b></div>`,!!over.length)}
+  ${M("VOLATILITET OCH NEDGÅNG",`<div class="kvr"><span>Volatilitet 60 d (årstakt)</span><b>${st&&st.vol!=null?f(st.vol,1)+" %":"–"}</b></div><div class="kvr"><span>Nedgång från topp · nu</span><b class="${st&&st.ddNow<0?"dn":""}">${st&&st.ddNow!=null?f(st.ddNow,1)+" %":"–"}</b></div><div class="kvr"><span>Största nedgång</span><b class="dn">${st&&st.dd!=null?f(st.dd,1)+" %":"–"}</b></div><div class="kvr"><span>Värsta / bästa dag</span><b>${st&&st.worst!=null?`<span class="dn">${f(st.worst,1)} %</span> · <span class="up">+${f(st.best,1)} %</span>`:"–"}</b></div>${!st||st.vol==null?`<div class="mu" style="font-size:11px;margin-top:6px">Räknas ur appens dagliga ögonblicksbilder – ${st?st.n:0} av 10 dagar hittills; öppna appen dagligen så fylls de på.</div>`:`<div class="mu" style="font-size:11px;margin-top:6px">${st.days} dagar sedan ${esc(st.from)}, rensade för registrerade köp/sälj. Backtestets största nedgång −43 %, räkna med −50 % (§ 14).</div>`}`)}
+  ${M("HÅLLVILLKOR MELLAN PRÖVNINGARNA",`<div class="kvr"><span>Under SMA200 (⏳ i text)</span><b class="${u200.length?"or":""}">${list(u200.map(r=>esc(nm(r))))}</b></div><div class="kvr"><span>12-1 negativt</span><b class="${neg.length?"or":""}">${list(neg.map(r=>esc(nm(r))+" "+sg(r.s.m121,0)))}</b></div><div class="kvr"><span>Nynoterade</span><b>${list(ny.map(r=>esc(nm(r))))}</b></div><div class="mu" style="font-size:11px;margin-top:6px">Prövas på månadens sista stängning (SPEC § 6) – ett brutet villkor däremellan är bara information.</div>`,!!(u200.length||neg.length))}
+  ${M("MARKNADSBREDD · UNIVERSUM",`<div class="kvr"><span>Över SMA200</span><b>${f(br.a200,0)} %</b></div><div class="kvr"><span>Positivt 12-1</span><b>${f(br.pos,0)} %</b></div><div class="kvr"><span>Upp i dag</span><b>${f(br.up,0)} %</b></div><div class="kvr"><span>Norden / USA / Europa</span><b>${["Norden","USA","Europa"].map(k=>br.by[k]?f(br.by[k].a/br.by[k].n*100,0):"–").join(" · ")} %</b></div><div class="mu" style="font-size:11px;margin-top:6px">Information – inget här ändrar en rad i förslaget (SPEC § 15). Risknivån styrs av hur stor del av kapitalet som ligger i strategin.</div>`)}`}
+/* Logg-fliken (SPEC § 17): avkastning sedan start mot Demo / OMXSPI / MSCI World, avvikelse mot modellen; transaktioner med filter. */
+function logTab(p){
+  const L=logEntries(p).slice().sort((a,b)=>(b.dD||b.pd)<(a.dD||a.pd)?-1:1),from=L.length?L.reduce((m,e)=>e.pd<m?e.pd:m,L[0].pd):null,to=scanISO();
+  const MN=["jan","feb","mar","apr","maj","jun","jul","aug","sep","okt","nov","dec"],lbl=iso=>{if(!iso)return"";const d=new Date(iso+"T12:00:00Z");return d.getUTCDate()+" "+MN[d.getUTCMonth()]};
+  const pct=v=>v==null?'<b class="mu">–</b>':`<b class="${cls(v)}">${sg(v,1).replace("%"," %")}</b>`;
+  let ret=null,demo=null,ox=null,wd=null,demoP=P.ps.find(x=>x.demo&&x.demo.start);
+  if(p.demo){const d=p.demo,a=d.ser||[];ret=a.length?(a[a.length-1][1]/d.cap-1)*100:null;ox=idxRet("OMXSPI",d.start,to);wd=idxRet("WORLD",d.start,to,true)}
+  else if(from){ret=twr(p,from);ox=idxRet("OMXSPI",from,to);wd=idxRet("WORLD",from,to,true);if(demoP){const a=demoP.demo.ser||[],b=a.find(y=>y[0]>=from);if(b&&b[1]>0)demo=(a[a.length-1][1]/b[1]-1)*100}}
+  const startISO=p.demo?p.demo.start:from,skipped=L.filter(e=>e.st==="skipped").length,manual=L.filter(e=>e.st==="manual").length;
+  const retMod=`<div class="mod"><div class="mh"><h2>AVKASTNING SEDAN START${startISO?" · "+lbl(startISO).toUpperCase():""}</h2></div>
+    <div class="kvr"><span>${esc(p.name)}${p.demo?"":" (tidsviktad)"}</span>${pct(ret)}</div>
+    ${p.demo?"":`<div class="kvr"><span>Demo (modellen utan avsteg)</span>${pct(demo)}</div>`}
+    <div class="kvr"><span>OMXSPI</span>${pct(ox)}</div><div class="kvr"><span>MSCI World i SEK</span>${pct(wd)}</div>
+    ${p.demo?"":`<div class="kvr"><span>Avvikelse mot modellen</span><b>${ret!=null&&demo!=null?`<span class="${cls(ret-demo)}">${sg(ret-demo,1).replace("%"," pe")}</span>`:"–"}${skipped||manual?` · ${skipped?skipped+" avstådd"+(skipped>1?"a":""):""}${skipped&&manual?", ":""}${manual?manual+" utanför förslag":""}`:""}</b></div>`}
+    <div class="mu" style="font-size:11px;margin-top:6px">${p.demo?"Efter courtage och slippage, inkl. kassa.":`Tidsviktat ur appens dagliga ögonblicksbilder, rensat för ${flowsFor(p).src}. Kräver att appen öppnats regelbundet.`}</div></div>`;
+  const filt=Ui.lfilt||"all",F={all:"Alla",open:"Öppna",skipped:"Avstådda",dev:"Avvikelser"};
+  const rows=L.filter(e=>filt==="all"||(filt==="open"&&e.st==="open")||(filt==="skipped"&&e.st==="skipped")||(filt==="dev"&&["skipped","manual","superseded"].includes(e.st)));
+  const stTxt=e=>e.st==="done"?["Genomförd",`${f(e.qD,0)} st à ${f(e.pxD)}`]:e.st==="partial"?["Delvis",`${f(e.qD,0)} av ${f(e.qP,0)} st`]:e.st==="open"?["Öppen",`${f(e.qP,0)} st`]:e.st==="skipped"?["Avstådd",e.note||""]:e.st==="manual"?["Avvikelse","utanför förslag"]:["Ersatt",`${f(e.qP,0)} st`];
+  const row=e=>{const st=stTxt(e),op=Ui.lopen&&Ui.lopen[e.id];
+    return`<div class="lrow" data-act="logopen" data-id="${e.id}"><span class="ld">${lbl(e.dD||e.pd)}</span><span class="la sigw ${e.a==="SÄLJ"||e.a==="MINSKA"?"SELL":"BUY"}">${esc(e.a)}</span><span class="lt">${esc((S[e.t]||{d:e.t}).d)}</span><span class="ls"><span>${esc(st[0])}</span><span class="mu">${esc(st[1])}</span></span><span class="chev">${op?IC.d:IC.r}</span></div>
+    ${op?`<div class="ldet mu">Förslag ${esc(e.pd)}: ${e.qP?`${f(e.qP,0)} st à ${f(e.pxP)} ${esc(e.ccy)} ≈ ${kr(e.amtP)} kr`:"–"} · modell ${esc(e.mv)} · poäng ${e.sc!=null?f(e.sc,1):"–"} · plats ${e.rk||"–"} · inst. stöd ${e.inst==null?"–":e.inst?"ja":"nej"}${e.qD?`<br>Genomfört ${esc(e.dD||"")}: ${f(e.qD,0)} st à ${f(e.pxD)} ${esc(e.ccy)} = ${kr(e.amtD)} kr · courtage ${kr(e.fee||0)} kr${e.amtP?` · mot förslag ${sg((e.amtD/e.amtP-1)*100)}`:""}`:""}${e.note?`<br>Avsteg: ${esc(e.note)}`:""}${e.why?`<br>${esc(e.why)}`:""}
+      <div class="acts" style="margin-top:6px"><button class="btn sm ghost" data-act="gostock" data-t="${esc(e.t)}">Aktiekortet</button>${e.st==="open"?`<button class="btn sm" data-act="logexec" data-pid="${p.id}" data-id="${e.id}">Registrera order</button><button class="btn sm ghost" data-act="logskip" data-pid="${p.id}" data-id="${e.id}">Avstå med orsak</button>`:""}</div></div>`:""}`};
+  return`${retMod}<div class="mod"><div class="mh"><h2>TRANSAKTIONER</h2></div><div class="tabs" style="margin:0 0 8px;gap:16px">${Object.entries(F).map(([k,v])=>`<button class="${filt===k?"on":""}" data-act="lfilt" data-v="${k}">${v}</button>`).join("")}</div>
+    ${rows.length?rows.map(row).join(""):`<div class="mu" style="font-size:12px;padding:6px 0">${L.length?"Inga rader i det här urvalet.":"Inga rader ännu – loggen fylls när nästa förslag räknas."}</div>`}
+    <div class="acts" style="margin-top:10px"><button class="btn sm ghost" data-act="flows" data-pid="${p.id}">Insättningar/uttag${(p.flows||[]).length?` (${p.flows.length})`:""}</button><button class="btn sm ghost" data-act="logcopy" data-pid="${p.id}">Kopiera som text</button></div></div>`}
+function logCopy(pid){const p=getP(pid);if(!p)return;const L=logEntries(p).slice().sort((a,b)=>(b.dD||b.pd)<(a.dD||a.pd)?-1:1),n=k=>L.filter(e=>e.st===k).length,fees=L.reduce((a,e)=>a+(e.fee||0),0);
+  const T=[`Transaktionslogg ${p.name} · app ${APPV} · ${new Date().toLocaleString("sv-SE")}`,`Rader ${L.length}, genomförda ${n("done")+n("partial")}, avvikelser ${n("skipped")+n("superseded")+n("manual")}, courtage ${kr(fees)} kr`];
+  L.forEach(e=>T.push(`${e.pd} ${e.a} ${e.t} ${LOGST[e.st]||e.st} | förslag ${e.qP} st à ${e.pxP} ${e.ccy} (${e.amtP} kr) poäng ${e.sc??"–"} plats ${e.rk||"–"} | ${e.qD?`genomfört ${e.dD} ${e.qD} st à ${e.pxD} = ${e.amtD} kr courtage ${e.fee||0} kr`:""}${e.note?" | avsteg: "+e.note:""}${e.why?" | "+e.why:""}`));
+  navigator.clipboard&&navigator.clipboard.writeText(T.join("\n")).then(()=>toast("Kopierat"),()=>toast("Kunde inte kopiera"))}
+function logSheet(pid){Ui.ptab="log";location.hash="#/portfolio/"+pid;route(true)}
 function pfReorderView(){
   view(`${topbar("Ändra ordning")}<div class="stat WAIT"><b>DRA OCH SLÄPP</b>Håll på ≡ och dra raden upp eller ned. Ordningen gäller portföljöversikten och portföljknapparna. Du kan också hålla in en portföljknapp en stund och dra den.</div>
   <div id="pflist" data-kind="pf">${P.ps.map(p=>`<div class="mkm cmp" data-id="${p.id}"><span class="dh" aria-label="Dra">≡</span><span class="ico2">◔</span><div class="m"><b>${esc(p.name)}</b><div class="mu">${p.h.length} innehav · ${kr(calc(p).tot)} kr</div></div></div>`).join("")}<div id="mkend"></div></div>
   <div class="acts" style="margin-top:12px"><button class="btn" data-act="pfreorderdone" style="flex:1">Klar</button></div>`)
-}
-function vPort(id){
-  if(!P.ps.length){view(topbar("Portfölj")+`<div class="mod"><div class="mh"><h2>KOM IGÅNG</h2></div><p style="margin:0 0 14px;font-size:14.5px">Skapa en portfölj och registrera dina innehav – antal, inköpskurs och datum. Kurser, utveckling och signaler uppdateras automatiskt varje dygn.</p><button class="btn wide" data-act="newport">Skapa portfölj</button><button class="btn wide ghost" data-act="newpf" style="margin-top:8px">✨ Låt appen föreslå en portfölj</button></div><div class="stat WAIT" style="margin-top:12px"><b>FÖRSVANN DINA PORTFÖLJER?</b>Portföljerna sparas bara i just den här appen på just den här enheten. <b>Safari och appen på hemskärmen sparar var för sig</b>, och sparade data försvinner om du tar bort ikonen från hemskärmen. Öppna den app där du la in dem, eller importera din säkerhetskopia: skapa en portfölj och välj ⋯ → Importera backup. Gör ⋯ → Exportera backup efter större ändringar och spara texten i Anteckningar.</div>`);return}
-  if(!id){vPortOverview();return}
-  const p=getP(id)||getP(P.cur)||P.ps[0];P.cur=p.id;save();const c=calc(p);
-  const sigs=c.rows.filter(r=>["SELL","TRIM","BUY","WATCH"].includes(r.sig.k)),rot=[],needAct=c.rows.some(r=>r.sig.k==="SELL"||r.sig.k==="TRIM");
-  const held=new Set(p.h.map(h=>h.t)),_cmI=costMode(p,c),_nordI=t=>/\.(ST|CO|OL|HE)$/.test(t),
-    ideas=needAct?((_cmI.onlyNordic?Object.values(S).filter(x=>x&&x.px>0&&SC(x)>0&&_nordI(x.t)).sort(bySc).map(x=>x.t):(D.rank.ALL?D.rank.ALL.mom:[])).map(t=>S[t]).filter(s=>s&&!held.has(s.t)&&s.sc>=60).slice(0,5)):[];   // kostnadsläge: bara nordiska idéer
-  const hzw={};c.rows.forEach(r=>{const k=r.s?r.s.h:"none";hzw[k]=(hzw[k]||0)+r.w});
-  const snap=(P.snap&&P.snap[p.id])||[];
-  view(`${topbar(null)}
-  ${dropdown("ddpf",esc(p.name),[{html:"▦ Översikt",attrs:`data-go="#/portfolio"`},{sep:true}].concat(P.ps.map(x=>({html:esc(x.name),on:x.id===p.id,attrs:`data-act="psel" data-id="${x.id}"`}))).concat([{sep:true},{html:"＋ Ny portfölj",attrs:`data-act="newport"`},{html:"🧪 Ny demoportfölj",attrs:`data-act="demonew"`}]),{icon:"pf",right:topBtn(`data-act="pmenu" data-pid="${p.id}"`,"⋯","Meny")+topBtn(`data-act="propinfo"`,'<span class="ii">ⓘ</span>',"Om förslagen")})}
-  ${quoteStatus()}
-  ${staleBanner()}${healthPanel(c,p)}
-  ${pfHero(p,p.demo?Object.assign({},c,{tot:c.tot+(p.demo.cash||0)}):c,"detail")}
-  ${p.demo?demoHTML(p):""}
-  ${dataStatusHTML()}${propHTML(p,c,sigs,rot,ideas)}
-  ${riskHTML(p,c)}
-  <div class="mh" style="margin:14px 0 8px;padding:0 16px"><h2 style="margin:0;font-size:13px;letter-spacing:1.8px;color:var(--gd);flex:1">INNEHAV (${c.rows.length})</h2>${(p.archive||[]).length?`<span class="pmh" data-act="archtoggle" data-pid="${p.id}" style="display:flex;align-items:center;gap:6px;cursor:pointer"><span style="font-size:13px;letter-spacing:1.8px;color:var(--gd);font-weight:700">ARKIV</span><span class="pchev" id="archchev">${Ui.archOpen?"▴":"▾"}</span></span>`:""}</div>
-  ${Ui.archOpen?archiveHTML(p):""}
-  ${c.rows.length?`<div class="srt" style="padding:0 16px;margin:0 0 14px"><span class="mu">Sortera:</span>${[["size","Storlek"],["name","A–Ö"],["ret","Förändring"],["day","Idag"]].map(x=>`<span class="chip mk${Ui.psort===x[0]?" on":""}" data-act="psort" data-v="${x[0]}">${x[1]}</span>`).join("")}<span class="chip mk" data-act="pick" data-pid="${p.id}" title="Lägg till aktie">＋</span><span class="pchev" style="margin-left:auto;cursor:pointer" data-act="psexp" data-pid="${p.id}" title="${p.h.every(h=>open.has("h:"+h.t))?"Fäll ihop alla":"Fäll ut alla"}">${p.h.every(h=>open.has("h:"+h.t))?"▴":"▾"}</span></div>`:`<div class="srt" style="padding:0 16px"><span class="chip mk" data-act="pick" data-pid="${p.id}">＋ Lägg till aktie</span></div>`}
-  ${c.rows.length?sortRows(c.rows).map(r=>holdCard(r,p)).join(""):'<div class="empty">Inga innehav ännu. Tryck på “+ Lägg till aktie”.</div>'}
-  ${p.tx.length?`<h4 style="margin:18px 2px 6px">Senaste transaktioner</h4>${p.tx.slice(0,8).map(x=>`<div class="k mu" style="padding:3px 2px">${esc(x.d)} · ${x.k==="buy"?"Köp":"Sälj"} ${f(x.q,x.q%1?2:0)} ${esc((S[x.t]||{d:x.t}).d)} @ ${f(x.px)}</div>`).join("")}`:""}`)
 }
 function holdCard(r,p){
   const h=r.h,s=r.s,key="h:"+h.t;
@@ -862,9 +938,10 @@ let toastT;function toast(t){const e=$("#toast");e.textContent=t;e.classList.add
 const F=" <p class='mu'>Modell – inte en prognos eller finansiell rådgivning.</p>";
 const INFO={
 signaler:()=>["Flaggor","<p>Tre slags flaggor, alla information – ingen styr rankningen:</p><p>📉 <b>Försämring:</b> volymbalansen faller, flera veckor med lägre toppar, snabbt växande avstånd till toppen, eller hög poäng med svag senaste tid. Backtestet visade att försäljning på dessa kostade 3–11 procentenheter – därför är de flaggor, inte regler.</p><p>⟷ <b>Struktur:</b> lägre toppar och bottnar (nedtrend), smalnande intervall (utbrott väntas) eller vidgande svängar.</p><p>〓 <b>Vid nivå:</b> kursen ligger inom tre procent av ett stöd eller motstånd med minst två träffar.</p><p>De tidigare flaggorna för SMA50, RSI och Fibonacci togs bort 2026-10-21 – de hörde till den gamla signalmotorn.</p>"+F],
+risk:()=>["Risk","<p>Allt i Risk-fliken är information (SPEC § 15) – inget här ändrar en rad i förslaget. Exponering per marknad, valuta och sektor räknas på innehavens värde. Varning vid fler än 40 % av innehaven i en sektor, en sektor över 40 % av värdet eller en marknad över 80 %.</p><p>Vikt mot målvikt: målvikten är 5 % (20 innehav) eller 14,3 % (7 i kostnadsläge); bandet 0,75–1,25 × målvikt likaviktas vid kvartalsskiftet (§ 7). Volatilitet och nedgång räknas ur appens dagliga ögonblicksbilder, rensade för registrerade köp/sälj – de kräver att appen öppnas regelbundet. Hållvillkoren prövas bara på månadens sista stängning (§ 6); ett brutet villkor däremellan är ⏳. Marknadsbredd gäller hela universumet.</p><p>Risknivån styrs av hur stor del av kapitalet som ligger i strategin (ALLOKERING under Alla portföljer), inte i modellen.</p>"],
+logg:()=>["Logg","<p>Varje förslagsrad loggas när förslaget räknas (status öppen) och följs tills den är genomförd (antal, kurs, datum, courtage), delvis genomförd, avstådd med orsak eller ersatt av ett nyare förslag. Affärer utanför förslaget loggas som avvikelse. Loggen är det enda out-of-sample-underlaget (SPEC § 17) – information som inte styr någon rad.</p><p>Avkastningen är tidsviktad ur appens dagliga ögonblicksbilder, rensad för registrerade insättningar/uttag (annars approximerad med nettoköp), och jämförs med demoportföljen (modellen utan avsteg), OMXSPI och MSCI World i SEK.</p>"],
 profile:()=>["Antal innehav efter portföljstorlek","<p><b>Kapital 161 000 kr eller mer: 20 innehav, alla marknader, målvikt 5 %</b> (SPEC § 4). 15/20/25/30 innehav prövades under 2.0 (#80, 2026-11-05) – 20 står kvar. Inget stopp, inget band, inget tak: alla sådana regler är testade och förkastade (§ 11).</p><p><b>Under 161 000 kr (kostnadsläge): 7 innehav, bara nordiska aktier, målvikt 14,3 %</b> (§ 4, § 8). Gränsen kommer från minimicourtaget: 29 kr på utländska poster, 1 kr på nordiska; vid poster under 32 222 kr dominerar de 29 kronorna. Antalet 7 valdes i #78/#83 (5–10 innehav prövade; alla över 5 slog 5 i Calmar och Sharpe). Backtest kostnadsläge: 28,9 % per år, Sharpe 1,18, största nedgång −47 % – räkna med hälften.</p><p>Gränsen 161 000 kr är 5 × 32 222 kr. Portföljstorleken räknas inklusive nytt kapital som ska placeras. Målantalet följer alltid kapitalet – det går inte att låsa per portfölj.</p>"],
 costmode:()=>["Kostnadsläge","<p>Courtaget är lägst 29 kr på utländska aktier men lägst 1 kr på nordiska, och utländska affärer har dessutom 0,266 % växlingsavgift (mätt på egna avräkningsnotor). Under 161 000 kr äter minimicourtaget upp vinsten på utländska poster.</p><p><b>Vad appen gör i kostnadsläge (SPEC § 4, § 8):</b> bara nordiska aktier rankas, nya köp tas ur topp 7 bland dem, alla utländska innehav föreslås sålda (lägst rankad först) och målantalet är 7. Över gränsen köps utländska poster även om de är små; den enda storleksregeln därutöver är att en rad i förslaget är minst 1 500 kr.</p><p>Ett likviditetsgolv i kronor (20–250 Mkr) prövades 2026-11-05 (#72) och gav lägre avkastning – förkastat. Dubbla kostnader prövas i varje strategitest; kostnaden är den största kända förlustposten.</p>"],
-corr:()=>["Samvariation mellan innehav","<p>Räknas på de 45 senaste stängningskurserna. Aktier som rör sig med minst 0,75 i korrelation klumpas ihop, och appen varnar när en sådan grupp utgör 25 % eller mer av portföljen.</p><p><b>Sektorspridning skyddar inte mot detta.</b> Fem AI-aktier i tre olika sektorer är i praktiken en enda position – faller temat faller alla.</p><p>Det är därför appen mäter samvariation direkt i stället för att sätta tak per land eller sektor. Ett landstak hade tvingat modellen att välja sämre aktier; samvariationen säger bara att du står koncentrerad och låter dig avgöra.</p>"],
 disc:()=>["Om förslagen","<p>Förslaget är modellens räkneexempel och ingen rådgivning. Det bygger på den skannings kurser som gällde när det räknades och på SPEC (modell 2.0).</p><p><b>Ordningen i förslaget:</b> 1) SÄLJ – innehav som bröt hållvillkoren vid månadsprövningen, de lägst rankade om antalet överstiger målet (20, eller 7 i kostnadsläge) och utländska innehav i kostnadsläge. 2) MINSKA – innehav över 1,25 × målvikt vid kvartalsskiftet. 3) ÖKA – innehav under 0,75 × målvikt vid kvartalsskiftet, om hållregeln klaras. 4) KÖP – nya ur topp 20 (topp 7 bland nordiska i kostnadsläge) när platser är lediga; nytt kapital utan platser fylls på till målvikt. Utan belopp finansieras köpen av försäljningarna. Med belopp fördelas det på lediga platser och underviktade innehav.</p><p><b>Två knappar:</b> rubriken Förslag &amp; signaler fäller ut panelen och visar det senast sparade förslaget. 🔄 Uppdatera hämtar senaste skanningen och livekurser och räknar om allt. Knappen är röd tills ett förslag räknats på dagens skanning. Tryck 🔄 innan du handlar.</p><p><b>Rytm:</b> uppdatera någon gång efter varje månadsskifte – prövningsfönstret står öppet tills du gjort det – samt när du sätter in pengar. Vid kvartalsskiftet görs dessutom likaviktningen. Däremellan är signaler och flaggor information, inte handelsuppmaningar.</p><p>“Registrera” uppdaterar bara appen. Du lägger ordern själv i banken.</p>"],
 valid:()=>["Vad valideringen visade","<p><b>Modell 2.0 (2026-11-05):</b> poäng = 80 % Clenow-mått (årstaktad lutning × R² över 120 handelsdagar, full poäng vid 150 %) + 20 % trendkvalitet, minus överhettningsavdrag; bara aktier över SMA200 rankas; likviditetsgolv 3 M i handelsvalutan. Köp ur topp 20 (7 nordiska i kostnadsläge) i rankningsordning; håll så länge 12-1 > 0 och kurs > SMA200, prövat på månadens sista stängning; likaviktning vid kvartalsskiftet (band 0,75–1,25 × målvikt). Backtest 2015–2026, ca 2 300 aktier, fyllnad dagen efter, courtage, växling och slippage: <b>42,8 % per år, Sharpe 1,20, Calmar 1,00, största nedgång −43 %</b>. Modell 1.0 (12-1) på samma villkor: 34,1 %. Likaviktat snitt av universumet: 19,1 %.</p><p><b>Förbehåll (SPEC § 14):</b> universumet är dagens indexmedlemmar (överlevnadsbias). Mätt nedre gräns (#81): 44 → 36 % när S&P 500-medlemmar bara får vara kandidater från sitt inträdesdatum; bara S&P 500 32 → 17,5 %. Körning-till-körning-bruset är ±3–4 procentenheter. <b>Räkna därför med hälften: 20–25 % per år, enskilda år −30 till +100 %, nedgång omkring −50 %.</b> 2.0 faller mindre i snabba nedgångar (2015–16, 2018) men mer i utdragna (2022, våren 2025).</p><p><b>Testat och förkastat (SPEC § 11):</b> stopp, band, daglig prövning, gapsäljning (tre gånger), stå kvar genom krasch, rotation, trötta innehav, volatilitetsjusterat momentum, 6-1/3-1, volymbekräftelse, RSI/MACD-filter, fundamenta, sektortak, vikt efter styrka, jämnhet, vinstmål, tak per aktie, likviditetsgolv i kronor, Clenow 60/250 dagar, 15/25/30 innehav, riskbudget efter bredd, omvänd volatilitet, SMA200-buffert, rekyl i upptrend, sektor-rea, volatilitetstak, jämna trender, rekylzonen och riktkurser som köpsignal, fördröjd försäljning. Beslutsregeln skrivs före varje test (TESTPLAN). Hela specifikationen finns i SPEC.md i repot; appens motor och en oberoende referens jämförs i parity_test.js vid varje ändring.</p>"],
 deskhelp:()=>["Börsdesken","<p>Välj marknad i menyn. Varje börs har en <b>momentumlista</b> (topp 25 efter momentumpoäng) och en lista över <b>alla</b> aktier på börsen.</p><p>Poängen (modell 2.0) bygger på Clenow-måttet – årstaktad lutning × R² över 120 handelsdagar – till 80 % och trendkvalitet till 20 %, minus ett avdrag för överhettning. Full momentumpoäng ges vid 150 % eller mer; vid lika poäng rankas högst Clenow-värde först. Bara aktier över SMA200 och över likviditetsgolvet (3 M i handelsvalutan) rankas. Samma poäng används för rankning och köpförslag (SPEC § 3).</p><p>Flaggorna bredvid varje aktie visar SMA50-brott, hög RSI, Fibonacci-nivåer, försämringsmått (📉) och närhet till stöd eller motstånd (〓). De är information – de styr inte rankningen.</p>"],
@@ -934,7 +1011,7 @@ function moveSheet(pid,t,pre){
 function newPortSheet(){sheet(`<h3>Ny portfölj</h3><label class="fld"><span>Namn</span><input id="np" placeholder="t.ex. Långsiktigt, Daghandel, ISK…"></label><button class="btn wide" id="npg">Skapa</button>`,()=>{$("#npg").onclick=()=>{const p={id:uid(),name:$("#np").value.trim()||"Min portfölj",h:[],tx:[],re:0};P.ps.push(p);P.cur=p.id;save();closeSheet();location.hash="#/portfolio/"+p.id;route()};setTimeout(()=>$("#np").focus(),100)})}
 function pmenuSheet(pid){
   const p=getP(pid);sheet(`<h3>${esc(p.name)}</h3><label class="fld"><span>Byt namn</span><input id="rn" value="${esc(p.name)}"></label>
-  <div class="acts" style="margin:0 0 14px"><button class="btn sm" id="rng">Spara namn</button><button class="btn sm" data-act="imp" data-pid="${pid}">Importera från bank</button><button class="btn sm" id="cxp">📋 Analys för chatt</button><button class="btn sm" id="rls">🎯 Regler…</button><button class="btn sm ghost" id="fes">💰 Avgifter…</button><button class="btn sm ghost" id="sgs">🔬 Signalutfall…</button>${p.twin&&getP(p.twin)?'<button class="btn sm ghost" id="tws">⇄ Systerportfölj</button>':""}<button class="btn sm ghost" id="hld">📄 Innehav till skannern</button><button class="btn sm ghost" id="lgs">📒 Transaktionslogg</button><button class="btn sm ghost" id="flw">💵 Insättningar/uttag</button><button class="btn sm ghost" id="exg">Exportera backup</button><button class="btn sm ghost" id="img">Importera backup</button><button class="btn sm dn" id="dlp">Ta bort portfölj</button></div><div id="io"></div>`,()=>{
+  <div class="acts" style="margin:0 0 14px"><button class="btn sm" id="rng">Spara namn</button><button class="btn sm" data-act="imp" data-pid="${pid}">Importera från bank</button><button class="btn sm" id="cxp">Analys för chatt</button><button class="btn sm" id="rls">Regler…</button><button class="btn sm ghost" id="fes">Avgifter…</button><button class="btn sm ghost" id="sgs">Signalutfall…</button>${p.twin&&getP(p.twin)?'<button class="btn sm ghost" id="tws">Systerportfölj</button>':""}<button class="btn sm ghost" id="hld">Innehav till skannern</button><button class="btn sm ghost" id="lgs">Transaktionslogg</button><button class="btn sm ghost" id="flw">Insättningar/uttag</button><button class="btn sm ghost" id="exg">Exportera backup</button><button class="btn sm ghost" id="img">Importera backup</button><button class="btn sm dn" id="dlp">Ta bort portfölj</button></div><div id="io"></div>`,()=>{
     $("#rng").onclick=()=>{p.name=$("#rn").value.trim()||p.name;save();closeSheet();route(true)};
     $("#hld").onclick=()=>{closeSheet();setTimeout(holdingsSheet,260)};
     $("#lgs").onclick=()=>{closeSheet();setTimeout(()=>logSheet(pid),260)};
@@ -979,6 +1056,14 @@ function act(a,d){
     case"mq":mAsk(d.q);break;
     case"mmute":mateOff=!mateOff;try{localStorage.setItem(MM_OFF,mateOff?"1":"0")}catch(e){}startMate();toast(mateOff?"Mate tystad":"Mate pratar igen");closeSheet();break;
     case"settings":settingsSheet();break;
+    case"ptab":Ui.ptab=d.v;route(true);break;
+    case"psortnext":{const o=["size","name","ret","day"];Ui.psort=o[(o.indexOf(Ui.psort||"size")+1)%o.length];try{localStorage.setItem("mm_psort",Ui.psort)}catch(e){}route(true);break}
+    case"pshowall":Ui.pshowall=!Ui.pshowall;route(true);break;
+    case"lfilt":Ui.lfilt=d.v;route(true);break;
+    case"logopen":Ui.lopen=Ui.lopen||{};Ui.lopen[d.id]=!Ui.lopen[d.id];route(true);break;
+    case"logcopy":logCopy(d.pid);break;
+    case"riskinfo":infoSheet("risk");break;
+    case"loginfo":infoSheet("logg");break;
     case"reload":(async()=>{if(VER.refresh)await VER.refresh();location.reload()})();break;
     case"notoken":localStorage.setItem("mm_notoken","1");route(true);break;
     case"hpropopen":Ui.hpOpen=!Ui.hpOpen;route(true);break;
@@ -1001,7 +1086,7 @@ function act(a,d){
     case"cvlay":if(d.k==="sma"&&(CV.rng==="1d"||CV.rng==="1w")){toast("SMA 50/200 räknas på dagskurser och visas i intervallen 1M och längre.");break}CV.lay[d.k]=!CV.lay[d.k];chartView(CV.t);break;
     case"cash":cashSheet(d.pid);break;
     case"rebdone":{const p=getP(d.pid);if(p&&p.reb){p.reb.last=todayISO();save();route(true);toast("Ombalansering noterad")}break}
-    case"proprefresh":{const p=getP(d.pid);if(!p)break;Ui.pcol[d.pid]=false;try{localStorage.setItem("mm_pcol",JSON.stringify(Ui.pcol))}catch(e){}refreshAll(d.pid,p.cashHint||0,!!p.cashIncl);break}
+    case"proprefresh":{const p=getP(d.pid);if(!p)break;refreshAll(d.pid,p.cashHint||0,!!p.cashIncl);break}
     case"propcash":refreshSheet(d.pid);break;
     case"rulesedit":rulesSheet(d.pid);break;
     case"rulesell":{const p=getP(d.pid);if(!p)break;const a=rulesOf(calc(p)).find(x=>x.r.h.t===d.t);if(!a){toast("Signalen gäller inte längre");route(true);break}
@@ -1011,7 +1096,6 @@ function act(a,d){
     case"infotab":{const tabs=JSON.parse(d.tabs);infoTabs(d.title,tabs,d.k);break}
     case"deskinfo":infoTabs("Börsdesk",[["deskhelp","Rankning"],["signaler","Flaggor"],["sr","Grafen"],["nyck","Nyckeltal"]]);break;
     case"dtinfo":infoTabs("Daghandel",[["dtstat","Läget nu"],["dag","Kriterier"],["plan","Handelsplan"]]);break;
-    case"proptoggle":{if(d&&d.pid==null)break;const mod=a_el(d.pid);if(!mod)break;const body=mod.querySelector(".pbody"),ch=mod.querySelector(".pchev"),nowCol=!body.hidden;body.hidden=nowCol;ch.textContent=nowCol?"▾":"▴";Ui.pcol[d.pid]=nowCol;try{localStorage.setItem("mm_pcol",JSON.stringify(Ui.pcol))}catch(e){}break}
     case"psexp":{const p=getP(d.pid);if(p){const all=p.h.every(h=>open.has("h:"+h.t));p.h.forEach(h=>all?open.delete("h:"+h.t):open.add("h:"+h.t));route(true)}break}
     case"pfreorder":Ui.pfReorder=true;route();break;
     case"pfreorderdone":Ui.pfReorder=false;route();break;
@@ -1087,7 +1171,6 @@ const enc=encodeURIComponent;
 const fmtV=n=>n==null?"–":n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?Math.round(n/1e3)+"k":String(n);
 const TZL=(()=>{try{const o=-new Date().getTimezoneOffset()/60;return "lokal tid (UTC"+(o>=0?"+":"")+o+")"}catch(e){return "lokal tid"}})();
 const hhmm=iso=>{try{return new Date(iso).toLocaleTimeString("sv-SE",{hour:"2-digit",minute:"2-digit"})}catch(e){return""}};
-const dhm=iso=>{try{const d=new Date(iso);return d.toLocaleDateString("sv-SE",{weekday:"short",day:"numeric",month:"short"})+" "+hhmm(iso)}catch(e){return""}};
 /* Kursens ursprung (2026-11-09): varje kurs visas med källa och tid så att gammal data aldrig ser ut som "nu".
    qsrc: finnhub (realtid, USA), live (EODHD fördröjd via live-grenen), eodhd (fördröjd kurs), annars skanningen (stängning lt). */
 function pxSrc(s){
@@ -1478,7 +1561,7 @@ const HCCY=["SEK","USD","EUR","DKK","NOK","GBP","GBX","CHF","CAD"];
 const STALE_H=40;
 /* Ålder i handelstimmar: lördag och söndag räknas inte (skannern kör bara vardagar), annars larmar appen varje måndag. */
 const dataAge=()=>{if(!(D&&D.updated))return 0;let t=Date.parse(D.updated),now=Date.now(),h=0;while(t<now){const d=new Date(t).getUTCDay();const step=Math.min(36e5,now-t);if(d!==0&&d!==6)h+=step/36e5;t+=step}return h};
-function staleBanner(){if(DEMO||!D.updated||dataAge()<=STALE_H)return"";return`<div class="stat SELL"><b>⚠ GAMMAL DATA</b>Senaste skanning är från ${esc(new Date(D.updated).toLocaleString("sv-SE",{dateStyle:"short",timeStyle:"short"}))}. Kurser och signaler är inte aktuella – kontrollera att “Daily momentum scan” körs under Actions i GitHub.</div>`}
+function staleBanner(){if(DEMO||!D.updated||dataAge()<=STALE_H)return"";return`<div class="stat SELL"><b>GAMMAL DATA</b>Senaste skanning är från ${esc(new Date(D.updated).toLocaleString("sv-SE",{dateStyle:"short",timeStyle:"short"}))}. Kurser och signaler är inte aktuella – kontrollera att “Daily momentum scan” körs under Actions i GitHub.</div>`}
 function health(h){
   const s=S[h.t];
   if(!s){const failed=(D.fail||[]).includes(h.t);return{k:"nodata",short:"Ingen live-data",msg:failed?"Yahoo svarade inte för tickern vid senaste skanningen – fel ticker, avnoterad, tillfälligt fel eller fel börsändelse (t.ex. .ST, .CO, .DE, .PA, .L).":"Tickern finns inte på någon bevakad marknad. Lägg till aktien/börsen i skannern, eller rätta tickern."}}
@@ -1504,29 +1587,6 @@ function breadth(){const L=Object.values(S).filter(x=>x&&x.px>0&&x.inf!==false),
   const a200=L.filter(x=>x.a200).length,pos=L.filter(x=>typeof x.m121==="number"&&x.m121>0).length,up=L.filter(x=>x.chg>0).length;
   const by={};L.forEach(x=>{const g=mkGroup(x.t);const o=by[g]=by[g]||{n:0,a:0};o.n++;if(x.a200)o.a++});
   return{n,a200:a200/n*100,pos:pos/n*100,up:up/n*100,by}}
-function riskHTML(p,c){if(!c.rows.length)return"";const tot=c.tot||1,N=(profileFor(tot)||{}).n||MODEL.fullN,tgtW=100/N;
-  const agg=(key)=>{const o={};c.rows.forEach(r=>{const k=key(r);o[k]=(o[k]||0)+r.w});return Object.entries(o).sort((a,b)=>b[1]-a[1])};
-  const bar=(rows,warnAt)=>rows.map(([k,w])=>`<div style="display:flex;align-items:center;gap:8px;font-size:12px;padding:2px 0"><span style="flex:0 0 110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(k)}</span><span style="flex:1;height:7px;background:var(--ln);border-radius:4px;overflow:hidden"><span style="display:block;height:100%;width:${Math.min(100,w)}%;background:${warnAt&&w>=warnAt?"var(--dn)":"var(--gd)"}"></span></span><b style="flex:0 0 46px;text-align:right">${f(w,0)} %</b></div>`).join("");
-  const secs=agg(r=>r.s&&r.s.sec||"Okänd"),mk=agg(r=>mkGroup(r.h.t)),ccy=agg(r=>r.s?r.s.ccy:(r.h.ccy||"SEK"));
-  const secCnt={};c.rows.forEach(r=>{const k=r.s&&r.s.sec||"Okänd";secCnt[k]=(secCnt[k]||0)+1});
-  const warns=[];Object.entries(secCnt).forEach(([k,n])=>{if(n>0.4*N&&c.rows.length>=5)warns.push(`${n} av ${c.rows.length} innehav i ${k} (över 40 % av antalet)`)});
-  secs.forEach(([k,w])=>{if(w>=40)warns.push(`${esc(k)} väger ${f(w,0)} % av portföljen`)});
-  const big=c.rows.filter(r=>r.w>tgtW*1.25);if(big.length)warns.push(`${big.length} innehav över bandet 1,25 × målvikt (${f(tgtW*1.25,1)} %) – likaviktas vid kvartalsskiftet (§ 7)`);
-  const under=c.rows.filter(r=>r.s&&!r.s.a200).length,neg=c.rows.filter(r=>r.s&&typeof r.s.m121==="number"&&r.s.m121<=0).length;
-  if(under)warns.push(`${under} innehav under SMA200 ⏳ (prövas vid månadsskiftet, § 6)`);if(neg)warns.push(`${neg} innehav med 12-1 ≤ 0 ⏳`);
-  if(mk[0]&&mk[0][1]>=80&&mk.length>1)warns.push(`${f(mk[0][1],0)} % i ${mk[0][0]}`);
-  const st=riskStats(p),br=breadth();
-  const open=!!Ui.riskOpen;
-  return`<div class="mod"><div class="mh" data-act="risktog" style="cursor:pointer"><h2>RISK${warns.length?` <span class="tag" style="margin-left:6px;background:rgba(232,107,92,.18)">${warns.length} varning${warns.length>1?"ar":""}</span>`:""}</h2><span style="margin-left:auto;color:var(--gd);font-size:14px;line-height:1;padding:4px 0 4px 10px">${open?"▴":"▾"}</span></div>
-  ${warns.length&&!open?`<div class="mu" style="font-size:11.5px">${warns.slice(0,2).join(" · ")}${warns.length>2?" …":""}</div>`:""}
-  ${open?`
-  ${warns.length?`<div class="stat WAIT" style="margin:4px 0 8px;font-size:11.5px"><b>⚠ KONCENTRATION</b>${warns.map(w=>`<div class="k" style="padding:2px 0">• ${w}</div>`).join("")}</div>`:'<div class="mu" style="font-size:11.5px;margin-bottom:6px">Inga koncentrationsvarningar.</div>'}
-  <div class="kv" style="margin:6px 0"><div><small>Volatilitet 60 d (årstakt)</small><b>${st&&st.vol!=null?f(st.vol,0)+" %":"–"}</b></div><div><small>Nedgång från topp nu</small><b class="${st&&st.ddNow<0?"dn":""}">${st&&st.ddNow!=null?f(st.ddNow,1)+" %":"–"}</b></div><div><small>Största nedgång</small><b class="dn">${st&&st.dd!=null?f(st.dd,1)+" %":"–"}</b></div><div><small>Värsta dag 60 d</small><b class="dn">${st&&st.worst!=null?f(st.worst,1)+" %":"–"}</b></div><div><small>Bästa dag 60 d</small><b class="up">${st&&st.best!=null?"+"+f(st.best,1)+" %":"–"}</b></div><div><small>Innehav / målvikt</small><b>${c.rows.length} / ${f(tgtW,1)} %</b></div></div>
-  ${!st||st.vol==null?`<div class="mu" style="font-size:11px">Volatilitet och nedgång räknas ur appens dagliga ögonblicksbilder – ${st?st.n:0} av 10 dagar hittills; öppna appen dagligen så fylls de på.</div>`:`<div class="mu" style="font-size:11px">Ur ${st.days} dagliga ögonblicksbilder sedan ${esc(st.from)}, rensade för registrerade köp/sälj. Backtestets referens: största nedgång −43 %, räkna med −50 % (§ 14).</div>`}
-  <h4 style="margin:10px 2px 4px">Marknad</h4>${bar(mk,80)}<h4 style="margin:10px 2px 4px">Valuta</h4>${bar(ccy,80)}<h4 style="margin:10px 2px 4px">Sektor</h4>${bar(secs,40)}
-  <h4 style="margin:10px 2px 4px">Vikt per innehav (målvikt ${f(tgtW,1)} %, band ${f(tgtW*.75,1)}–${f(tgtW*1.25,1)} %)</h4>${bar(c.rows.slice().sort((a,b)=>b.w-a.w).map(r=>[(r.s?r.s.d:r.h.t)+(r.s&&!r.s.a200?" ⏳":""),r.w]),tgtW*1.25)}
-  <h4 style="margin:10px 2px 4px">Marknadsbredd (hela universumet, ${br.n} aktier)</h4><div class="kv"><div><small>Över SMA200</small><b class="${br.a200>=50?"up":"dn"}">${f(br.a200,0)} %</b></div><div><small>12-1 positivt</small><b class="${br.pos>=50?"up":"dn"}">${f(br.pos,0)} %</b></div><div><small>Upp i dag</small><b>${f(br.up,0)} %</b></div>${Object.entries(br.by).map(([k,o])=>`<div><small>${esc(k)} över SMA200</small><b>${f(o.a/o.n*100,0)} %</b></div>`).join("")}</div>
-  <div class="mu" style="font-size:11px;margin-top:6px">Information – inget här ändrar en rad i förslaget (SPEC § 15). Risknivån styrs av hur stor del av kapitalet som ligger i strategin.</div>`:""}</div>`}
 /* ---------- INSÄTTNINGAR/UTTAG OCH ALLOKERING (arbetslista 8–9, 2026-11-18) ----------
    p.flows = [{d, amt, note}] – registrerade insättningar (+) och uttag (−) i kronor. Finns de används de i den tidsviktade
    avkastningen (transaktionslogg, riskpanel, demojämförelse) i stället för approximationen "nettoköp = insättning".
@@ -1543,17 +1603,12 @@ function flowSheet(pid){const p=getP(pid);if(!p)return;p.flows=p.flows||[];
   const wire=()=>{$("#shb").querySelectorAll("[data-rmf]").forEach(b=>b.onclick=()=>{p.flows.splice(+b.dataset.rmf,1);save();$("#shb").innerHTML=render();wire()});
     $("#flgo").onclick=()=>{const amt=parseFloat($("#fla").value),d=$("#fld").value;if(!d||!(Math.abs(amt)>0)){toast("Ange datum och belopp");return}p.flows.push({d,amt:Math.round(amt),note:($("#fln").value||"").trim().slice(0,60)});save();toast("Registrerat");$("#shb").innerHTML=render();wire()}};
   sheet(render(),wire)}
-function allocHTML(items){const real=items.filter(x=>!x.p.demo),inS=real.reduce((a,x)=>a+x.c.tot,0),A=P.alloc||{},other=+A.other||0,tot=inS+other,share=tot>0?inS/tot*100:100;
-  return`<div class="mod"><div class="mh" data-act="allocedit" style="cursor:pointer"><h2>ALLOKERING</h2><span class="go">✎</span></div>
-  <div class="kv"><div><small>I strategin</small><b>${kr(inS)} kr</b></div><div><small>Utanför (${esc(A.note||"index, räntor, kassa")})</small><b>${other?kr(other)+" kr":"–"}</b></div><div><small>Andel i strategin</small><b>${f(share,0)} %</b></div></div>
-  <div style="height:8px;background:var(--ln);border-radius:4px;overflow:hidden;margin:8px 0 4px"><div style="height:100%;width:${Math.min(100,share)}%;background:var(--gd)"></div></div>
-  <div class="mu" style="font-size:11px">${other?`Backtestets största nedgång −43 % (räkna med −50 %, § 14) ger med ${f(share,0)} % i strategin en nedgång på hela kapitalet omkring <b>−${f(share*0.5,0)} %</b> i värsta skedet. Risknivån styrs här – inte i modellen (SPEC § 15).`:"Ange kapitalet utanför strategin (tryck ✎) så visas andelen och vad en −50 %-nedgång i strategin betyder för hela kapitalet."}</div></div>`}
 function allocSheet(){const A=P.alloc||{};sheet(`<h3>Kapital utanför strategin</h3><p class="mu" style="margin-top:-4px;font-size:12px">Indexfonder, räntor, kassa – det som inte ligger i MomentumMate-portföljerna. Används bara för allokeringsvyn.</p>
   <label class="fld"><span>Belopp (kr)</span><input id="alo" type="number" inputmode="numeric" value="${A.other||""}"></label><label class="fld"><span>Beskrivning</span><input id="aln" value="${esc(A.note||"")}" placeholder="t.ex. indexfond + räntekonto"></label><button class="btn wide" id="algo">Spara</button>`,()=>{$("#algo").onclick=()=>{P.alloc={other:Math.max(0,Math.round(parseFloat($("#alo").value)||0)),note:($("#aln").value||"").trim().slice(0,40)};save();closeSheet();route(true)}})}
 function healthPanel(c,p){
   const bad=c.rows.filter(r=>r.hl);if(!bad.length)return"";
   const unv=bad.filter(r=>r.hl.k!=="stale").reduce((a,r)=>a+r.val,0);
-  return`<div class="stat SELL" style="margin-top:10px"><b>⚠ ${bad.length} INNEHAV KAN INTE UPPDATERAS AUTOMATISKT</b>${bad.map(r=>`<div class="k" style="padding:3px 0">• <b>${esc(r.s?r.s.d:(r.h.n||r.h.t))}</b>: ${esc(r.hl.msg)}</div>`).join("")}${unv>0?`<div class="mu" style="margin-top:6px">${kr(unv)} kr värderas till senast kända kurs (inköpskurs eller kursen vid import) tills data finns.</div>`:""}<div class="acts"><button class="btn sm" data-act="fixhl" data-pid="${p.id}">Åtgärda</button></div></div>`
+  return`<div class="stat SELL" style="margin-top:10px"><b>${bad.length} INNEHAV KAN INTE UPPDATERAS AUTOMATISKT</b>${bad.map(r=>`<div class="k" style="padding:3px 0">• <b>${esc(r.s?r.s.d:(r.h.n||r.h.t))}</b>: ${esc(r.hl.msg)}</div>`).join("")}${unv>0?`<div class="mu" style="margin-top:6px">${kr(unv)} kr värderas till senast kända kurs (inköpskurs eller kursen vid import) tills data finns.</div>`:""}<div class="acts"><button class="btn sm" data-act="fixhl" data-pid="${p.id}">Åtgärda</button></div></div>`
 }
 function fixSheet(pid){
   const p=getP(pid);if(!p)return;const bad=calc(p).rows.filter(r=>r.hl);
@@ -2391,66 +2446,6 @@ function chatExport(pid){
 const planPx=it=>{const s=S[it.t];return s&&s.px>0?s.px:(+it.px||0)};
 const planCc=it=>{const s=S[it.t];return s?s.ccy:(it.ccy||"SEK")};
 const planAmt=it=>it.q*planPx(it)*fx(planCc(it));
-const a_el=pid=>{const h=document.querySelector(`.pmh[data-pid="${pid}"]`);return h&&h.closest(".mod")};
-function propHTML(p,c,sigs,rot,ideas){
-  try{sigRecord(p,c)}catch(e){}
-  const gate=dataGate();if(gate)return`<div class="stat BAD" style="margin:0 0 8px"><b>⛔ FÖRSLAG EJ VALIDERAT – DATAPROBLEM</b> ${esc(gate)}<br><span class="mu">Handla inte på dagens förslag. Förslaget visas igen när datakontrollen är grön (Actions → Datakontroll).</span>${scanGate()?runLink("scan.yml","<br>Starta skanningen nu ›"):runLink("datacheck.yml","<br>Kör datakontrollen nu ›")}</div>`;
-  const pl=p.plan&&p.plan.items&&p.plan.items.length?p.plan:null,items=pl?pl.items:[];
-  if(!p.h.length&&!pl)return"";   // tom portfölj utan förslag: inget att visa. Med förslag (Föreslå portfölj) visas köpraderna.
-  const rowBy={};c.rows.forEach(r=>{rowBy[r.h.t]=r});const planHas={};items.forEach((it,i)=>{(planHas[it.t]=planHas[it.t]||[]).push(i)});
-  const tlink=(t,l)=>S[t]?`<b class="tlk" data-act="gostock" data-t="${esc(t)}">${esc(l)}</b>`:`<b>${esc(l)}</b>`,flag=t=>`<span class="fg">${flagOf(t)}</span>`,nm=(t,it)=>{const s=S[t];return s?s.n:(it&&it.n)||t},dn=t=>{const s=S[t];return s?s.d:t};
-  // "Appens signal"-raden visas bara när den tillför något: signalen skiljer sig från radens åtgärd, eller texten är en annan (2026-11-03)
-  const hq=t=>{const h=(p.h||[]).find(x=>x.t===t);return h?h.q:0};
-  const lab=it=>it.a==="SÄLJ"&&it.q>0&&hq(it.t)>0&&it.q<hq(it.t)-1e-9?"MINSKA":it.a;   // delförsäljning heter MINSKA (2026-11-03)
-  const appLine=(r,it)=>"";   // satellitens "appens signal"-rad togs bort 2026-11-04
-  const rotFor={};
-  const G={sell:[],buy:[],watch:[],hold:[]},Rcap=rulesOf0(p).cap,secW={};c.rows.forEach(r=>{const k=(r.s&&r.s.sec)||"?";secW[k]=(secW[k]||0)+r.val});
-  const bctx=r=>({held:!!r,w:r?r.w:null,cap:Rcap,secW,tot:c.tot}),pushG=(g,html,pri)=>{if(g==="buy")G.buy.push({pri:pri||0,html});else G[g].push(html)};
-  const RA=rulesOf(c).filter(a=>!planHas[a.r.h.t]),RP=new Map(),ruleT=new Set(RA.map(a=>a.r.h.t));
-  items.forEach((it,i)=>{const r=rowBy[it.t],x=rotFor[it.t];const g=it.a==="SÄLJ"?"sell":it.a==="KÖP"?"buy":"hold";   // BEHÅLL-rader ligger alltid under BEHÅLL (2026-11-03)
-    const extra=x?`<div class="mu" style="white-space:normal;font-size:11.5px">Appens omfördelning: ${x.map(y=>esc(y.a.s.d)).join(", ")} → ${esc(dn(it.t))} (${esc(x[0].wb[0]||"")})</div>`:"";
-    const pri=g==="buy"?(it.pri!=null?+it.pri:0):0;
-    pushG(g,`<div class="sr plr${it.done?" done":""}"><div class="m"><div>${g==="buy"?"@@RANK@@":""}${flag(it.t)}${tlink(it.t,dn(it.t))}<span class="pla ${g==="sell"?"S":g==="buy"?"B":"H"}">${lab(it)}${it.q?" "+it.q+" st":""}</span>${r&&["BUY","SELL","TRIM","WATCH"].includes(r.sig.k)&&SIGL[r.sig.k]!==lab(it)&&!(it.a==="KÖP"&&r.sig.k==="BUY")?`<span class="sig ${r.sig.k}" style="margin-left:6px" title="Appens egen signal">appen: ${SIGL[r.sig.k]}</span>`:""}</div><div class="mu">${esc(nm(it.t,it))}${it.q?" · ≈ "+kr(planAmt(it))+" kr":""}${(()=>{const w=r?r.w:(it.q&&c&&c.tot?planAmt(it)/c.tot*100:0);return w>0?` · ${f(w,1)} %${r?"":" ny"}`:""})()}</div>${(()=>{let w="";try{w=explainRow(p,it,c)}catch(e){}return w?`<div class="mu" style="white-space:normal;font-size:11.5px">${esc(w)}</div>`:it.why?`<div class="mu" style="white-space:pre-line">${esc(it.why)}</div>`:""})()}${g==="buy"&&pri&&rulesOf0(p).mode==="sat"?`<div class="mu" style="font-size:11px">Prioritetspoäng ${f(pri,1)}</div>`:""}${appLine(r,it)}${extra}</div>
-     <div class="p">${it.a==="BEHÅLL"?"":p.demo?(it.done?'<span class="chip">✓ utförd</span>':'<span class="chip" title="Demoportföljen utför ordern själv på första stängning efter signalen">⏳ automatiskt</span>'):it.done?`<span class="chip" data-act="plandone" data-pid="${p.id}" data-i="${i}">✓ klart</span>`:`<button class="btn sm" data-act="planapply" data-pid="${p.id}" data-i="${i}">Registrera</button>${(()=>{const e=logOpenFor(p,it);return e?`<button class="btn sm ghost" data-act="logskip" data-pid="${p.id}" data-id="${e.id}" title="Avstå med orsak">✕</button>`:""})()}`}</div></div>`,pri)});
-  RA.forEach(a=>{const r=a.r,h=r.h,repl=RP.get(a)||[];
-    G.sell.push(`<div class="sr rls"><div class="m"><div>${flag(h.t)}${tlink(h.t,r.s?r.s.d:h.t)}<span class="pla S">${RLAB[a.k]} ${a.q} st</span></div><div class="mu">${esc(r.s?r.s.n:(h.n||h.t))} · ≈ ${kr(a.amt)} kr · vikt ${f(r.w,1)} %</div><div class="mu" style="white-space:normal">${esc(a.why)}</div>
-      ${repl.length?repl.map((x,ix)=>`<div class="mu" style="white-space:normal;font-size:11.5px">↪ Ersätt med <b class="rk">#${ix+1}</b> ${tlink(x.s.t,x.s.d)} ${x.q} st (≈ ${kr(x.amt)} kr · poäng ${x.s.sc} · RSI ${x.s.rsi}) <span class="chip" data-act="rulebuy" data-pid="${p.id}" data-t="${esc(x.s.t)}" data-q="${x.q}">Köp</span></div>`).join(""):`<div class="mu" style="font-size:11.5px">↪ Ingen ersättare uppfyller reglerna just nu (poäng ≥ 60, trend upp, RSI ≤ ${p.rules.maxRsi}).</div>`}</div>
-      ${urgHTML(a.k)}${decayHTML(r.s)}
-      <div class="p"><button class="btn sm" data-act="rulesell" data-pid="${p.id}" data-t="${esc(h.t)}">Registrera</button></div></div>`)});
-  c.rows.forEach(r=>{if(planHas[r.h.t]||ruleT.has(r.h.t))return;const k=r.sig.k;if(!["SELL","TRIM","BUY","WATCH"].includes(k))return;
-    const g=(k==="SELL"||k==="TRIM")?"sell":k==="BUY"?"buy":"watch";
-    const btn=g==="sell"?`<button class="btn sm ghost" data-act="sell" data-pid="${p.id}" data-t="${esc(r.h.t)}">Sälj…</button>`:g==="buy"?`<button class="btn sm ghost" data-act="buy" data-pid="${p.id}" data-t="${esc(r.h.t)}">Köp mer</button>`:"";
-    pushG(g,`<div class="sr"><div class="m"><div>${g==="buy"?"@@RANK@@":""}${flag(r.h.t)}${tlink(r.h.t,r.s?r.s.d:r.h.t)}<span class="sig ${k}" style="margin-left:8px">${SIGL[k]}</span> <span class="mu" style="font-size:11px">appens signal · vikt ${f(r.w,1)}%</span></div><div class="mu" style="white-space:normal">${esc(r.sig.why[0]||"")}${r.sig.why.length>1?` (+${r.sig.why.length-1})`:""}</div>${g==="sell"?urgHTML(k==="TRIM"?"TAK":"TREND")+decayHTML(r.s):""}</div><div class="p">${btn}</div></div>`,g==="buy"&&r.s?buyPri(r.s,bctx(r)):0)});
-  // (rotationsförslag togs bort 2026-11-04 – satellitlogik)
-  const costSum=()=>{const its=pl?pl.items.filter(i=>i.a==="KÖP"||i.a==="SÄLJ"):[];
-    if(!its.length)return"";let tot=0;
-    its.forEach(i=>{const amt=i.q*i.px*fx(i.ccy);tot+=tradeCost(amt,i.t,i.a==="KÖP"?"buy":"sell").tot});
-    const sum=its.reduce((a,i)=>a+i.q*i.px*fx(i.ccy),0);
-    const sma=its.filter(i=>{const a=i.q*i.px*fx(i.ccy);const m=minTrade(i.t);return m&&a<m});
-    return(tot>0?` Beräknad kostnad för hela omgången: ${kr(tot)} kr (${f(tot/Math.max(1,sum)*100,2)} % av omsatt belopp).`:"")
-      +(sma.length?` <b class="dn">${sma.length} av ${its.length} poster är så små att minimicourtaget dominerar – överväg färre och större affärer.</b>`:"")};
-  const mixTxt=()=>{const m={};(pl?pl.items.filter(i=>i.a==="KÖP"):[]).forEach(i=>{const s0=S[i.t];const k=s0?MK(s0.m[0]).n:"?";m[k]=(m[k]||0)+1});
-    const e=Object.entries(m).sort((a,b)=>b[1]-a[1]);
-    return e.length?` Marknader: ${e.map(x=>esc(x[0])+" "+x[1]).join(" · ")}.`:""};
-  Ui.psec=Ui.psec||{};
-  const sec=(g,lab,col)=>{if(!G[g].length)return"";const rows=g==="buy"?G.buy.slice().sort((a,b)=>b.pri-a.pri).map((x,i)=>x.html.replace("@@RANK@@",`<span class="rk">#${i+1}</span>`)):G[g];const key=p.id+":"+g,openS=!!Ui.psec[key];
-    return`<div class="mh pmh" data-act="psec" data-k="${key}" style="margin:12px 0 4px;cursor:pointer"><h2 style="margin:0;font-size:12px;letter-spacing:1.6px;color:${col};flex:1">${lab} (${G[g].length})</h2><span class="pchev">${openS?"▴":"▾"}</span></div>${openS?(g==="buy"?`<div class="mu" style="font-size:11.5px;margin:0 0 4px">Prioritetsordning: #1 först.${mixTxt()}${costSum()}</div>`:"")+rows.join(""):""}`};
-  const col=Ui.pcol[p.id]===true;
-  const act=items.filter(i=>i.a!=="BEHÅLL"),tot0=(pl&&pl.total)||act.length,done=Math.max(0,tot0-act.length),sum=a=>items.filter(i=>i.a===a).reduce((x,i)=>x+planAmt(i),0),sS=sum("SÄLJ"),sB=sum("KÖP");
-  // Röd knapp = det finns något att räkna: inget förslag, eller ett öppet månads-/kvartalsfönster. En nyare skanning i sig är inget skäl (2026-11-03).
-  const stale=!pl||!pl.scan||monthCheckWindow(p).open||!!quarterDue(p);
-  return`<div class="mod" style="margin-top:10px"><div class="mh pmh" data-act="proptoggle" data-pid="${p.id}"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7"/></svg></div><h2 class="nowrap">FÖRSLAG &amp; SIGNALER</h2><span class="rfb${stale?" stale":""}" data-act="proprefresh" data-pid="${p.id}" title="${stale?"Inaktuellt – uppdatera":"Uppdatera förslag och signaler"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span><span class="pchev">${col?"▾":"▴"}</span></div>
-   <div class="psum mu" style="margin:-2px 0 6px;font-size:12px"><span>Sälj ${G.sell.length} · Köp ${G.buy.length} · Bevaka ${G.watch.length}${pl&&sS+sB>0?` · kassa efter ≈ ${kr((pl.cash||0)+sS-sB)} kr`:""}${pl?`<br><b style="color:var(--tx)">${done}/${tot0} genomförda</b>`:""}</span></div>
-   <div class="pbody"${col?" hidden":""}>
-   ${rulesLine(p,c)}
-   ${pl?`${(()=>{const d=Math.floor((Date.now()-Date.parse(pl.date||""))/864e5);if(!(d>=3))return"";return`<div class="stat WAIT"><b>FÖRSLAGET ÄR ${d} DAGAR GAMMALT</b>Kurser och signaler har ändrats sedan dess. Antal och urval uppdateras inte av sig själva – tryck 🔄 för ett nytt förslag.</div>`})()}
-   <div class="kv"><div><small>Sälj</small><b class="dn">≈ ${kr(sS)} kr</b></div><div><small>Köp</small><b class="up">≈ ${kr(sB)} kr</b></div><div><small>Kassa efter</small><b>≈ ${kr((pl.cash||0)+sS-sB)} kr</b></div></div>`:""}
-   ${sec("sell","SÄLJ / MINSKA","var(--dn)")}${sec("buy","KÖP / ÖKA","var(--up)")}${sec("hold","BEHÅLL","var(--gd)")}
-   ${ideas.length?`<details class="nwd"><summary>Idéer att undersöka (${ideas.length})</summary><div class="mu" style="margin-bottom:6px">Hög momentumpoäng, du äger dem inte.</div><div class="chips">${ideas.map(s=>`<span class="chip" data-go="#/stock/${encodeURIComponent(s.t)}">${esc(s.d)} <span class="${cls(s.chg)}">${sg(s.chg,1)}</span></span>`).join("")}</div></details>`:""}
-   ${pl?`<div class="mu" style="margin-top:8px;font-size:11.5px">Förslaget är modellens räkneexempel och ingen rådgivning. “Registrera” uppdaterar bara appen – du lägger ordern själv i banken. Belopp räknas med dagens kurs.</div><div class="acts"><span class="lnk" data-act="plandel" data-pid="${p.id}">Ta bort förslaget</span></div>
-   <div class="mu" style="margin-top:12px;font-size:11.5px">${esc(pl.title||"Förslag")}${pl.made?" · "+hhmm(new Date(pl.made).toISOString()):""}${pl.scan?" · räknat på skanningen "+hhmm(pl.scan)+" "+TZL+(D.updated&&D.updated!==pl.scan?" (nyare finns: "+hhmm(D.updated)+" UTC)":""):""}</div>${pl.note?`<div class="mu" style="margin:4px 0 8px;font-size:11.5px">${esc(pl.note)}</div>`:""}`:""}
-   ${settingsLine(p)}</div></div>`
-}
 /* ======================= v11: STRATEGIREGLER (stopp, vinstmål, tak, ersättning) ======================= */
 /* ======================= KÄRNMODELLEN – ENDA REGELUPPSÄTTNINGEN =======================
    Specifikationen finns i SPEC.md (2026-11-04). Beslutsmotorn nedan (ruleSignals, autoPlan, signal) är en
@@ -2530,28 +2525,10 @@ function twinSheet(pid){
     if($("#ts1"))$("#ts1").onclick=()=>{tw.h=p.h.map(cp);save();snapshot();closeSheet();route(true);toast(tw.name+" är nu lika "+p.name)};
     if($("#ts2"))$("#ts2").onclick=()=>{p.h=tw.h.map(cp);save();snapshot();closeSheet();route(true);toast(p.name+" är nu lika "+tw.name)}})
 }
-function rebLine(p){
-  // Likaviktningen styrs av kvartalsfönstret (quarterDue) sedan 2026-11-02 – inte av en egen påminnelse.
-  const qd=quarterDue(p);
-  if(qd)return`<div class="stat WAIT" style="margin:0 0 8px"><b>🔁 KVARTALSSKIFTE (${esc(qd.label)})</b>Likaviktningen ingår i förslaget: MINSKA det som vuxit över målvikt, ÖKA det som halkat under. Tryck 🔄 Uppdatera om förslaget inte är räknat efter kvartalsskiftet.</div>`;
-  const day=(D.updated||"").slice(0,10)||todayISO(),d=new Date(day+"T12:00:00Z");let y=d.getUTCFullYear(),m=d.getUTCMonth();
-  let q=null;for(let k=0;k<4&&!q;k++){const mm=m+k,yy=y+Math.floor(mm/12),m2=mm%12;if([2,5,8,11].includes(m2)){const c=lastTradingDay(yy,m2);if(c>d)q=c}}
-  if(!q)return"";const MN=["jan","feb","mar","apr","maj","jun","jul","aug","sep","okt","nov","dec"];
-  return`<div class="mu" style="font-size:11.5px;margin:0 0 6px">🔁 Nästa likaviktning efter ${q.getUTCDate()} ${MN[q.getUTCMonth()]} – ingår då i förslaget.</div>`}
-function rulesLine(p,c){const k=c&&clusters(p,c),big=k&&k.groups.filter(g=>g.w>=25);
-  return twinWarn(p)+(c?massSell(p,c)+fewWarn(p,c)+cashLine(p,c)+costLine(p,c)+(big&&big.length?corrLine(p,c):""):"")+rebLine(p)+reopenLine(p)}
 /* Månadsprövningen räknas en gång per månadsskifte. Räknades den på helgen (fredagens kurser) och man vill
    ha ett nytt förslag med samma prövning – t.ex. för att få med likaviktningen – kan fönstret öppnas igen
    inom tio dagar efter månadsskiftet. (2026-11-03) */
-function reopenLine(p){
-  const MW=monthCheckWindow(p);if(MW.open||!p.mchk)return"";
-  const day=(D.updated||"").slice(0,10)||todayISO();const dd=(Date.parse(day)-Date.parse(MW.dueISO))/864e5;
-  if(!(dd>=0&&dd<=10))return"";
-  const qOpen=!!quarterDue(Object.assign({},p,{qrw:null}));
-  return`<div class="mu" style="font-size:11.5px;margin:0 0 6px">Månadsprövningen räknades ${esc(p.mchk)}. <span class="lnk" data-act="mchkreopen" data-pid="${p.id}">Räkna om hela prövningen på dagens data</span> (ny prövning av hållvillkoren – gör det bara om den förra var fel).${qOpen?` <span class="lnk" data-act="qrwreopen" data-pid="${p.id}">Räkna om bara likaviktning och kassa</span> (hållvillkoren prövas inte om; använd efter att du registrerat försäljningarna).`:""}</div>`}
 /* Inställningsraden (belopp, regler, skanning) ligger längst ner i panelen sedan 2026-11-02 – signalerna ska komma först. */
-function settingsLine(p){
-  return`<div class="kv" style="margin:6px 0 0"><div><small>Belopp att fördela</small><b>${p.cashHint>0?kr(p.cashHint)+" kr":"fri omfördelning"}</b><span class="lnk" data-act="propcash" data-pid="${p.id}" style="font-size:11.5px">ändra ›</span></div><div><small>Regler</small><b style="font-size:13px">Kärna</b><span class="lnk" data-act="rulesedit" data-pid="${p.id}" style="font-size:11.5px">ändra ›</span></div><div><small>Senaste skanning</small><b style="font-size:13px">${D.updated?hhmm(D.updated)+" "+TZL:"–"}</b></div></div>`}
 function rulesSheet(pid){
   const p=getP(pid);if(!p)return;const c=calc(p),pr=profileFor(c.tot),want=pr?pr.n:20;
   sheet(`<h3>Strategiregler – ${esc(p.name)}</h3>
@@ -2924,41 +2901,15 @@ const rulesOf0=p=>Object.assign({},RULE_DEF);   // en regeluppsättning; gamla s
 function costLine(p,c){
   const m=costMode(p,c);if(!m.cap)return"";
   if(!m.tight)return"";
-  return`<div class="stat WAIT" style="margin:0 0 8px"><b>💰 KOSTNADSLÄGE</b>
+  return`<div class="stat WAIT" style="margin:0 0 8px"><b>KOSTNADSLÄGE</b>
     ${kr(m.cap)} kr på ${m.n} innehav ger ${kr(m.post)} kr per post.
     Svensk aktie kostar då <b>${f(m.rtN,2)} %</b> tur och retur, utländsk <b>${f(m.rtU,2)} %</b>.<br>
     Du kan ha <b>${m.maxNord} nordiska</b> innehav men bara <b>${m.maxUtl} utländska</b> innan minimicourtaget äter upp vinsten.
     ${m.onlyNordic?`<br><b>Förslagen begränsas därför till nordiska aktier.</b> Vill du äga utländska: handla högst ${m.maxUtl} innehav, eller slå ihop portföljen med en större.`:""}
     <span class="ii" data-i="costmode">ⓘ</span></div>`}
-/* Korrelation räknas på de 45 senaste stängningskurserna som skannern sparar. */
-function corr(a,b){
-  if(!a||!b||a.length<20||b.length<20)return null;
-  const n=Math.min(a.length,b.length),x=[],y=[];
-  for(let i=1;i<n;i++){x.push(a[a.length-n+i]/a[a.length-n+i-1]-1);y.push(b[b.length-n+i]/b[b.length-n+i-1]-1)}
-  const m=v=>v.reduce((s,q)=>s+q,0)/v.length,mx=m(x),my=m(y);
-  let sxy=0,sx=0,sy=0;
-  for(let i=0;i<x.length;i++){const dx=x[i]-mx,dy=y[i]-my;sxy+=dx*dy;sx+=dx*dx;sy+=dy*dy}
-  return(sx>0&&sy>0)?sxy/Math.sqrt(sx*sy):null}
-function clusters(p,c,TH){
-  TH=TH||0.75;const rows=(c.rows||[]).filter(r=>r.s&&r.s.sp&&r.val>0);
-  if(rows.length<2)return null;
-  const seen=new Set(),out=[];
-  rows.forEach(a=>{
-    if(seen.has(a.h.t))return;
-    const grp=[a];
-    rows.forEach(b=>{if(b.h.t===a.h.t||seen.has(b.h.t))return;
-      const q=corr(a.s.sp,b.s.sp);if(q!==null&&q>=TH){grp.push(b);seen.add(b.h.t)}});
-    if(grp.length>1){seen.add(a.h.t);
-      const w=grp.reduce((x,r)=>x+r.val,0)/c.tot*100;
-      out.push({t:grp.map(r=>r.h.t),w,sec:[...new Set(grp.map(r=>(r.s.sec?SECSV[r.s.sec]||r.s.sec:"–")))]})}});
-  // genomsnittlig parvis korrelation i hela portföljen
-  let sum=0,cnt=0;
-  for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){
-    const q=corr(rows[i].s.sp,rows[j].s.sp);if(q!==null){sum+=q;cnt++}}
-  return{groups:out.sort((a,b)=>b.w-a.w),avg:cnt?sum/cnt:null,n:rows.length}}
 function fewWarn(p,c){
   const n=(p.h||[]).length;if(!n||n>=3)return"";
-  return`<div class="stat BAD" style="margin:0 0 8px"><b>⚠ FÖR FÅ INNEHAV</b>
+  return`<div class="stat BAD" style="margin:0 0 8px"><b>FÖR FÅ INNEHAV</b>
    ${n} innehav är farligt koncentrerat. I backtestet gav <b>ett innehav −6,4 % per år</b> över elva år,
    med sju förlustår och 74,6 % nedgång – trots att enskilda år gav +87 %.
    Två innehav gav 8,3 % och fem förlustår. Tre är minimum, fem rekommenderas.</div>`}
@@ -2970,15 +2921,6 @@ function massSell(p,c){
   const typ={};sel.forEach(r=>{const k=(r.rule&&r.rule.k)||r.sig.k;typ[k]=(typ[k]||0)+1});
   return`<div class="stat WAIT" style="margin:0 0 8px"><b>${sel.length} AV ${rows.length} INNEHAV FÅR SÄLJ</b>
    ${f(w,0)} % av portföljen. Det är väntat efter en bred rekyl: hållvillkoret prövas för alla innehav samtidigt vid månadsskiftet. Modellen gör alla affärer samma dag och köper de nya ledarna direkt – ${sel.length} försäljningar kostar ungefär ${kr(sel.reduce((a,r)=>a+tradeCost(r.val,r.h.t,"sell").tot,0))} kr.</div>`}
-function corrLine(p,c){
-  const k=clusters(p,c);if(!k||!k.n)return"";
-  const big=k.groups.filter(g=>g.w>=25);
-  const avgTxt=k.avg===null?"":`Genomsnittlig samvariation mellan innehaven: <b style="color:var(--tx)">${f(k.avg,2)}</b>${k.avg>0.7?" – mycket hög":k.avg>0.5?" – hög":""}.`;
-  if(!big.length)return`<div class="mu" style="font-size:11.5px;margin:0 0 6px">🔗 ${avgTxt} Inga klumpar över 25 % av portföljen.</div>`;
-  return`<div class="stat WAIT" style="margin:0 0 8px"><b>🔗 INNEHAVEN RÖR SIG IHOP</b>${avgTxt}<br>
-    ${big.map(g=>`<b>${f(g.w,0)} % av portföljen</b> ligger i ${g.t.length} aktier som rör sig nästan identiskt: ${g.t.map(esc).join(", ")}${g.sec.length>1?` (olika sektorer: ${g.sec.map(esc).join(", ")})`:""}.`).join("<br>")}
-    <span class="ii" data-i="corr">ⓘ</span></div>`}
-
 /* Signaluppföljning: logga varje signal och mät utfallet i efterhand. */
 const SIGK="mm_sig";
 function sigLog(){try{return JSON.parse(localStorage.getItem(SIGK))||[]}catch(e){return[]}}
@@ -3031,32 +2973,6 @@ function sigSheet(){
    Måtten är INFORMATION, inte regler. Backtestade i tre körningar: som säljregel gav de
    5–13 % mot referensens 16–17 %, som köpfilter ingen mätbar skillnad. De visas för att du
    ska kunna bedöma hur brådskande en signal är, inte för att utlösa något. */
-function decayOf(s){
-  if(!s)return null;
-  const out=[],warn=[];
-  if(typeof s.obv==="number"){
-    const t=s.obv<-1?"faller":s.obv<0?"svag":"stiger";
-    out.push(`Volymbalans ${t} (${f(s.obv,1)})`);
-    if(s.obv<-1)warn.push("köpstyrkan mattas av – uppgångarna sker på tunn handel");
-  }
-  if(typeof s.athg==="number"){
-    let t=`${f(s.athg,0)} % under högsta notering`;
-    if(typeof s.athc==="number"&&Math.abs(s.athc)>=2)
-      t+=s.athc>0?`, ${f(s.athc,0)} p sämre på en månad`:`, ${f(-s.athc,0)} p bättre på en månad`;
-    out.push(t);
-    if(s.athg>25&&(s.athc||0)>8)warn.push("avståndet till toppen växer snabbt");
-  }
-  if(typeof s.ltop==="number"&&s.ltop>0){
-    out.push(`${s.ltop} ${s.ltop===1?"vecka":"veckor"} med lägre toppar`);
-    if(s.ltop>=4)warn.push("fyra veckor i rad med lägre toppar");
-  }
-  return out.length?{rows:out,warn}:null}
-function decayHTML(s){
-  const d=decayOf(s);if(!d)return"";
-  return`<div class="mu" style="font-size:11.5px;margin:4px 0 0">📉 ${d.rows.map(esc).join(" · ")}${
-    d.warn.length?`<br><b class="dn">${d.warn.map(esc).join(". ")}.</b>`:""}
-    <br><span style="opacity:.75">Information, inte signal. Backtestet visade att försäljning på dessa mått kostade 3–11 procentenheter per år.</span></div>`}
-
 /* Stöd och motstånd: lokala toppar och bottnar de senaste sex månaderna, klustrade till
    zoner. S = stöd (under kursen), M = motstånd (över). ×3 = tre träffar. Heldragen linje
    = minst tre träffar, streckad = färre. Information – styr inga signaler. */
@@ -3135,13 +3051,13 @@ function cashSheet(pid){
 function cashLine(p,c){
   const cc=cashCalc(p),tot=(c&&c.tot)||0;
   if(!tot)return"";
-  if(cc.ofull)return`<div class="stat WAIT" style="margin:0 0 8px"><b>💰 KASSAN ÄR INTE SATT</b>
+  if(cc.ofull)return`<div class="stat WAIT" style="margin:0 0 8px"><b>KASSAN ÄR INTE SATT</b>
     Appen kan inte räkna fram kassan ur affärshistoriken – den börjar efter att portföljen startade.
     <span class="lnk" data-act="cash" data-pid="${p.id}">Ange kassan</span></div>`;
   const andel=cc.tot/tot*100;
   const hög=andel>=5&&cc.tot>1000;
   return`<div class="${hög?"stat WAIT":"mu"}" style="margin:0 0 8px${hög?"":";font-size:11.5px"}">
-    ${hög?"<b>💰 KASSA LIGGER STILL</b>":"💰 "}Kassa ${kr(cc.tot)} kr (${f(andel,1)} % av portföljen).
+    ${hög?"<b>KASSA LIGGER STILL</b>":""}Kassa ${kr(cc.tot)} kr (${f(andel,1)} % av portföljen).
     ${hög?"Med fast kapital är resterna det enda nya kapital som finns – pengar som ligger still är avkastning du inte får.":""}
     <span class="lnk" data-act="cash" data-pid="${p.id}">Ändra</span></div>`}
 function archiveHTML(p){
@@ -3259,26 +3175,6 @@ function idxRet(k,from,to,sek){const I=D.idx&&D.idx[k];if(!I)return null;const a
   let a=at(from),b=at(to||I.d[I.d.length-1]);if(!(a>0&&b>0))return null;
   if(sek){const U=D.idx.USDSEK;if(U){const ua=(()=>{let v=null;for(let i=0;i<U.d.length;i++){if(U.d[i]<=from)v=U.p[i];else break}return v})(),ub=U.p[U.p.length-1];if(ua>0&&ub>0){a*=ua;b*=ub}}}
   return(b/a-1)*100}
-function logSheet(pid){
-  const p=getP(pid);if(!p)return;const L=logEntries(p).slice().sort((a,b)=>(b.dD||b.pd)<(a.dD||a.pd)?-1:1);
-  const n=k=>L.filter(e=>e.st===k).length,fees=L.reduce((a,e)=>a+(e.fee||0),0),from=L.length?L.reduce((m,e)=>e.pd<m?e.pd:m,L[0].pd):null,to=scanISO();
-  const r=from?twr(p,from):null,ox=from?idxRet("OMXSPI",from,to):null,wd=from?idxRet("WORLD",from,to,true):null;
-  const pct=v=>v==null?"–":`<b class="${cls(v)}">${sg(v)}</b>`;
-  const row=e=>`<div class="k" style="padding:6px 2px;border-bottom:1px solid var(--ln);font-size:12px"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(e.pd)} · <b>${esc(e.a)}</b> ${flagOf(e.t)} <b class="tlk" data-act="gostock" data-t="${esc(e.t)}">${esc((S[e.t]||{d:e.t}).d)}</b></span><span class="chip ${e.st==="done"?"on":""}" style="font-size:10.5px">${LOGST[e.st]||e.st}</span></div>
-    <div class="mu" style="font-size:11px">Förslag: ${e.qP?`${f(e.qP,0)} st à ${f(e.pxP)} ${esc(e.ccy)} ≈ ${kr(e.amtP)} kr`:"–"} · modell ${esc(e.mv)} · poäng ${e.sc!=null?f(e.sc,1):"–"} · plats ${e.rk||"–"} · inst. stöd ${e.inst==null?"–":e.inst?"ja":"nej"}${radarFor(e.t).length?` <span class="tlk" data-go="#/radar/${enc("t:"+e.t)}">Radar ›</span>`:""}</div>
-    ${e.qD?`<div class="mu" style="font-size:11px">Genomfört ${esc(e.dD||"")}: ${f(e.qD,0)} st à ${f(e.pxD)} ${esc(e.ccy)} = ${kr(e.amtD)} kr · courtage ${kr(e.fee||0)} kr${e.amtP?` · mot förslag ${sg((e.amtD/e.amtP-1)*100)}`:""}</div>`:""}
-    ${e.note?`<div class="mu" style="font-size:11px">Avsteg: ${esc(e.note)}</div>`:""}${e.why?`<div class="mu" style="font-size:11px;opacity:.8">${esc(e.why)}</div>`:""}
-    ${e.st==="open"?`<div class="acts" style="margin-top:4px"><button class="btn sm" data-act="logexec" data-pid="${p.id}" data-id="${e.id}">Registrera</button><button class="btn sm ghost" data-act="logskip" data-pid="${p.id}" data-id="${e.id}">Avstår…</button></div>`:""}</div>`;
-  sheet(`<h3>📒 Transaktionslogg – ${esc(p.name)}</h3><p class="mu" style="margin-top:-4px;font-size:12px">Varje förslagsrad loggas när den räknas och följs tills den är genomförd, avstådd eller ersatt. Information – styr inget (SPEC § 17).</p>
-  <div class="kv" style="margin:8px 0"><div><small>Rader</small><b>${L.length}</b></div><div><small>Genomförda</small><b>${n("done")+n("partial")}</b></div><div><small>Avvikelser</small><b class="${n("skipped")+n("superseded")+n("manual")?"dn":""}">${n("skipped")+n("superseded")+n("manual")}</b></div><div><small>Öppna</small><b>${n("open")}</b></div><div><small>Courtage</small><b>${kr(fees)} kr</b></div><div><small>Realiserat</small><b class="${cls(p.re||0)}">${(p.re||0)>=0?"+":"−"}${kr(Math.abs(p.re||0))} kr</b></div></div>
-  ${from?`<h4 style="margin:10px 2px 6px">Sedan ${esc(from)} (t.o.m. ${esc(to)})</h4><div class="kv"><div><small>Portföljen, tidsviktat*</small>${pct(r)}</div><div><small>OMXSPI</small>${pct(ox)}</div><div><small>MSCI World i SEK</small>${pct(wd)}</div></div><div class="mu" style="font-size:11px;margin-top:4px">*Ur appens dagliga ögonblicksbilder, rensat för ${flowsFor(p).src}. Kräver att appen öppnats regelbundet. Modellportfölj utan avsteg = demoportföljen.</div>`:""}
-  <div class="acts" style="margin:8px 0 0"><button class="btn sm ghost" data-act="flows" data-pid="${p.id}">💵 Insättningar/uttag${(p.flows||[]).length?` (${p.flows.length})`:""}</button></div>
-  <div class="acts" style="margin:10px 0"><button class="btn sm ghost" id="lgcp">📋 Kopiera som text</button></div>
-  ${L.length?L.map(row).join(""):'<div class="empty">Inga rader ännu – loggen fylls när nästa förslag räknas.</div>'}`,()=>{$("#lgcp").onclick=()=>{
-    const T=[`Transaktionslogg ${p.name} · app ${APPV} · ${new Date().toLocaleString("sv-SE")}`,`Rader ${L.length}, genomförda ${n("done")+n("partial")}, avvikelser ${n("skipped")+n("superseded")+n("manual")}, courtage ${kr(fees)} kr`];
-    if(from)T.push(`Sedan ${from}: portfölj ${r==null?"–":sg(r)}, OMXSPI ${ox==null?"–":sg(ox)}, MSCI World SEK ${wd==null?"–":sg(wd)}`);
-    L.forEach(e=>T.push(`${e.pd} ${e.a} ${e.t} ${LOGST[e.st]||e.st} | förslag ${e.qP} st à ${e.pxP} ${e.ccy} (${e.amtP} kr) poäng ${e.sc??"–"} plats ${e.rk||"–"} | ${e.qD?`genomfört ${e.dD} ${e.qD} st à ${e.pxD} = ${e.amtD} kr courtage ${e.fee||0} kr`:""}${e.note?" | avsteg: "+e.note:""}${e.why?" | "+e.why:""}`));
-    navigator.clipboard&&navigator.clipboard.writeText(T.join("\n")).then(()=>toast("Kopierat"),()=>toast("Kunde inte kopiera"))}})}
 /* ---------- INSTITUTIONELL RADAR (SPEC § 12 – information, styr inget; arbetslista 8, 2026-11-11) ----------
    Läser radar.json (skrivs av radar.yml varje morgon): 13F-förändringar hos utvalda förvaltare, 13D/13G-flaggningar ≥ 5 %,
    ARK:s dagliga köp/sälj och FI:s insynsregister. Korsas mot topp 20 (2.0) och portföljernas innehav. Ingen rad i förslaget
@@ -3520,7 +3416,6 @@ function sortRows(rows){
   else a.sort((x,y)=>y.val-x.val);
   return a
 }
-Ui.pcol=(()=>{try{return JSON.parse(localStorage.getItem("mm_pcol")||"{}")}catch(e){return{}}})();
 /* ---------- DEMO-DATA (visas bara när data.json saknas) ---------- */
 function horizonOf(s){const r1=s.r1m||0,r3=s.r3m||0,r6=s.r6m||0,eg=s.eg||0,rg=s.rg||0;
   if(s.sc>=60&&r1>5&&s.a50&&s.macd>0&&r3>10)return["1-3","Starkt kortsiktigt momentum: stark 1–3 mån-avkastning, över SMA50 och MACD uppåt."];
