@@ -1,4 +1,4 @@
-# MomentumMate – läge 2026-12-16 (3.0 steg 0)
+# MomentumMate – läge 2026-12-16 (3.0 steg 1)
 
 Regelverket står i `SPEC.md` (modell 2.0); handboken i `docs/HANDBOK.md` beskriver verktyget, arkitekturen och alla funktioner; testplanen i `TESTPLAN_2.0.md`. Detta dokument säger var saker står. Alla fyra finns i repots rot/`docs/` och i claude.ai-projektet (`claude/`).
 
