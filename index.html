@@ -157,14 +157,7 @@ h4[data-i]{cursor:pointer}
 .btn.up{background:#143a24;color:#7ddc9b;border:1px solid #1f5a36}
 .acts.one{flex-wrap:nowrap;gap:6px}.acts.one .btn{flex:1 1 auto;padding:7px 8px;font-size:12.5px;line-height:1.2;white-space:nowrap}
 .wide{width:100%}
-/* hero (börsvy) */
-.hero{background:linear-gradient(180deg,#1a1408,#0a0805);border:1px solid var(--bd);border-radius:18px;margin-top:8px;padding:8px 10px 6px;position:relative}
-.hero svg{width:100%;height:54px;display:block;filter:drop-shadow(0 0 7px #e8b64a99)}
-.ax{display:flex;justify-content:space-between;padding:2px 6px 0}
 .ii{color:var(--ac);font-size:15px;margin-left:6px;font-weight:400;vertical-align:super}
-.trc{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:14px;margin:10px 0}
-.ring{--p:0;width:84px;height:84px;border-radius:50%;background:conic-gradient(from 0deg,#8a5a12,#ffd166 calc(var(--p)*1%),#2b2314 0);display:grid;place-items:center;box-shadow:0 0 24px #e8b64a44;position:relative;flex:none}
-.ring:after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--card)}.ring b{position:relative;z-index:1;font-size:20px}
 /* portfölj */
 .alloc{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:12px 0 8px;background:var(--bd)}
 .leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--mu)}.leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
@@ -199,11 +192,8 @@ nav a.on{color:var(--gd)}nav a.on svg{filter:drop-shadow(0 0 5px #e8b64a)}
 #intro.gone{opacity:0;pointer-events:none}
 .about{background:#17130b;border:1px solid #241d10;border-radius:12px;padding:9px 11px;margin:10px 0 4px}
 .about .fc{font-size:11.5px;line-height:1.35}.about .abt{font-size:13px;line-height:1.4;margin-top:4px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.sumx{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:12px 14px;margin:8px 0}
-.sumx .sx-l{min-width:0}.sumx .sx-r{flex:none;text-align:center;cursor:pointer}.sumx .ring{width:72px;height:72px;margin:0 auto}.sumx .ring b{font-size:17px}.sumx .ring:after{inset:8px}
-.chip.mk{padding:5px 6px;gap:3px}.chips.mkrow{flex-wrap:wrap;gap:5px}
+.chip.mk{padding:5px 6px;gap:3px}
 .fg{font-size:13px;margin-right:4px;vertical-align:-1px}
-.gb{font-size:12px;margin-left:6px;background:#1b1508;border:1px solid var(--bd);border-radius:7px;padding:1px 6px;vertical-align:1px;cursor:pointer}
 .mkm.cmp{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:10px 12px;margin-bottom:8px}
 .mkm .dh{width:36px;height:36px;display:grid;place-items:center;font-size:24px;color:var(--gd);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .mkm .ico2{font-size:24px}.mkm.drag{position:relative;z-index:6;box-shadow:0 8px 30px #000a,0 0 0 1px var(--gd);background:#1b1508}
@@ -216,7 +206,6 @@ details.nwd summary::-webkit-details-marker{display:none}details.nwd summary:aft
 .htx{color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.6px;margin:0 2px;white-space:nowrap}
 .rep.soon{background:rgba(255,255,255,.16);border-color:#fff;color:#fff}
 .tlk{color:var(--gd);text-decoration:underline;text-decoration-color:#e8b64a66;cursor:pointer}
-.pfrow{flex-wrap:wrap;gap:6px}
 .pbody[hidden],.psum[hidden]{display:none!important}
 .pchev{margin-left:8px;color:var(--gd);font-size:15px}
 .pmh{cursor:pointer;-webkit-user-select:none;user-select:none}
@@ -255,7 +244,6 @@ details.nwd summary::-webkit-details-marker{display:none}details.nwd summary:aft
 .bub.me{align-self:flex-end;background:#2a2010;border-radius:14px 14px 4px 14px}
 .lnk{color:var(--gd);font-weight:600;cursor:pointer;white-space:nowrap}
 .imp td,.imp th{font-size:11px;padding:3px 5px;border-bottom:1px solid #1a160d;text-align:left;white-space:nowrap}.imp{border-collapse:collapse;width:100%}
-.ovx{overflow-x:auto;margin:6px 0 10px}
 select.sm{padding:8px;font-size:14px}
 nav a{min-width:0}nav a svg{width:21px;height:21px}
 
@@ -310,7 +298,6 @@ const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u03
 const HZ={"1-3":["1–3 mån","#ffd166"],"3-6":["3–6 mån","#e8b64a"],"6-12":["6–12 mån","#d09a3a"],"12-24":["1–2 år","#b08a4a"],"24+":["2+ år","#a09070"],none:["Avvakta","#7a7262"]};
 const hz=h=>{const x=HZ[h]||HZ.none;return `<span class="hz" style="color:${x[1]};border-color:${x[1]}66">${x[0]}</span>`};
 const SIGL={SELL:"SÄLJ",TRIM:"MINSKA",WATCH:"BEHÅLL",BUY:"ÖKA",HOLD:"BEHÅLL",NA:"–"};
-const ic=k=>({sma50:"📈 ",rsi:"⚡ ",fib:"📐 ",decay:"📉 ",level:"〓 ",struct:"⟷ "}[k]||"• ");
 /* Flaggor i kortets sidhuvud: ett ord i versaler, färg efter betydelse. Grönt = stöd/stigande,
    gult = neutralt, rött = svaghet. Ikonerna togs bort 2026-10-22. */
 function flagChip(a){
@@ -321,13 +308,11 @@ function flagChip(a){
   else if(/under toppen/i.test(s)){txt=s.replace(/under toppen/i,"under ATH").toUpperCase();cls="dn"}
   else if(/lägre toppar & bottnar/i.test(s)){txt="NEDTREND";cls="dn"}
   else if(/lägre toppar/i.test(s)){const m=s.match(/^(\d+)/);txt="LÄGRE TOPPAR"+(m?" "+m[1]+" V":"");cls="dn"}
-  else if(/svag/i.test(s)){txt="SVAG";cls="dn"}
   else {txt=(s||t).toUpperCase().slice(0,18);cls="dn"}
   return`<span class="fc ${cls}" data-act="tip" data-tip="${esc(t)}">${esc(txt)}</span>`}
 /* Sidhuvudets signalknappar (ägarens val 2026-11-24): STÖD/MOTSTÅND, VOLYMBALANS, NEDTREND, N % UNDER ATH (+ BLANKNING i shortChip).
    LÄGRE TOPPAR N V och VIDGANDE/SMALNANDE visas bara som text i det utfällda kortet. */
 const flagChips=s=>[...new Set((s.al||[]).filter(a=>(a.k==="decay"||a.k==="level")&&!/v lägre toppar/i.test(a.s||"")).map(flagChip))].slice(0,5).join("");
-const shortA=a=>({decay:a.s||"Tappar kraft",level:a.s||"Vid nivå",struct:a.s||"Struktur"}[a.k]||a.t);
 
 /* ---------- DATA ---------- */
 let D=null,S={},SL=[],DEMO=false,OLD=false,H={};
@@ -359,7 +344,6 @@ function decayAlerts(s){
   const nz=srNear(s,3)[0];
   if(nz)out.push({k:"level",s:`${nz.role==="stöd"?"Vid stöd":"Vid motstånd"} ${f(nz.lvl,0)}`,
     t:`Kursen ligger ${sg(nz.dist,1)} från ${nz.role}et vid ${f(nz.lvl,2)} (${nz.n} träffar${nz.both?", både tak och golv":""}). ${nz.role==="stöd"?"Håller stödet är det ett läge att köpa strax ovanför. Bryts det på hög volym är det ett tecken på svaghet.":"Här har aktien vänt ned förut. Ett utbrott på hög volym gör nivån till nytt stöd."}`});
-  /* SVAG (hög poäng men svag senaste tiden) borttagen 2026-11-24 – överlappar LÄGRE TOPPAR (28 av 39 aktier). */
   return out}
 function scrubLegacy(s){
   if(!s)return s;
@@ -388,8 +372,8 @@ function dtSort(){const dt=D&&D.rank&&D.rank.DT;if(!dt)return;["cand","near"].fo
 function indexData(){
   S=D.stocks;SL=Object.values(S);
   // 2026-11-23: all visning av "poäng" (momentumstapeln, exporter, sektorer, horisont) ska vara modellens 2.0-poäng.
-  // 1.0-poängen sparas i sc1 för jämförelsen i regelarket. SC() läser sc2 som förut, så rankning och förslag påverkas inte.
-  SL.forEach(s=>{scrubLegacy(s);s._k=norm(s.d+" "+s.n+" "+s.t);if(typeof s.sc2==="number"&&s.sc1===undefined){s.sc1=s.sc;s.sc=s.sc2}});
+  // 1.0-poängen visas inte längre (3.0 steg 0, 2026-12-16); SC() läser sc2, så rankning och förslag påverkas inte.
+  SL.forEach(s=>{scrubLegacy(s);s._k=norm(s.d+" "+s.n+" "+s.t);if(typeof s.sc2==="number")s.sc=s.sc2});
   // rankningslistor från gammal data
   if(D.rank)Object.values(D.rank).forEach(r=>{if(r){delete r.val;delete r.grm;delete r.mgf}});
   dtSort();
@@ -432,33 +416,14 @@ function dataStatusHTML(){
   return`<div class="stat ${g?"BAD":"WAIT"}" style="margin:0 0 8px;font-size:11.5px"><b>${g?"⛔ DATAPROBLEM":"✅ Datakontroll "+dhm(DC.updated)}</b> ${g?esc(g):row}${DC.own_flagged&&DC.own_flagged.length?"<br>Egna innehav flaggade: "+DC.own_flagged.map(esc).join(", "):""}${DC.gone&&DC.gone.length?"<br>Borta ur listorna sedan i går: "+DC.gone.length:""}${g?(scanGate()?runLink("scan.yml","<br>Starta skanningen nu ›"):runLink("datacheck.yml","<br>Kör datakontrollen nu ›")):""}</div>`}
 
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-01-b";
+const APPV="2026-12-16-a";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
-function migrateTP(){
-  // Stänger av vinstmålet en gång i befintliga portföljer, med notering om varför.
-  try{
-    if(localStorage.getItem("mm_tpmig2"))throw "done";
-    let n=0;
-    (P.ps||[]).forEach(p=>{if(!p.rules)return;
-      if(p.rules.tp>0){p._tpOld=p.rules.tp;p.rules.tp=0;n++}
-      });
-    localStorage.setItem("mm_tpmig","1");localStorage.setItem("mm_tpmig2","1");
-    if(n){save();setTimeout(()=>toast(`Vinstmålet avstängt i ${n} ${n===1?"portfölj":"portföljer"} – kostade 1,5 %/år i backtestet`),1400)}
-  }catch(e){}
-  // 2026-10-21: kärnmodellen blir standard. 2026-11-04: satellitläget borttaget – rulesOf0 ignorerar sparade fält.
-  try{
-    let n=0;(P.ps||[]).forEach(p=>{if(!p.rules){p.rules=Object.assign({},RULE_DEF);return}
-      if(p.rules.mode)return;                          // redan migrerad eller satt av användaren
-      p._rulesOld=Object.assign({},p.rules);p.rules=Object.assign({},RULE_DEF,{cap:p.rules.cap||10,bandIn:p.rules.bandIn||10});
-      delete p.plan;n++});                              // det sparade förslaget bygger på gamla regler
-    if(n){save();setTimeout(()=>toast(`Kärnmodellen är nu standard i ${n} ${n===1?"portfölj":"portföljer"} – 23 % mot 16 % i backtestet. Tryck på den röda knappen för nya förslag.`),2600)}
-  }catch(e){}
-}
 const uid=()=>Math.random().toString(36).slice(2,9);
 /* Dubbla poster i samma aktie (från äldre versioner) slås ihop – annars får aktien flera rader i förslag och signaler. */
-function mergeLots(){let n=0;(P.ps||[]).forEach(p=>{const by={};const out=[];(p.h||[]).forEach(h=>{const e=by[h.t];if(e){const nq=e.q+h.q;e.c=nq?(e.q*e.c+h.q*h.c)/nq:e.c;e.q=nq;if(h.d&&(!e.d||h.d<e.d))e.d=h.d;e.pk=Math.max(e.pk||0,h.pk||0)||e.pk;n++}else{by[h.t]=h;out.push(h)}});p.h=out});if(n)save();return n}
+function mergeLots(){(P.ps||[]).forEach(p=>{if("targetN" in p){delete p.targetN;save()}});   // targetN (låst målantal) borttaget 2026-12-16 – § 4 styr
+  let n=0;(P.ps||[]).forEach(p=>{const by={};const out=[];(p.h||[]).forEach(h=>{const e=by[h.t];if(e){const nq=e.q+h.q;e.c=nq?(e.q*e.c+h.q*h.c)/nq:e.c;e.q=nq;if(h.d&&(!e.d||h.d<e.d))e.d=h.d;n++}else{by[h.t]=h;out.push(h)}});p.h=out});if(n)save();return n}
 const getP=id=>P.ps.find(p=>p.id===id);
 try{mergeLots()}catch(e){}
 function _addHolding(p,t,q,c,d,ex){const h=p.h.find(x=>x.t===t);if(h){const nq=h.q+q;h.c=(h.q*h.c+q*c)/nq;h.q=nq;if(d<h.d)h.d=d}else p.h.push(Object.assign({t,q,c,d},ex||{}));p.tx.unshift({k:"buy",t,q,px:c,d});p.tx=p.tx.slice(0,100)}
@@ -484,7 +449,6 @@ function signal(r,n,R){
 let PKD=false;setInterval(()=>{if(PKD){PKD=false;try{save()}catch(e){}}},5000);
 function calc(p){
   const rows=p.h.map(h=>{const s=S[h.t],px=s&&s.px>0?s.px:(h.lp>0?h.lp:h.c),F=fx(s?s.ccy:(h.ccy||"SEK")),val=h.q*px*F,cost=h.q*h.c*F,prev=s?px/(1+s.chg/100):px;
-    if(p.rules&&px>(h.pk||h.c)){h.pk=px;PKD=true}
     return{h,s,px,F,val,cost,pnl:val-cost,ret:(px/h.c-1)*100,day:h.q*(px-prev)*F,hl:health(h)}});
   const tot=rows.reduce((a,r)=>a+r.val,0),cost=rows.reduce((a,r)=>a+r.cost,0),day=rows.reduce((a,r)=>a+r.day,0);
   rows.forEach(r=>{r.w=tot?r.val/tot*100:0});
@@ -559,11 +523,8 @@ const srow=s=>`<div class="sr" data-go="#/stock/${encodeURIComponent(s.t)}"><div
 
 
 /* ---------- SMÅ KOMPONENTER ---------- */
-function spark(a,w=64,h=26){if(!a||a.length<2)return`<svg class="sp" viewBox="0 0 ${w} ${h}"></svg>`;const mn=Math.min(...a),mx=Math.max(...a),r=(mx-mn)||1;const pts=a.map((v,i)=>(i/(a.length-1)*(w-2)+1).toFixed(1)+","+(h-2-(v-mn)/r*(h-4)).toFixed(1)).join(" ");return`<svg class="sp" viewBox="0 0 ${w} ${h}"><polyline points="${pts}" fill="none" stroke="${a[a.length-1]>=a[0]?"#e8b64a":"#f0846f"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
-function heroSvg(L){const n=L.length;if(n<2)return"";const r=[...L].reverse(),mn=Math.min(...r.map(x=>x.sc))-2,mx=Math.max(...r.map(x=>x.sc))+2;const Q=r.map((x,i)=>[i/(n-1)*290+5,46-(x.sc-mn)/(mx-mn)*38]);let d="M"+Q[0];for(let i=1;i<n;i++){const m=(Q[i-1][0]+Q[i][0])/2;d+=`C${m},${Q[i-1][1]} ${m},${Q[i][1]} ${Q[i]}`}return`<svg viewBox="0 0 300 54" preserveAspectRatio="none"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#8a5a12"/><stop offset="1" stop-color="#ffd166"/></linearGradient></defs><path d="${d}" fill="none" stroke="url(#gg)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="${Q[n-1][0]}" cy="${Q[n-1][1]}" r="5" fill="#ffe7a8"/></svg>`}
 const trendArrow=s=>{const k=s.strc&&s.strc.k;const up=k==="upp"||(!k&&s.a200&&(s.m121||0)>0),dn=k==="ned"||(!k&&!s.a200);
   return`<div class="tarrow ${up?"up":dn?"dn":""}" style="color:${up?"var(--up)":dn?"var(--dn)":"var(--gd)"}" title="Långsiktig trend: ${up?"stigande":dn?"fallande":"sidledes"}">${up?"↗":dn?"↘":"→"}</div>`};
-const alerts=s=>s.al&&s.al.length?`<div class="al">${s.al.slice(0,2).map(a=>`<span class="ab ${a.k}">${ic(a.k)}${shortA(a)}</span>`).join("")}${s.al.length>2?`<span class="ab">+${s.al.length-2}</span>`:""}</div>`:"";
 
 const coName=s=>(!s.n||s.n===s.t||s.n===s.d)?'<span style="font-style:italic;opacity:.7">Namn saknas från Yahoo</span>':esc(s.n);
 /* Ett och samma aktiekort överallt: börsdesk, daghandel och portfölj. I portföljläge (o.hold)
@@ -594,7 +555,6 @@ function card(s,i,o={}){
 /* Aktiesidan – samma överallt. Byggd om 2026-10-21 för kärnmodellen: tre tal avgör allt
    (plats, 12-1, läge mot SMA200), grafen visar var stopp, köpzon och mål ligger. Teknik-raden,
    placeringshorisont och daghandelsfilter togs bort – de hörde till den gamla signalmotorn. */
-function daysAbove200(s){const sp=s.sp||[];if(!s.a200)return 0;let n=0;for(let i=sp.length-1;i>=0;i--){if(sp[i]>0)n++;else break}return Math.min(n,45)}
 function detail(s,mk,extra="",pre=""){
   const rk=rankOf(s.t),tot=rankMap().n,R=rulesOf0({rules:{}}),tp=tradePlan(s,R),key=s.t;
   const st=s.strc&&s.strc.k,stl={upp:"Högre toppar & bottnar",ned:"Lägre toppar & bottnar",sidled:"Sidled",kil:"Smalnande",vidgande:"Vidgande"}[st];
@@ -784,12 +744,6 @@ function valueHTML(k,st){const L=st.r.all.map(t=>S[t]).filter(x=>x&&x.lt3&&x.lt3
   ${L.length?L.slice(0,n).map((s,i)=>card(s,i+1,{mk:k,compact:true,sub:`3 år: <b class="up">${f(s.lt3.cagr,1)} %/år</b> · jämnhet ${f(s.lt3.r2,2)} · största ras ${f(s.lt3.mdd,0)} % · ${s.lt3.yp} av 3 år upp`})).join("")+(L.length>n?`<button class="btn ghost wide" data-act="more" data-k="${vk}">Visa fler (${L.length-n})</button>`:""):'<div class="empty">Inga aktier ännu – fälten räknas av skanningen (kräver tre års kurshistorik).</div>'}`}
 /* PRICE TARGET (2026-11-23, information): störst uppsida mot analytikernas konsensusriktkurs (analysts.json), minst 5 analytiker.
    Uppsidan räknas mot aktuell kurs. Kvoter över 4× eller under 0,25× tas bort (valuta/enhetsfel, t.ex. pence mot pund). */
-/* Price target-fliken borttagen ur Börsdesken 2026-11-25 efter T12 (ägarbeslut); riktkursen finns kvar på aktiekortet. */
-function ptHTML(k,st){const ok=new Set(st.r.all);const L=[];if(AN&&AN.stocks)for(const t in AN.stocks){const a=AN.stocks[t],s=S[t];if(!s||!ok.has(t)||!(a.tgt>0)||!(s.px>0)||!((a.n||0)>=5))continue;const q=a.tgt/s.px;if(q>4||q<0.25)continue;L.push({s,a,up:(q-1)*100})}
-  L.sort((x,y)=>y.up-x.up);
-  const pk="pt:"+k,n=Ui.shown[pk]||50;
-  return`<div class="mu" style="margin:0 2px 8px;font-size:12px"><div class="stat WAIT" style="margin:0 0 8px;font-size:12px"><b>OBS – INGET KÖPLÄGE</b>Backtest T12 (USA 2015–2026, ca 1 500 aktier): tiondelen med störst uppsida gick i median 3 pe <i>sämre</i> än snittet på 6 mån och slog det bara i 44 % av fallen. Stor uppsida betyder oftast att kursen har fallit. Höjda riktkurser gav bara ca 1 pe bättre än sänkta.</div>${L.length} aktier med riktkurs, sorterade efter uppsida mot analytikernas konsensusriktkurs (minst 5 analytiker). Uppsidan räknas mot appens senaste kurs, så den ändras under dagen. Riktkursen släpar efter kursen. Information – styr inget.</div>
-  ${L.length?L.slice(0,n).map((x,i)=>card(x.s,i+1,{mk:k,compact:true,sub:[x.a.rec!=null?(()=>{const r=anRec(x.a.rec),c=x.a.rec<=2.5?"#3fb67a":x.a.rec<=3.5?"#e8b64a":"#e86b5c";return`<b style="color:${c}">${r.toUpperCase()}</b>`})():"",`Riktkurs ${f(x.a.tgt,2)}`,`<b class="up">uppsida ${sg(x.up,0)}</b>`,`${x.a.n} analytiker`,x.a.pt30?`30 d: <b class="up">${x.a.pt30.up} höjt</b>/<b class="dn">${x.a.pt30.dn} sänkt</b>`:"",x.a.asof?esc(x.a.asof):""].filter(Boolean).map(z=>`<span style="white-space:nowrap">${z}</span>`).join(" · ")})).join("")+(L.length>n?`<button class="btn ghost wide" data-act="more" data-k="${pk}">Visa fler (${L.length-n})</button>`:""):'<div class="empty">Ingen riktkursdata för marknaden ännu.</div>'}`}
 function mktTabs(k,st){let tab=Ui.mtab||"mom";if(!["mom","val","dt","all"].includes(tab))tab="mom";const r=st.r;let body="";
   if(tab==="mom"){const L=st.L;body=(L.map(s=>card(s,L.indexOf(s)+1,{mk:k})).join("")||'<div class="empty">Inga aktier i listan.</div>')+`<div class="acts" style="margin-top:8px"><button class="btn sm ghost" data-act="tab" data-k="${k}" data-v="all">Hela rankningen (${r.all.length}) ›</button></div>`}
   else if(tab==="val")body=valueHTML(k,st);
@@ -846,17 +800,13 @@ function closeSheet(){SH.classList.remove("on");PN.style.transform=""}
 let toastT;function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),Math.max(2200,Math.min(7000,String(t).length*55)))}
 const F=" <p class='mu'>Modell – inte en prognos eller finansiell rådgivning.</p>";
 const INFO={
-graf:()=>["Poängkurvan","<p>Grafen är <b>inte en kurs över tid</b>. Varje punkt är en aktie i rankingen, från plats 25 längst till vänster till <b>plats 1 längst till höger</b> (den ljusa punkten).</p><p><b>Brant mot slutet:</b> få aktier sticker ut. <b>Jämn kurva:</b> momentumet är brett och många ligger nära toppen.</p>"],
 signaler:()=>["Flaggor","<p>Tre slags flaggor, alla information – ingen styr rankningen:</p><p>📉 <b>Försämring:</b> volymbalansen faller, flera veckor med lägre toppar, snabbt växande avstånd till toppen, eller hög poäng med svag senaste tid. Backtestet visade att försäljning på dessa kostade 3–11 procentenheter – därför är de flaggor, inte regler.</p><p>⟷ <b>Struktur:</b> lägre toppar och bottnar (nedtrend), smalnande intervall (utbrott väntas) eller vidgande svängar.</p><p>〓 <b>Vid nivå:</b> kursen ligger inom tre procent av ett stöd eller motstånd med minst två träffar.</p><p>De tidigare flaggorna för SMA50, RSI och Fibonacci togs bort 2026-10-21 – de hörde till den gamla signalmotorn.</p>"+F],
-dag:()=>["Daghandelsfilter","<p>Aktien är en kandidat bara om <b>alla fem</b> kriterier uppfylls:</p><p>1. Pris över gårdagens high<br>2. Gårdagens stängning över SMA200<br>3. Pris över dagens pre-market high<br>4. Pris över dagens öppningskurs<br>5. Pre-market volym ≥ 50 000</p><p>➖ betyder att kriteriet inte kan bedömas (t.ex. svenska aktier saknar pre-market, eller marknaden har inte öppnat än). Dagens kandidater: <b>"+(H.dc||0)+"</b>.</p>"+F],
-hz:()=>["Placeringshorisont","<p>Varje aktie får en flagga för vilken tidshorisont som passar bäst just nu, enligt fasta regler i skannern:</p><p><b>1–3 mån:</b> starkt kortsiktigt momentum (stark 1–3 mån-avkastning, över SMA50, MACD uppåt).</p><p><b>3–6 mån:</b> etablerad uppåttrend över SMA50 och SMA200.</p><p><b>6–12 mån:</b> trenden håller och vinst/omsättning växer.</p><p><b>1–2 år:</b> långsiktig trend intakt över SMA200.</p><p><b>Avvakta:</b> ingen tydlig setup just nu.</p>"+F],
-profile:()=>["Antal innehav efter portföljstorlek","<p><b>Över cirka 160 000 kr: 20 innehav.</b> Det är den validerade kärnan: 22,6 % per år i rensat data, Sharpe 1,01, nedgång ca −35 % i sämsta skedet, 188 dagars innehav, 28 köp per år. Inget stopp – stopp på 15 och 25 % testades och kostade avkastning utan att mildra nedgången nämnvärt.</p><p><b>Under cirka 160 000 kr: 5 innehav, bara nordiska aktier.</b> Gränsen kommer från minimicourtaget: 29 kr per affär på utländska aktier och 1 kr på nordiska. Vid poster under 32 000 kr äter 29 kr upp vinsten. Fem nordiska innehav är inte separat validerade i kärnläget – det är en kostnadsslutsats, inte ett backtest av små portföljer. Räkna med djupare nedgång än −35 % med så få innehav.</p><p>Gränsen 160 000 kr är 5 × 32 222 kr, där 32 222 är beloppet där 29 kr courtage slutar dominera.</p>"],
-costmode:()=>["Kostnadsläge","<p>Nordea tar 0,09 % courtage med lägst 29 kr för utländska aktier men lägst 1 kr för nordiska. Utländska aktier har dessutom 0,266 % växlingsavgift per affär (mätt på dina egna avräkningsnotor). Det ger helt olika utrymme: 50 000 kr bär 45 nordiska innehav men bara 1 utländskt innan avgiften äter upp vinsten.</p><p><b>Vad appen gör i kostnadsläge:</b> nya köp begränsas till nordiska aktier ur topp 5, utländska innehav utöver vad kapitalet bär föreslås sålda (sämst rankade först) och antalet innehav hålls på 5. Försäljningarna sker vid nästa förslag, inte vid månadsprövningen – det är ett kostnadsbeslut, inte ett hållvillkor.</p><p>Kostnaden vägs också in i ordningen bland kandidater: en dyr aktie väljs bara när dess rankning täcker merkostnaden. Backtestet: dubbla kostnader sänkte kärnan från 22,6 till 18,6 % per år – kostnaden är den enskilt största kända förlustposten.</p>"],
+profile:()=>["Antal innehav efter portföljstorlek","<p><b>Kapital 161 000 kr eller mer: 20 innehav, alla marknader, målvikt 5 %</b> (SPEC § 4). 15/20/25/30 innehav prövades under 2.0 (#80, 2026-11-05) – 20 står kvar. Inget stopp, inget band, inget tak: alla sådana regler är testade och förkastade (§ 11).</p><p><b>Under 161 000 kr (kostnadsläge): 7 innehav, bara nordiska aktier, målvikt 14,3 %</b> (§ 4, § 8). Gränsen kommer från minimicourtaget: 29 kr på utländska poster, 1 kr på nordiska; vid poster under 32 222 kr dominerar de 29 kronorna. Antalet 7 valdes i #78/#83 (5–10 innehav prövade; alla över 5 slog 5 i Calmar och Sharpe). Backtest kostnadsläge: 28,9 % per år, Sharpe 1,18, största nedgång −47 % – räkna med hälften.</p><p>Gränsen 161 000 kr är 5 × 32 222 kr. Portföljstorleken räknas inklusive nytt kapital som ska placeras. Målantalet följer alltid kapitalet – det går inte att låsa per portfölj.</p>"],
+costmode:()=>["Kostnadsläge","<p>Courtaget är lägst 29 kr på utländska aktier men lägst 1 kr på nordiska, och utländska affärer har dessutom 0,266 % växlingsavgift (mätt på egna avräkningsnotor). Under 161 000 kr äter minimicourtaget upp vinsten på utländska poster.</p><p><b>Vad appen gör i kostnadsläge (SPEC § 4, § 8):</b> bara nordiska aktier rankas, nya köp tas ur topp 7 bland dem, alla utländska innehav föreslås sålda (lägst rankad först) och målantalet är 7. Över gränsen köps utländska poster även om de är små; den enda storleksregeln därutöver är att en rad i förslaget är minst 1 500 kr.</p><p>Ett likviditetsgolv i kronor (20–250 Mkr) prövades 2026-11-05 (#72) och gav lägre avkastning – förkastat. Dubbla kostnader prövas i varje strategitest; kostnaden är den största kända förlustposten.</p>"],
 corr:()=>["Samvariation mellan innehav","<p>Räknas på de 45 senaste stängningskurserna. Aktier som rör sig med minst 0,75 i korrelation klumpas ihop, och appen varnar när en sådan grupp utgör 25 % eller mer av portföljen.</p><p><b>Sektorspridning skyddar inte mot detta.</b> Fem AI-aktier i tre olika sektorer är i praktiken en enda position – faller temat faller alla.</p><p>Det är därför appen mäter samvariation direkt i stället för att sätta tak per land eller sektor. Ett landstak hade tvingat modellen att välja sämre aktier; samvariationen säger bara att du står koncentrerad och låter dig avgöra.</p>"],
-disc:()=>["Om förslagen","<p>Förslaget är modellens räkneexempel och ingen rådgivning. Det bygger på den skannings kurser som gällde när det räknades, och dina regler.</p><p><b>Ordningen i förslaget:</b> 1) SÄLJ – innehav som bröt hållvillkoren vid månadsprövningen, och de lägst rankade om antalet överstiger målet (20, eller 5 i små portföljer). 2) MINSKA – innehav över taket per aktie. 3) ÖKA – innehav under målvikt när det finns frigjort kapital. 4) KÖP – nya ur topp 20 (topp 5 i kostnadsläge) när platser är lediga. Utan belopp finansieras köpen av försäljningarna. Med belopp fördelas det på lediga platser och underviktade innehav.</p><p><b>Två knappar:</b> rubriken Förslag &amp; signaler fäller ut panelen och visar det senast sparade förslaget. 🔄 Uppdatera hämtar senaste skanningen och livekurser och räknar om allt. Knappen är röd tills ett förslag räknats på dagens skanning. Tryck 🔄 innan du handlar.</p><p><b>Rytm:</b> uppdatera någon gång efter varje månadsskifte – prövningsfönstret står öppet tills du gjort det – samt när du sätter in pengar. Vid kvartalsskiftet görs dessutom likaviktningen. Däremellan är signaler och flaggor information, inte handelsuppmaningar.</p><p>“Registrera” uppdaterar bara appen. Du lägger ordern själv i banken.</p>"],
-band:()=>["Bandning","<p><b>Kärnan har inget säljband.</b> Köpen tas ur topp 20 i momentumrankningen (topp 5 i kostnadsläge), lika många som målantalet – som i backtestets påfyllning. Ett innehav säljs aldrig för att det halkat i rankningen – bara när 12-1 är negativt eller kursen under SMA200 vid månadsprövningen.</p><p>Backtestet visade varför: ett säljband sålde aktier som halkat i rankningen men fortfarande steg och kostade 5–7 procentenheter per år. Rotation – att sälja de sämst rankade till förmån för bättre rankade – testades 2026-10-22 i fyra nivåer, med förskjutna datum och dubbla kostnader, och höll inte: fördelen bytte tecken när kvartalsdatumet flyttades en månad.</p><p><b>Satellitläget</b> (valbart) använder band 10/30: köp bland de tio högst rankade, sälj när innehavet fallit under plats 30. Avståndet är en buffert mot att sälja och köpa tillbaka samma aktie. 30 gav bäst balans av gränserna 20–50 i det testet.</p>"],
-valid:()=>["Vad valideringen visade","<p><b>Kärnmodellen (standard sedan 2026-10-23, validerad i rensat data):</b> köp ur topp 20 i momentumrankningen (80 % 12-1, 20 % trendkvalitet), håll så länge 12-1 > 0 och kurs > SMA200, pröva villkoren vid månadsskiftet, likavikt vid kvartal. På 2 176 aktier över 10 år (2016–2026): <b>22,6 % per år</b>, Sharpe 1,01, nedgång −35 %, 188 dagars innehav, 28 köp per år. Dagens tidigare modell med band och stopp gav 18,3 %.</p><p><b>Rensningen 2026-10-23:</b> femton aktier med korrupta kursserier (omvända splittar bokförda som +8 000–25 000 %) filtrerades bort. Alla siffror före det var för höga; universumets snitt föll från 23 till 17,8 %. Samtidigt tätades ett läckage i testmotorn som sålde innehav vid ombalansering utan bekräftelse.</p><p><b>Det som prövades och förlorade:</b> daglig prövning med 5, 10 eller 20 dagars bekräftelse (19,8 / 18,0 / 21,1 % – brus, ingen kurva); buffert 3–5 % under SMA200; säljband 30 (−5 till −7 pe); rotation 5–25 % (bytte tecken vid flyttat datum); minsta innehavstid 60 dagar; stopp 15 och 25 %; tredjedel av portföljen likaviktad varje månad (bättre i 9 av 12 delprov men sämre i helheten och vid dubbla kostnader – kandidat, inte beslut). Tidigare: vinstmål, SMA50-utgång, rekylköp, Fibonacci, VIX-filter, RSI-tak, volatilitetsjustering, fundamenta, volymbekräftelse.</p><p><b>Känslighet:</b> kvartalsdatumet ensamt flyttar resultatet 2–4 procentenheter – det är det största bruset i alla siffror. Dubbla kostnader sänker kärnan till 18,6 %.</p><p><b>Förbehåll:</b> universumet är dagens indexmedlemmar (survivorship bias) – alla nivåer är för optimistiska med okänd marginal, men jämförelsen mellan varianter håller. Tio år är en period, inte ett bevis; en utdragen björnmarknad som 2000–2003 ingår inte.</p><p><b>2026-11-04 – poängtaket.</b> Med full momentumpoäng redan vid 80 % 12-1 delade 36 aktier toppoängen och urvalet bland dem styrdes av listordningen. Att låta 12-1 avgöra gav 36 mot 20 % per år, vann alla tolv delprov (båda perioder, alla tre marknader), höll vid dubbla kostnader; slumpad listordning gav 17–22 %. Infört: tak 150 %, lika poäng → högst 12-1. Samma dag testades och förkastades: likaviktning bara nedåt eller bara topp 20 (ingen robust skillnad; ingen likaviktning alls −2 punkter), vikt efter styrka (högre avkastning men försvann vid förskjutet kvartal, djupare nedgång), jämnhet/kvalitet (25–30 mot 36 %), tvinga ut trötta innehav (sämre; de långliggande gav +116 % efter 1–2 år, +525 % efter 2 år). Hela specifikationen finns i SPEC.md i repot; appens motor och en oberoende referens jämförs i parity_test.js.</p>"],
-deskhelp:()=>["Börsdesken","<p>Välj marknad i menyn. Varje börs har en <b>momentumlista</b> (topp 25 efter momentumpoäng) och en lista över <b>alla</b> aktier på börsen.</p><p>Poängen bygger på 12-1-momentum (80 %) och trendkvalitet (20 %), minus ett avdrag för överhettning. Full momentumpoäng ges vid 12-1 på 150 % eller mer, och vid lika poäng rankas högst 12-1 först (validerat 2026-11-04: 36 mot 20 % per år jämfört med den tidigare slumpartade ordningen bland aktier med lika poäng). Samma poäng används för rankning och köpförslag.</p><p>Flaggorna bredvid varje aktie visar SMA50-brott, hög RSI, Fibonacci-nivåer, försämringsmått (📉) och närhet till stöd eller motstånd (〓). De är information – de styr inte rankningen.</p>"],
+disc:()=>["Om förslagen","<p>Förslaget är modellens räkneexempel och ingen rådgivning. Det bygger på den skannings kurser som gällde när det räknades och på SPEC (modell 2.0).</p><p><b>Ordningen i förslaget:</b> 1) SÄLJ – innehav som bröt hållvillkoren vid månadsprövningen, de lägst rankade om antalet överstiger målet (20, eller 7 i kostnadsläge) och utländska innehav i kostnadsläge. 2) MINSKA – innehav över 1,25 × målvikt vid kvartalsskiftet. 3) ÖKA – innehav under 0,75 × målvikt vid kvartalsskiftet, om hållregeln klaras. 4) KÖP – nya ur topp 20 (topp 7 bland nordiska i kostnadsläge) när platser är lediga; nytt kapital utan platser fylls på till målvikt. Utan belopp finansieras köpen av försäljningarna. Med belopp fördelas det på lediga platser och underviktade innehav.</p><p><b>Två knappar:</b> rubriken Förslag &amp; signaler fäller ut panelen och visar det senast sparade förslaget. 🔄 Uppdatera hämtar senaste skanningen och livekurser och räknar om allt. Knappen är röd tills ett förslag räknats på dagens skanning. Tryck 🔄 innan du handlar.</p><p><b>Rytm:</b> uppdatera någon gång efter varje månadsskifte – prövningsfönstret står öppet tills du gjort det – samt när du sätter in pengar. Vid kvartalsskiftet görs dessutom likaviktningen. Däremellan är signaler och flaggor information, inte handelsuppmaningar.</p><p>“Registrera” uppdaterar bara appen. Du lägger ordern själv i banken.</p>"],
+valid:()=>["Vad valideringen visade","<p><b>Modell 2.0 (2026-11-05):</b> poäng = 80 % Clenow-mått (årstaktad lutning × R² över 120 handelsdagar, full poäng vid 150 %) + 20 % trendkvalitet, minus överhettningsavdrag; bara aktier över SMA200 rankas; likviditetsgolv 3 M i handelsvalutan. Köp ur topp 20 (7 nordiska i kostnadsläge) i rankningsordning; håll så länge 12-1 > 0 och kurs > SMA200, prövat på månadens sista stängning; likaviktning vid kvartalsskiftet (band 0,75–1,25 × målvikt). Backtest 2015–2026, ca 2 300 aktier, fyllnad dagen efter, courtage, växling och slippage: <b>42,8 % per år, Sharpe 1,20, Calmar 1,00, största nedgång −43 %</b>. Modell 1.0 (12-1) på samma villkor: 34,1 %. Likaviktat snitt av universumet: 19,1 %.</p><p><b>Förbehåll (SPEC § 14):</b> universumet är dagens indexmedlemmar (överlevnadsbias). Mätt nedre gräns (#81): 44 → 36 % när S&P 500-medlemmar bara får vara kandidater från sitt inträdesdatum; bara S&P 500 32 → 17,5 %. Körning-till-körning-bruset är ±3–4 procentenheter. <b>Räkna därför med hälften: 20–25 % per år, enskilda år −30 till +100 %, nedgång omkring −50 %.</b> 2.0 faller mindre i snabba nedgångar (2015–16, 2018) men mer i utdragna (2022, våren 2025).</p><p><b>Testat och förkastat (SPEC § 11):</b> stopp, band, daglig prövning, gapsäljning (tre gånger), stå kvar genom krasch, rotation, trötta innehav, volatilitetsjusterat momentum, 6-1/3-1, volymbekräftelse, RSI/MACD-filter, fundamenta, sektortak, vikt efter styrka, jämnhet, vinstmål, tak per aktie, likviditetsgolv i kronor, Clenow 60/250 dagar, 15/25/30 innehav, riskbudget efter bredd, omvänd volatilitet, SMA200-buffert, rekyl i upptrend, sektor-rea, volatilitetstak, jämna trender, rekylzonen och riktkurser som köpsignal, fördröjd försäljning. Beslutsregeln skrivs före varje test (TESTPLAN). Hela specifikationen finns i SPEC.md i repot; appens motor och en oberoende referens jämförs i parity_test.js vid varje ändring.</p>"],
+deskhelp:()=>["Börsdesken","<p>Välj marknad i menyn. Varje börs har en <b>momentumlista</b> (topp 25 efter momentumpoäng) och en lista över <b>alla</b> aktier på börsen.</p><p>Poängen (modell 2.0) bygger på Clenow-måttet – årstaktad lutning × R² över 120 handelsdagar – till 80 % och trendkvalitet till 20 %, minus ett avdrag för överhettning. Full momentumpoäng ges vid 150 % eller mer; vid lika poäng rankas högst Clenow-värde först. Bara aktier över SMA200 och över likviditetsgolvet (3 M i handelsvalutan) rankas. Samma poäng används för rankning och köpförslag (SPEC § 3).</p><p>Flaggorna bredvid varje aktie visar SMA50-brott, hög RSI, Fibonacci-nivåer, försämringsmått (📉) och närhet till stöd eller motstånd (〓). De är information – de styr inte rankningen.</p>"],
 dtlog:()=>["Daghandel: mått och logg","<p><b>Daghandelsmåttet</b> (0–100) väger ihop fem saker: relativ volym (35 – dagens volym mot snittet), katalysator (20 – rapport i dag eller senaste handelsdagen, 10 för en nyhet), egen rörelse (20 – dagens rörelse minus börsens median, 0–6 procentenheter), rörlighet (15 – ATR i procent av kursen, 1,5–4 %) och likviditet (10 – omsättning). Listorna ordnas efter måttet.</p><p><b>Loggen</b>: varje handelsdag mellan 13 och 16 svensk tid sparas de 30 högst rankade kandidaterna. Dagen efter fylls utfallet i: öppning→stängning, jämfört med medianaktien på samma börs. Efter några veckor visar loggen om måttet väljer bättre aktier än slumpen – innan dess är siffrorna brus.</p><p><b>Information – styr inget.</b> Daghandel ingår inte i strategin. Studier av privata daghandlare visar att de flesta förlorar pengar över tid.</p>"],
 er:()=>["Rapportkalender","<p><b>Nästa rapport</b> hämtas från Yahoo av riktkursjobbet (hela universumet, prioriterade bolag dagligen). <b>Rapportreaktionen</b> är kursrörelsen från sista stängningen före rapportdagen till första stängningen efter – den fångar både rapporter före öppning och efter stängning. Snittrörelsen säger hur stora rapportsmällar aktien brukar få.</p><p><b>Information – styr inget.</b> Modellen säljer inte inför rapporter. Gapsäljning efter stora dagsfall har prövats tre gånger (senast 2026-11-18) och gav bättre Sharpe på hela perioden men höll inte i båda halvorna. Rapportdatumen loggas nu så att det kan prövas igen 2027.</p>"],
 fz:()=>["Rekylzon","<p>Zonen är <b>61,8–78,6 % rekyl</b> av aktiens senaste stora uppgång inom ett år (Fibonacci): från lägsta stängningen före toppen till högsta stängningen. Kräver en uppgång på minst 30 %. Det är samma tanke som de \"köpzoner\" som teknisk analys ofta ritar: där har många tidigare köpt, och där brukar en rekyl i en fortsatt stark aktie stanna – om den stannar.</p><p><b>Procenten mäter rekylen, inte kursen.</b> 61,8 % betyder att 61,8 % av uppgången har gått förlorad. Zonen är alltså rekyler på 61,8–78,6 %: en rekyl på 73 % ligger mitt i zonen. I kronor/dollar är zonens <b>övre kant</b> 61,8 %-nivån och <b>nedre kant</b> 78,6 %-nivån.</p><p><b>Bruten:</b> stänger kursen under zonens nedre kant har mer än 78,6 % av uppgången försvunnit, och mönstret räknas som brutet. Kortet anger den kursen.</p><p><b>Information – styr inget.</b> Modellen säljer på hållregeln (12-1 och SMA200) oavsett zon. Backtestet 2026-11-23: förtur för rekylaktier (T7) och köp av fallna sektorer (T8) slog inte modellen. Zonen kan användas i en egen reaficka med regler skrivna i förväg.</p>"],
@@ -978,11 +928,6 @@ function act(a,d){
     case"twinsheet":twinSheet(d.pid);break;
     case"newpf":newPfSheet();break;
     case"plansheet":planSheet(d.t,d.pid||P.cur);break;
-    case"rebset":rebSheet(d.pid);break;
-    case"applyprof":{const p=getP(d.pid);if(!p)break;const pr=profileFor(calc(p).tot);if(!pr)break;
-      p.rules=Object.assign({},RULE_DEF);
-      p.targetN=pr.n;save();route(true);
-      toast(`Inställt: ${pr.n} innehav, ${pr.stop} % stopp`);break}
     case"feesheet":feeSheet();break;
     case"sigsheet":sigSheet();break;
     case"cvrng":CV.rng=d.r;chartView(CV.t,d.r);break;
@@ -1096,7 +1041,6 @@ const STL={BUY:"KÖP-SIGNAL",SELL:"SÄLJ-SIGNAL",HOLD:"I POSITION",WAIT:"VÄNTA"
 const DP="mm_daypick";
 function dayPick(){try{const j=JSON.parse(localStorage.getItem(DP));return j&&j.d===todayISO()?j.t:null}catch(e){return null}}
 function setPick(t){try{t?localStorage.setItem(DP,JSON.stringify({t,d:todayISO()})):localStorage.removeItem(DP)}catch(e){}}
-function intraCloses(t){const x=D.dtx&&D.dtx[t];if(!x||!x.bars||x.bars.length<3)return null;const c=x.bars.map(b=>b[4]),k=Math.ceil(c.length/45);return c.filter((v,i)=>i%k===0||i===c.length-1)}
 Ui.dtm="ALL";Ui.dtl=5;
 const mktMembers=k=>{const m=D.markets.find(x=>x.k===k);return m&&m.group?D.markets.filter(x=>x.reg===k).map(x=>x.k):[k]};
 const inMkt=(s,k)=>k==="ALL"||s.m.some(x=>mktMembers(k).includes(x));
@@ -1463,10 +1407,8 @@ dtstat:()=>{const dt=D.rank.DT||{cand:[],near:[]},mk=Ui.dtm,L=Ui.dtl,mn=MK(mk),h
    +(hint.t?"<p><b>"+(hint.k==="pre"?"Innan öppning:":"Marknadsläge:")+"</b> "+esc(hint.t)+"</p>":"")
    +"<p><b>De fem inträdeskriterierna:</b> pris över gårdagens high, gårdagens stängning över SMA200, pris över pre-market high, pris över dagens öppning, pre-market-volym ≥ 50 000. <b>Kandidater</b> visar aktier som klarar alla fem och därunder nästan-kandidater (alla utom ett); <b>Bredare</b> visar aktier som klarar minst tre. Inom listan ordnas aktierna efter daghandelsmåttet.</p>"
    +"<p>Daghandelsmodulen är <b>inte validerad</b> i backtestet, och forskningen om privatpersoners daghandel är entydigt negativ. Använd den som bevakning, inte som strategi.</p>"]},
-dt:()=>["Daghandelslistan","<p>Topp 25 av aktierna som klarar <b>alla fem inträdeskriterier</b>, från alla börser, ordnade efter det sammanvägda <b>daghandelsmåttet</b> (0–100, 2026-11-24):</p><p><b>35</b> relativ volym · <b>20</b> katalysator (rapport i dag/i går 20, nyhet 10) · <b>20</b> egen rörelse (dagens rörelse minus börsens median) · <b>15</b> rörlighet (ATR 1,5–4 % av kursen) · <b>10</b> likviditet (omsättning 20 dagar).</p><p>Utfallet loggas varje vardag (UTFALL (LOGG) på daghandelssidan) och utvärderas när minst 60 kandidater har utfall.</p><p>“Nästan kandidater” saknar bara ett kriterium (eller klarar alla bedömbara, för svenska aktier utan pre-market).</p><p>Listan uppdateras vid varje skanning och – om live-körningen är på – var 15:e minut under börstid. Det är ingen realtidsdata.</p>"+F],
 plan:()=>["Entry, stop och mål","<p><b>Trigger:</b> högsta av pre-market-high och gårdagens high – köp först när kursen stänger över den med ökad volym (≥ 1,2× snittet) och över VWAP.</p><p><b>Stop:</b> under närmaste struktur under entry (VWAP, PM-high, gårdagens high, dagens öppning eller senaste svinglow) minus 0,25× ATR(5 min). Begränsas till max 0,6× daglig ATR och minst 0,15×. Vid nyhetskatalysator senaste dygnet breddas stoppen 25 %.</p><p><b>Mål:</b> 1R och 2R (risk/belöning 1:1 och 1:2).</p><p><b>Flaggor:</b> K = köp (breakout över trigger på volym, eller återtest av VWAP). S = sälj (stop nådd, mål 2 nått, två stängningar under VWAP, eller överköpt RSI med lång överskugga).</p><p><b>Positionsstorlek</b> = (kapital × risk %) ÷ risk per aktie.</p>"+F],
-rot:()=>["Omfördelning mellan innehav","<p><b>I kärnan omfördelas inte mellan innehav.</b> Det testades som rotation i oktober 2026 – sälj de sämst rankade, köp högre rankade – i nivåerna 5, 10, 15 och 25 %, med förskjutna kvartalsdatum och dubbla kostnader. Resultatet höll inte: vinsten försvann när datumet flyttades en månad. Den enda omfördelningen i kärnan är likaviktningen vid kvartalsskiftet: trimma det som vuxit, fyll på det som halkat efter. Nynoterade innehav (utan 12-1-rankning) fylls inte på – de ligger kvar med sin vikt tills de kan prövas som alla andra.</p><p>Trötta innehav (2026-11-04): att tvinga ut innehav som legat utanför topp 50–200 i 6–18 månader testades också. Alla varianter förlorade – de långliggande innehaven gav i snitt +116 % (1–2 år) och +525 % (över 2 år).</p>"+F],
-psig:()=>["Portföljsignaler","<p>Signalerna kommer ur en enda regeluppsättning (se Validering):</p><p><b>BEHÅLL:</b> hållvillkoren gäller – 12-1 över noll och kurs över SMA200. Rankningsplatsen visas som information; den påverkar inte om innehavet behålls. Innehav som legat 1–2 år gav i backtestet +116 % trots medianplats 115 – de långliggande är vinnarna, inte eftersläntrarna.</p><p><b>SÄLJ:</b> 12-1 är negativt eller kursen under SMA200 <b>vid månadsprövningen</b> – sista handelsdagen i månaden och tre dagar in i nästa. Dagarna innan visas ⏳ när villkoret bryts, med datum för prövningen. Ett dagsfall mitt i månaden ger aldrig säljsignal.</p><p><b>MINSKA / ÖKA:</b> bara vid kvartalets likaviktning (mars, juni, september, december): minska över 1,25 × målvikt, öka under 0,75 ×. ÖKA kan också ges när nytt kapital tillförs utan lediga platser.</p><p><b>KÖP:</b> när det finns lediga platser – de högst rankade som inte ägs, i rankningsordning.</p><p><b>SÄLJ</b> ges också för de lägst rankade innehaven när antalet överstiger målet (20, eller 5 under ca 161 000 kr), och i kostnadsläge för utländska innehav som kapitalet inte bär.</p><p>Stopp, band, vinstmål, tak per aktie, RSI-filter, sektorfilter och ersättningsförslag togs bort 2026-11-04 – allt testat och förkastat.</p>"+F]
+psig:()=>["Portföljsignaler","<p>Signalerna kommer ur en enda regeluppsättning (se Validering):</p><p><b>BEHÅLL:</b> hållvillkoren gäller – 12-1 över noll och kurs över SMA200. Rankningsplatsen visas som information; den påverkar inte om innehavet behålls. Innehav som legat 1–2 år gav i backtestet +116 % trots medianplats 115 – de långliggande är vinnarna, inte eftersläntrarna.</p><p><b>SÄLJ:</b> 12-1 är negativt eller kursen under SMA200 <b>vid månadsprövningen</b> – sista handelsdagen i månaden och tre dagar in i nästa. Dagarna innan visas ⏳ när villkoret bryts, med datum för prövningen. Ett dagsfall mitt i månaden ger aldrig säljsignal.</p><p><b>MINSKA / ÖKA:</b> bara vid kvartalets likaviktning (mars, juni, september, december): minska över 1,25 × målvikt, öka under 0,75 ×. ÖKA kan också ges när nytt kapital tillförs utan lediga platser.</p><p><b>KÖP:</b> när det finns lediga platser – de högst rankade som inte ägs, i rankningsordning.</p><p><b>SÄLJ</b> ges också för de lägst rankade innehaven när antalet överstiger målet (20, eller 7 under 161 000 kr), och i kostnadsläge för utländska innehav som kapitalet inte bär.</p><p>Stopp, band, vinstmål, tak per aktie, RSI-filter, sektorfilter och ersättningsförslag togs bort 2026-11-04 – allt testat och förkastat.</p>"+F]
 });
 
 /* ======================= v4: BÖRSER, DATAHÄLSA, MANUELLA INNEHAV ======================= */
@@ -1501,7 +1443,7 @@ function breadth(){const L=Object.values(S).filter(x=>x&&x.px>0&&x.inf!==false),
   const a200=L.filter(x=>x.a200).length,pos=L.filter(x=>typeof x.m121==="number"&&x.m121>0).length,up=L.filter(x=>x.chg>0).length;
   const by={};L.forEach(x=>{const g=mkGroup(x.t);const o=by[g]=by[g]||{n:0,a:0};o.n++;if(x.a200)o.a++});
   return{n,a200:a200/n*100,pos:pos/n*100,up:up/n*100,by}}
-function riskHTML(p,c){if(!c.rows.length)return"";const tot=c.tot||1,N=p.targetN||(profileFor(tot)||{}).n||MODEL.fullN,tgtW=100/N;
+function riskHTML(p,c){if(!c.rows.length)return"";const tot=c.tot||1,N=(profileFor(tot)||{}).n||MODEL.fullN,tgtW=100/N;
   const agg=(key)=>{const o={};c.rows.forEach(r=>{const k=key(r);o[k]=(o[k]||0)+r.w});return Object.entries(o).sort((a,b)=>b[1]-a[1])};
   const bar=(rows,warnAt)=>rows.map(([k,w])=>`<div style="display:flex;align-items:center;gap:8px;font-size:12px;padding:2px 0"><span style="flex:0 0 110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(k)}</span><span style="flex:1;height:7px;background:var(--ln);border-radius:4px;overflow:hidden"><span style="display:block;height:100%;width:${Math.min(100,w)}%;background:${warnAt&&w>=warnAt?"var(--dn)":"var(--gd)"}"></span></span><b style="flex:0 0 46px;text-align:right">${f(w,0)} %</b></div>`).join("");
   const secs=agg(r=>r.s&&r.s.sec||"Okänd"),mk=agg(r=>mkGroup(r.h.t)),ccy=agg(r=>r.s?r.s.ccy:(r.h.ccy||"SEK"));
@@ -1985,7 +1927,6 @@ document.addEventListener("click",e=>{
   if(t){const d=document.getElementById(t.dataset.dd);if(d)d.classList.toggle("open")}
 },true);
 const ddIc=t=>t.replace(/^(▦|🌍|＋|✨|↕|▤)\s?/,(m)=>`<span class="ic">${m.trim()}</span> `);
-const mchip=(m,sel,attrs)=>`<span class="chip mk${m.k===sel?" on":""}" ${attrs||`data-go="#/desk/${m.k}"`}>${m.flag} ${esc(SHORT[m.k]||m.n)}</span>`;
 const SUFF={".ST":"🇸🇪",".CO":"🇩🇰",".OL":"🇳🇴",".DE":"🇩🇪",".PA":"🇫🇷",".L":"🇬🇧",".AS":"🇳🇱",".HE":"🇫🇮",".SW":"🇨🇭",".IL":"🇬🇧",".T":"🇯🇵",".HK":"🇭🇰",".MC":"🇪🇸",".MI":"🇮🇹",".BR":"🇧🇪",".TO":"🇨🇦",".TW":"🇹🇼",".NS":"🇮🇳",".BO":"🇮🇳",".AX":"🇦🇺",".KS":"🇰🇷",".KQ":"🇰🇷",".SA":"🇧🇷",".SS":"🇨🇳",".SZ":"🇨🇳",".NZ":"🇳🇿",".WA":"🇵🇱",".VI":"🇦🇹",".IR":"🇮🇪",".LS":"🇵🇹"};   // .WA/.VI/.IR/.LS tillagda 2026-11-24 (visades som USA)
 const flagOf=t=>{if(/-USD$/.test(t))return"🪙";for(const k in SUFF)if(t.endsWith(k))return SUFF[k];return"🇺🇸"};
 const fl=s=>`<span class="fg">${flagOf(s.t)}</span>`;
@@ -2003,7 +1944,7 @@ function scoreParts(s){const parts=[];if(typeof s.cl==="number")parts.push(`Clen
 function holdFacts(s){if(!s)return"";const m=typeof s.m121==="number"?`12-1 ${sg(s.m121,1)} ${s.m121>0?"> 0 ✓":"< 0 ✗"}`:"12-1 saknas";
   const t=s.sh?"SMA200 saknas":`kurs ${typeof s.d200==="number"?`${f(Math.abs(s.d200),1)} % ${s.d200>=0?"över":"under"}`:(s.a200?"över":"under")} SMA200 ${s.a200?"✓":"✗"}`;return`${m} · ${t}`}
 function explainRow(p,it,c){
-  const s=S[it.t];if(!s)return it.note||"";const cap=(c&&c.tot)||0,pr=profileFor(cap+((p.plan&&p.plan.cash>0)?+p.plan.cash:(p.cashHint>0?+p.cashHint:0))),N=p.targetN||(pr?pr.n:MODEL.fullN),tgtW=100/N,rk=rankOf(it.t),tot=rankMap().n,sc=SC(s);
+  const s=S[it.t];if(!s)return it.note||"";const cap=(c&&c.tot)||0,pr=profileFor(cap+((p.plan&&p.plan.cash>0)?+p.plan.cash:(p.cashHint>0?+p.cashHint:0))),N=pr?pr.n:MODEL.fullN,tgtW=100/N,rk=rankOf(it.t),tot=rankMap().n,sc=SC(s);
   const r=c&&c.rows?c.rows.find(x=>x.h.t===it.t):null,w=r?r.w:null,cost=N===MODEL.costN;
   const rankTxt=`Plats ${rk||"–"} av ${tot}, poäng ${f(sc,0)}${scoreParts(s)}`;
   const note=(it.note||"").trim();
@@ -2382,33 +2323,10 @@ function chatExport(pid){
   L.push("","FRÅGA: Föreslå vilka innehav som har momentum och bör behållas, vilka som bör omfördelas och till vilka (befintliga innehav eller nya aktier), med motivering utifrån momentum- och värdestrategin och med hänsyn till mina uppgifter ovan.");
   return L.join("\n")
 }
-async function listExport(){
-  const F=(x,d=1)=>x==null||isNaN(x)?"–":(+x).toFixed(d),yn=(b,a,c)=>b?a:c,L=[];
-  let want=new Set();
-  if(!want.size){try{const r=await fetch("extra_tickers.txt?t="+Date.now());if(r.ok)(await r.text()).split("\n").forEach(l=>{const x=l.split("#")[0].trim();if(x)want.add(x)})}catch(e){}}
-  const arr=SL.slice().sort((a,b)=>b.sc-a.sc).slice(0,200),have=new Set(arr.map(s=>s.t)),miss=[];
-  const val=s=>s.inf===false?"okänt":null;
-  L.push(`MOMENTUMMATE – TOPPKANDIDATER, ALLA BÖRSER (${arr.length} aktier, sorterade på momentumpoäng)`);
-  L.push(`Skapad ${new Date().toLocaleString("sv-SE")} · skanningsdata ${D.updated?D.updated.slice(0,16).replace("T"," ")+" UTC":"demo"} · app ${APPV} · kurser är skanningens senaste, inte slutkurser`);
-  L.push("kolumner: ticker | namn | kurs | idag% | poäng | RSI | SMA50 | SMA200 | MACD | 1m% | 3m% | 52L | 52H | horisont | P/E  Formula | marknader   (okänt = Yahoo gav ingen bolagsinformation)");
-  arr.forEach(s=>L.push([s.t,s.n===s.t?"(namn saknas)":s.n,s.px+" "+s.cur,F(s.chg,1)+"%",F(s.sc),s.rsi,yn(s.a50,"över","under"),s.sh?"saknas":yn(s.a200,"över","under"),s.macd>0?"upp":"ner",F(s.r1m),F(s.r3m),typeof s.lo==="number"?s.lo:"–",typeof s.hi==="number"?s.hi:"–",(!s.h||s.h==="none")?"–":s.h,val(s)||F(s.pe),s.m.join(",")].join(" | ")));
-  if(miss.length)L.push("","SAKNAS I ANALYSEN (Yahoo saknar kursdata eller för kort historik): "+miss.join(", "));
-  if(!arr.length)L.push("(Inga aktier hittades – lägg listan i extra_tickers.txt och kör skanningen.)");
-  return L.join("\n")
-}
 /* ======================= v10: FÖRSLAG PER PORTFÖLJ ======================= */
 const planPx=it=>{const s=S[it.t];return s&&s.px>0?s.px:(+it.px||0)};
 const planCc=it=>{const s=S[it.t];return s?s.ccy:(it.ccy||"SEK")};
 const planAmt=it=>it.q*planPx(it)*fx(planCc(it));
-function planStale(p){
-  const pl=p.plan;if(!pl||!pl.items)return null;
-  let n=0,worst=0,ex=null;
-  pl.items.forEach(it=>{const s=S[it.t];
-    if(!s||!(s.px>0)||!(it.px>0))return;
-    const d=(s.px/it.px-1)*100;
-    if(Math.abs(d)>=1){n++;if(Math.abs(d)>Math.abs(worst)){worst=d;ex={t:it.t,then:it.px,now:s.px,d}}}});
-  return n?{n,tot:pl.items.length,worst,ex}:null}
-function planStaleHTML(p){return""}   // den röda knappen i rubriken är enda påminnelsen
 const a_el=pid=>{const h=document.querySelector(`.pmh[data-pid="${pid}"]`);return h&&h.closest(".mod")};
 function propHTML(p,c,sigs,rot,ideas){
   try{sigRecord(p,c)}catch(e){}
@@ -2487,7 +2405,7 @@ const RLAB={ABSM:"MOMENTUM SLUT",SMA:"TREND BRUTEN",TAK:"MINSKA",TREND:"SÄLJ"};
 let RANKC=null;
 function rankMap(){
   if(RANKC&&RANKC.u===(D.updated||""))return RANKC;
-  const arr=Object.values(S).filter(x=>x&&x.px>0&&SC(x)>0&&x.inf!==false).sort(bySc);   // 2.0: sc2, lika poäng → högst Clenow (2026-11-05)
+  const arr=Object.values(S).filter(x=>x&&x.px>0&&SC(x)>0&&x.a200&&x.inf!==false).sort(bySc);   // 2.0: sc2, lika poäng → högst Clenow (2026-11-05); bara över SMA200 (§ 3 trendfilter, 2026-12-16)
   const m={};arr.forEach((x,i)=>m[x.t]=i+1);
   RANKC={u:D.updated||"",m,n:arr.length};return RANKC}
 const rankOf=t=>rankMap().m[t]||null;
@@ -2548,10 +2466,6 @@ function twinSheet(pid){
     if($("#ts1"))$("#ts1").onclick=()=>{tw.h=p.h.map(cp);save();snapshot();closeSheet();route(true);toast(tw.name+" är nu lika "+p.name)};
     if($("#ts2"))$("#ts2").onclick=()=>{p.h=tw.h.map(cp);save();snapshot();closeSheet();route(true);toast(p.name+" är nu lika "+tw.name)}})
 }
-function rebDue(p){if(!p.reb||!p.reb.freq)return null;
-  const days=p.reb.freq==="month"?30:91,last=p.reb.last?Date.parse(p.reb.last):0;
-  if(!last)return{due:true,over:0,days};
-  const gone=Math.floor((Date.now()-last)/864e5);return{due:gone>=days,over:gone-days,gone,days}}
 function rebLine(p){
   // Likaviktningen styrs av kvartalsfönstret (quarterDue) sedan 2026-11-02 – inte av en egen påminnelse.
   const qd=quarterDue(p);
@@ -2560,14 +2474,8 @@ function rebLine(p){
   let q=null;for(let k=0;k<4&&!q;k++){const mm=m+k,yy=y+Math.floor(mm/12),m2=mm%12;if([2,5,8,11].includes(m2)){const c=lastTradingDay(yy,m2);if(c>d)q=c}}
   if(!q)return"";const MN=["jan","feb","mar","apr","maj","jun","jul","aug","sep","okt","nov","dec"];
   return`<div class="mu" style="font-size:11.5px;margin:0 0 6px">🔁 Nästa likaviktning efter ${q.getUTCDate()} ${MN[q.getUTCMonth()]} – ingår då i förslaget.</div>`}
-function rebSheet(pid){const p=getP(pid);if(!p)return;const cur=(p.reb&&p.reb.freq)||"";
-  sheet(`<h3>🔁 Ombalansering – ${esc(p.name)}</h3><p class="mu" style="margin-top:-4px">Bandningen säljer direkt när en aktie tappar momentum. Ombalanseringen är till för det andra: att återställa posterna till ungefär lika stora när vinnarna vuxit sig för stora.</p>
-  <label class="fld"><span>Påminn mig</span><select id="rf"><option value=""${!cur?" selected":""}>Aldrig</option><option value="month"${cur==="month"?" selected":""}>Varje månad</option><option value="quarter"${cur==="quarter"?" selected":""}>Varje kvartal</option></select></label>
-  <button class="btn wide" id="rfgo">Spara</button>`,()=>{
-    $("#rfgo").onclick=()=>{const f=$("#rf").value;if(!f)delete p.reb;else p.reb={freq:f,last:(p.reb&&p.reb.last)||todayISO()};save();closeSheet();route(true);toast(f?"Påminnelse sparad":"Påminnelse avstängd")}})}
-const VALID=`<div class="mu" style="font-size:11.5px;margin:0 0 8px">🔬 Reglerna nedan är <span class="lnk" data-i="valid">validerade i backtest</span></div>`;
 function rulesLine(p,c){const k=c&&clusters(p,c),big=k&&k.groups.filter(g=>g.w>=25);
-  return twinWarn(p)+(c?massSell(p,c)+fewWarn(p,c)+cashLine(p,c)+profileLine(p,c)+costLine(p,c)+(big&&big.length?corrLine(p,c):""):"")+rebLine(p)+reopenLine(p)}
+  return twinWarn(p)+(c?massSell(p,c)+fewWarn(p,c)+cashLine(p,c)+costLine(p,c)+(big&&big.length?corrLine(p,c):""):"")+rebLine(p)+reopenLine(p)}
 /* Månadsprövningen räknas en gång per månadsskifte. Räknades den på helgen (fredagens kurser) och man vill
    ha ett nytt förslag med samma prövning – t.ex. för att få med likaviktningen – kan fönstret öppnas igen
    inom tio dagar efter månadsskiftet. (2026-11-03) */
@@ -2581,7 +2489,7 @@ function reopenLine(p){
 function settingsLine(p){
   return`<div class="kv" style="margin:6px 0 0"><div><small>Belopp att fördela</small><b>${p.cashHint>0?kr(p.cashHint)+" kr":"fri omfördelning"}</b><span class="lnk" data-act="propcash" data-pid="${p.id}" style="font-size:11.5px">ändra ›</span></div><div><small>Regler</small><b style="font-size:13px">Kärna</b><span class="lnk" data-act="rulesedit" data-pid="${p.id}" style="font-size:11.5px">ändra ›</span></div><div><small>Senaste skanning</small><b style="font-size:13px">${D.updated?hhmm(D.updated)+" "+TZL:"–"}</b></div></div>`}
 function rulesSheet(pid){
-  const p=getP(pid);if(!p)return;const c=calc(p),pr=profileFor(c.tot),want=p.targetN||(pr?pr.n:20);
+  const p=getP(pid);if(!p)return;const c=calc(p),pr=profileFor(c.tot),want=pr?pr.n:20;
   sheet(`<h3>Strategiregler – ${esc(p.name)}</h3>
   <p class="mu" style="margin-top:-4px">Det finns en regeluppsättning, och den är validerad i backtest. Den går inte att ändra per portfölj – det som gick att ställa in tidigare (stopp, band, vinstmål, tak) är testat och förkastat.</p>
   <div class="k">• <b>Modell ${MODEL.v}</b> (${MODEL.date}). ${Object.values(S).some(x=>x&&typeof x.sc2==="number")?"Skanningen innehåller 2.0-poäng.":"<b>Skanningen saknar 2.0-poäng – rankningen visar tills vidare 1.0.</b>"}</div>
@@ -2592,7 +2500,6 @@ function rulesSheet(pid){
   <div class="k">• <b>Likaviktning:</b> vid kvartalsskiftet – minska över 1,25 × målvikt (${f(125/want,1)} %), öka under 0,75 × (${f(75/want,1)} %). Inget tak däremellan.</div>
   <div class="k">• <b>Målantal:</b> ${want} innehav, målvikt ${f(100/want,1)} %.</div>
   <div class="mu" style="font-size:11.5px;margin:8px 0">Backtest 2015–2026 (fyllnad dagen efter, slippage, köp vid månadsslut): 2.0 43 % per år, Sharpe 1,2, största nedgång −43 %; 1.0 gav 34 %. Överlevnadsbias oräknad – räkna med hälften. Hela specifikationen: <span class="lnk" data-i="valid">validering</span>.</div>
-  <div class="k" style="margin-top:8px"><b>Topp ${want} just nu – 2.0 mot 1.0</b> (för jämförelse under övergången):<br>${(()=>{const base=Object.values(S).filter(x=>x&&x.px>0&&x.inf!==false&&(want===MODEL.costN?/\.(ST|CO|OL|HE)$/.test(x.t):true));const a=base.filter(x=>SC(x)>0).sort(bySc).slice(0,want).map(x=>x.t);const b=base.filter(x=>(x.sc1??x.sc)>0).sort((x,y)=>((y.sc1??y.sc)-(x.sc1??x.sc))||((+y.m121||0)-(+x.m121||0))).slice(0,want).map(x=>x.t);const only=t=>!b.includes(t);return`<span class="mu">2.0:</span> ${a.map(t=>only(t)?"<b>"+esc(t)+"</b>":esc(t)).join(", ")}<br><span class="mu">1.0:</span> ${b.map(t=>a.includes(t)?esc(t):"<b>"+esc(t)+"</b>").join(", ")}<br><span class="mu">Fetstil = finns bara i den ena listan.</span>`})()}</div>
   ${p.rules&&Object.keys(p.rules).some(k=>RULE_DEF[k]!==p.rules[k])?'<div class="acts"><button class="btn ghost" id="rdel">Rensa gamla sparade inställningar</button></div>':""}`,()=>{
     if($("#rdel"))$("#rdel").onclick=()=>{p.rules=Object.assign({},RULE_DEF);save();closeSheet();route(true);toast("Kärnans regler gäller")}})
 }
@@ -2618,7 +2525,7 @@ function autoPlan(p,o){
   // § 6 Hållregeln vid månadsprövningen
   rulesOf(c).forEach(a=>{sold.add(a.r.h.t);proceeds+=a.amt;push(a.r.h.t,"SÄLJ",a.q,a.k==="ABSM"?"12-1 negativt vid månadsprövningen.":"Under SMA200 vid månadsprövningen.",a.r.px)});
   // § 4 Portföljstorlek och kostnadsläge
-  const prof=profileFor(tot1),want=p.targetN||(prof?prof.n:20),cm=costMode(p,{tot:tot1});
+  const prof=profileFor(tot1),want=prof?prof.n:20,cm=costMode(p,{tot:tot1});
   let live=c.rows.filter(r=>!sold.has(r.h.t)&&r.s);
   if(cm.onlyNordic){const utl=live.filter(r=>!isNord(r.h.t)).sort((a,b)=>rk(b.h.t)-rk(a.h.t)),over=utl.length-Math.max(0,cm.maxUtl);
     utl.slice(0,Math.max(0,over)).forEach(r=>{sold.add(r.h.t);proceeds+=r.h.q*r.px*r.F;push(r.h.t,"SÄLJ",r.h.q,"Kostnadsläge: utländsk post ryms inte – pengarna går till nordiska aktier.",r.px)});
@@ -2629,11 +2536,11 @@ function autoPlan(p,o){
   const qd=quarterDue(p),tgtW=1/Math.max(1,want),tgt=tot1*tgtW,rwBuy=[];
   if(qd)live.forEach(r=>{const per=r.px*r.F,val=r.h.q*per;
     if(val>tgt*1.25){const q=Math.floor((val-tgt)/per);if(q>=1&&q<r.h.q&&q*per>=FLOOR){proceeds+=q*per;push(r.h.t,"SÄLJ",q,`Likaviktning: ${f(val/tot1*100,1)} % mot målet ${f(tgtW*100,1)} %.`,r.px)}}
-    else if(val<tgt*0.75&&!newList(r.s))rwBuy.push({s:r.s,cur:val,rw:true})});
+    else if(val<tgt*0.75&&!newList(r.s)&&!(typeof r.s.m121==="number"&&r.s.m121<=0)&&(r.s.sh||r.s.a200))rwBuy.push({s:r.s,cur:val,rw:true})});   // ÖKA bara om hållregeln klaras (§ 7, 2026-12-16)
   // § 5 Köp: lediga platser fylls ur topp want, i rankningsordning; likaviktningsköp först
   const budget=free?proceeds:amt+(incl?proceeds:0),held=new Set(p.h.map(h=>h.t));
   const top=cm.onlyNordic
-    ?Object.values(S).filter(x=>x&&x.px>0&&SC(x)>0&&x.inf!==false&&isNord(x.t)).sort(bySc).slice(0,want)
+    ?Object.values(S).filter(x=>x&&x.px>0&&SC(x)>0&&x.a200&&x.inf!==false&&isNord(x.t)).sort(bySc).slice(0,want)
     :Object.values(S).filter(x=>x&&x.px>0&&x.inf!==false&&(rankOf(x.t)||1e9)<=want).sort((a,b)=>rk(a.t)-rk(b.t));
   const slots=Math.max(0,want-live.length);
   const fresh=top.filter(x=>!held.has(x.t)&&!sold.has(x.t)&&!newList(x)).slice(0,slots).map(x=>({s:x,cur:0,rw:false}));
@@ -2707,7 +2614,7 @@ function buildPortfolio(cap,hz,o){
 }
 function newPfSheet(){
   const secs=sectorMomentum().slice(0,6);
-  sheet(`<h3>✨ Föreslå portfölj</h3><p class="mu" style="margin-top:-4px">Kärnmodellen: de högst rankade aktierna i 12-1-momentum, likaviktade, inget stopp. Över ca 160 000 kr blir det 20 innehav, därunder 5 nordiska. Portföljen får kärnans regler och prövas sedan vid månadsskiftet som alla andra.</p>
+  sheet(`<h3>✨ Föreslå portfölj</h3><p class="mu" style="margin-top:-4px">Modell 2.0: de högst rankade aktierna (Clenow 120 dagar), likaviktade, inget stopp. Från 161 000 kr blir det 20 innehav, därunder 7 nordiska (SPEC § 4). Portföljen får kärnans regler och prövas sedan vid månadsskiftet som alla andra.</p>
   <label class="fld"><span>Kapital att investera (kr)</span><input id="nk" type="number" inputmode="decimal" step="any" placeholder="t.ex. 300000"></label>
   <label class="fld"><span>Namn på portföljen</span><input id="nn" value="Kärna ${new Date().toLocaleDateString("sv-SE")}"></label>
   <div class="mu" style="font-size:11.5px;margin:4px 0 10px">Starkaste sektorer nu (information, styr inte urvalet): ${secs.map(x=>`${esc(SECSV[x.sec]||x.sec)} <b style="color:var(--tx)">${x.av}</b>`).join(" · ")||"(ingen data)"}</div>
@@ -2892,8 +2799,6 @@ function minTrade(t){const F=feeCfg(),P=FEE_PLANS[F.plan]||{},s=S[t]||{};
 function smallWarn(amt,t){const m=minTrade(t);if(!m||amt>=m)return"";
   const c=tradeCost(amt,t,"buy");
   return`<span class="dn">För liten post: ${kr(amt)} kr ger courtage ${kr(c.cour)} kr = ${f(c.cour/amt*100,2)} % i stället för ${(FEE_PLANS[feeCfg().plan]||{}).cour} %. Handla för minst ${kr(m)} kr.</span>`}
-const costTxt=(amt,t)=>{const r=roundTrip(amt,t);
-  return`Kostnad tur och retur ca ${kr(r.tot)} kr (${f(r.pct,2)} %). Aktien måste stiga ${f(r.pct,2)} % bara för att bytet ska gå jämnt ut.`};
 function feeSheet(){const F=feeCfg();
   sheet(`<h3>💰 Courtage och avgifter</h3>
   <p class="mu" style="margin-top:-4px">Används i förslagen och i handelsplanen. Standardvärdena är Nordeas prislista från 2025-11-28.</p>
@@ -2916,20 +2821,6 @@ function feeSheet(){const F=feeCfg();
 /* ====== v16: POSTSTORLEK, KORRELATION OCH SIGNALUPPFÖLJNING ====== */
 /* Poststorlek: backtestet visade att avgifterna åt 1,5 procentenheter per år vid 7 Mkr,
    0,3 vid 600 kkr och SEX procentenheter vid 50 kkr. Gränsen går vid minimicourtaget. */
-function sizeWarn(p,c){
-  const n=(p.h||[]).length;if(!n||!c||!(c.tot>0))return"";
-  const post=c.tot/n;
-  // Svenska aktier har 1 kr i minimiavgift, utländska 29 kr. Bedöm varje innehav mot sin egen gräns.
-  const bad=(p.h||[]).filter(h=>{const m=minTrade(h.t);return m&&post<m});
-  if(!bad.length)return"";
-  const worst=bad.reduce((a,h)=>Math.max(a,minTrade(h.t)),0);
-  const rt=roundTrip(post,bad[0].t),ok=Math.max(1,Math.floor(c.tot/worst));
-  const del=bad.length===n?"Alla":`${bad.length} av ${n}`;
-  return`<div class="stat BAD" style="margin:0 0 8px"><b>⚠ FÖR SMÅ POSTER</b>
-    ${n} innehav på ${kr(c.tot)} kr ger ${kr(post)} kr per post. ${del} innehav är utländska, där minimicourtaget
-    är 29 kr – varje byte kostar då <b>${f(rt.pct,2)} %</b> tur och retur i stället för 0,71 %.
-    I backtestet åt det <b>sex procentenheter per år</b> i en portfölj av den här storleken.<br>
-    Handla högst <b>${ok} innehav</b> här, eller slå ihop portföljen med en större. Svenska aktier berörs inte – där är minimiavgiften 1 kr.</div>`}
 
 /* ====== KOSTNADSRAMVERK ======
    Minimicourtaget är 1 kr nordiskt och 29 kr utländskt. Det ger helt olika utrymme:
@@ -2938,16 +2829,8 @@ function sizeWarn(p,c){
 /* Växelkursen poäng → avkastning, uppmätt i sju backtestkörningar:
    0,0297 / 0,0384 / 0,0390 / 0,0427 / 0,0445 / 0,0501 / 0,0508 % per poäng och kvartal.
    Median ca 0,041. Används för att väga en akties poäng mot vad den kostar att handla. */
-const SLOPE=0.041;
-function viable(t,post){const m=minTrade(t);return!m||post>=m}
 /* Kostnadsvägd poäng: poängen minus vad handeln kostar, uttryckt i poäng.
    En dyr aktie föreslås när dess försprång täcker merkostnaden – inte annars. */
-function netScore(s,post){
-  if(!s||!(s.sc>0))return -1e9;
-  const rt=roundTrip(Math.max(1,post),s.t).pct;      // kostnad tur och retur i procent
-  return s.sc-rt/SLOPE;      // poängen är per kvartal och innehavstiden ~1 kvartal
-}
-const costPts=(t,post)=>roundTrip(Math.max(1,post),t).pct/SLOPE;
 function costMode(p,c){
   const cap=(c&&c.tot)||0,n=Math.max(1,(p.h||[]).length);
   const post=cap/n;
@@ -2973,17 +2856,6 @@ function profileFor(cap){
     : {n:MODEL.fullN, stop:0, band:[10,30], why:"kapitalet bär full spridning",
        cagr:"ca 43 % i backtest (2.0), räkna med hälften", dd:"ca −43 %"};
 }
-function profileLine(p,c){
-  const cap=(c&&c.tot)||0,pr=profileFor(cap);if(!pr)return"";
-  const R=rulesOf0(p),n=(p.h||[]).length;
-  const fits=Math.abs(n-pr.n)<=Math.max(2,pr.n*0.3)&&Math.abs((R.stop||0)-pr.stop)<=3;
-  if(fits)return"";
-  return`<div class="stat WAIT" style="margin:0 0 8px"><b>📐 INSTÄLLNINGAR FÖR DEN HÄR STORLEKEN</b>
-   Portföljen är ${kr(cap)} kr med ${n} innehav och ${R.stop} % stopp.
-   Backtestet rekommenderar <b>${pr.n} innehav</b>, inget stopp (${esc(pr.why)}).
-   <br>Backtest: ${pr.cagr} per år, nedgång ${pr.dd} i sämsta skedet.
-   <span class="lnk" data-act="applyprof" data-pid="${p.id}">Ställ om</span>
-   <span class="ii" data-i="profile">ⓘ</span></div>`}
 const rulesOf0=p=>Object.assign({},RULE_DEF);   // en regeluppsättning; gamla sparade fält (stopp, band, tak) ignoreras (2026-11-04)
 function costLine(p,c){
   const m=costMode(p,c);if(!m.cap)return"";
@@ -3129,7 +3001,6 @@ function srNear(s,pct){pct=pct||3;const lv=(s&&s.sr)||[];
 /* Rekylzon (2026-11-23, information – styr inget, SPEC § 12): Fibonacci 61,8–78,6 % av senaste stora uppgången inom ett år
    (skannerns fält fz). Samma tanke som "köpzoner" i teknisk analys. Backtestet: köp på rekyl (T7) och sektor-rea (T8) slog inte modellen. */
 const FZST={"över":"ovanför zonen","i zonen":"i zonen","under":"under zonen – uppgången i stort sett utraderad"};
-function fzNear(s,pct){const z=s&&s.fz;if(!z)return false;return z.st==="i zonen"||(z.st==="över"&&z.dist>=-(pct||5))}
 /* RAPPORTKALENDER (2026-11-23, information – styr inget, SPEC § 12). Nästa rapportdatum ur analysts.json/skanningen (Yahoo),
    kursreaktion på de senaste åtta rapporterna ur skannerns kurshistorik (fält er): stängning före → första stängning efter rapportdagen. */
 function edOf(t){const s=S[t],a=anFor(t);const e=(a&&a.ed)||(s&&s.ed)||null;return e&&e>=todayISO()?e:null}
@@ -3147,13 +3018,6 @@ function mchkHomeHTML(){const t=new Date(todayISO()+"T12:00:00Z"),e=lastTradingD
   if(n<0||n>5||!P.ps.some(p=>!p.demo))return"";const iso=e.toISOString().slice(0,10),q=[2,5,8,11].includes(e.getUTCMonth());
   return`<div class="stat WAIT" style="margin:0 0 12px"><b>MÅNADSPRÖVNING ${n===0?"I DAG":"OM "+n+" DAG"+(n>1?"AR":"")} – ${esc(iso)}</b>Räknas på stängningen. Kvällens skanning (efter ca 22:30) ger underlaget – tryck då "Räkna om hela prövningen på dagens data" och handla hela listan nästa handelsdag (Norden förmiddag, USA efter 15:30).${q?" Kvartalsskifte: likaviktningen görs samtidigt.":""}</div>`}
 /* Larm i appen: ägda och bevakade aktier som ligger i sin rekylzon eller högst 5 % ovanför den (startsidan). */
-function fzHomeHTML(){const own=new Set();P.ps.forEach(p=>(p.h||[]).forEach(h=>own.add(h.t)));
-  const watch=((D.rank&&D.rank.WATCH&&D.rank.WATCH.all)||[]);const T=[...own,...watch.filter(t=>!own.has(t))];
-  const L=T.map(t=>S[t]).filter(x=>x&&fzNear(x,5)).sort((a,b)=>(a.fz.st==="i zonen"?0:1)-(b.fz.st==="i zonen"?0:1)||b.fz.dist-a.fz.dist);
-  if(!L.length)return"";
-  return`<div class="mod"><div class="mh"><h2>REKYLZONER</h2><span class="ii" data-i="fz">ⓘ</span></div>
-   <div class="mu" style="font-size:11.5px;margin-bottom:4px">Ägda och bevakade aktier i eller nära sin rekylzon (61,8–78,6 %). Information – hållregeln gäller.</div>
-   ${L.slice(0,8).map(x=>`<div class="sr" data-go="#/stock/${enc(x.t)}"><div class="m"><div>${fl(x)}<b>${esc(x.d)}</b>${own.has(x.t)?'<span class="tag">ÄGS</span>':""} <span class="mu">${esc(x.n)}</span></div><div class="mu" style="font-size:11px">Zon ${f(x.fz.z618,1)}–${f(x.fz.z786,1)} · ${x.fz.st==="i zonen"?'<b class="up">i zonen</b>':`${f(-x.fz.dist,1)} % ovanför`} · rekyl ${f(x.fz.ret,0)} %${x.a200===false?' · <b class="dn">under SMA200</b>':""}</div></div><div class="p"><b>${x.px} ${x.cur}</b></div></div>`).join("")}${L.length>8?`<div class="mu" style="font-size:11px">+${L.length-8} till</div>`:""}</div>`}
 function fzHTML(s){const z=s&&s.fz;if(!z)return"";const c=esc(s.cur||"");
   return`<div class="mu" style="font-size:11.5px;margin:4px 0 8px"><b>Rekylzon</b> <span class="ii" data-i="fz">ⓘ</span> ${f(z.z618,2)}–${f(z.z786,2)} ${c} (61,8–78,6 % av uppgången ${f(z.lo,2)} → ${f(z.hi,2)}, ${esc(z.lod)} → ${esc(z.hid)}) ·
    kursen <b class="${z.st==="i zonen"?"up":z.st==="under"?"dn":""}">${FZST[z.st]||z.st}</b>${z.st==="över"?` (${f(-z.dist,1)} % över zonens överkant)`:""} · rekyl hittills ${f(z.ret,0)} % av uppgången · zonen bruten om kursen stänger under ${f(z.z786,2)} ${c}.
@@ -3376,13 +3240,9 @@ const q13=(t,period)=>{const s=S[t];return s&&s.qavg&&period?s.qavg[period]:null
 const rBuy=e=>["ny","ökat","köp","anmälan ≥ 5 %"].includes(e.kind),rSell=e=>["minskat","ut","sälj"].includes(e.kind);
 function radarFor(t){return(RD&&RD.byTicker&&RD.byTicker[t])||[]}
 function instSupport(t,days){const since=new Date(Date.now()-(days||90)*864e5).toISOString().slice(0,10);const ev=radarFor(t).filter(e=>e.date&&e.date>=since);if(!ev.length)return null;return ev.some(rBuy)&&!ev.some(rSell)?true:ev.some(rBuy)?"blandat":false}
-function radarBadge(t){const ev=radarFor(t);if(!ev.length)return"";const b=ev.filter(rBuy).length,s=ev.filter(rSell).length;return`<span class="tag" style="margin-left:4px;background:${b&&!s?"rgba(63,182,122,.18)":s&&!b?"rgba(232,107,92,.18)":"rgba(255,255,255,.08)"}" title="Institutionell radar">Radar ${b?b+" köp":""}${b&&s?" / ":""}${s?s+" sälj":""}</span>`}
-function rEvHTML(e,withT){const who=esc(e.who||""),k=esc(e.kind),d=esc(e.date||"");
-  const det=e.src==="13F"?`${k}${e.w?` · ${f(e.w,1)} % av portföljen`:""}`:e.src==="ARK"?`${k} ${e.d?f(Math.abs(e.d),0)+" st":""}${e.w?` · vikt ${f(e.w,2)} %`:""}`:e.src==="INSYN"?`${k}${e.amt?` ≈ ${kr(e.amt)} ${esc(e.ccy)}`:""}`:k;
-  return`<div class="k" style="padding:4px 2px;font-size:12px;border-bottom:1px solid var(--ln)"><div style="display:flex;justify-content:space-between;gap:8px"><span>${withT?`${flagOf(e.t)} <b class="tlk" data-act="gostock" data-t="${esc(e.t)}">${esc((S[e.t]||{d:e.t}).d)}</b> · `:""}<b class="${rBuy(e)?"up":rSell(e)?"dn":""}">${det}</b></span><span class="mu" style="white-space:nowrap">${d}</span></div><div class="mu" style="font-size:11px">${RSRC[e.src]||esc(e.src)} · ${who}</div></div>`}
 function rInvestors(){return((RD&&RD.managers)||[]).concat((RD&&RD.funds)||[]).slice().sort((a,b)=>(a.n||"").localeCompare(b.n||"","sv",{sensitivity:"base"}))}
 function rInv(id){return rInvestors().find(x=>x.id===id)}
-const rNm=t=>S[t]?esc(S[t].d):esc(t),rLink=t=>S[t]?`<b class="tlk" data-act="gostock" data-t="${esc(t)}">${esc(S[t].d)}</b>`:`<b>${esc(t||"?")}</b>`;
+const rLink=t=>S[t]?`<b class="tlk" data-act="gostock" data-t="${esc(t)}">${esc(S[t].d)}</b>`:`<b>${esc(t||"?")}</b>`;
 function rHoldRow(h,i){return`<div class="sr wrap"><div class="n">${i+1}</div><div class="m"><div>${h.t&&S[h.t]?fl(S[h.t]):""}${rLink(h.t||h.n)} <span class="mu">${esc(h.t&&S[h.t]?S[h.t].n:(h.n||""))}</span></div>${h.kind&&h.kind!=="innehav"&&h.kind!=="oförändrat"?`<div class="mu" style="font-size:11px"><b class="${["ny","ökat"].includes(h.kind)?"up":"dn"}">${esc(h.kind)}</b> sedan förra rapporten</div>`:""}</div><div class="p"><b>${f(h.w,1)} %</b>${h.v?`<div class="mu" style="font-size:11px">${kr(h.v)} MUSD</div>`:""}</div></div>`}
 function rInvCard(m,mode){const ev=(m.events||[]).filter(e=>["ny","ökat","minskat","ut","köp","sälj"].includes(e.kind));
   const head=m.kind==="ark"?`Innehav per ${esc(m.asof||"–")} · ${m.n_pos} positioner · ${ev.length} rörelser senaste dagen`:m.err?`<span class="dn">${esc(m.err)}</span>`:`Rapport per ${esc(m.period||"")}, inlämnad ${esc(m.filed||"")} · ${m.n_pos} positioner · ${kr(m.value_musd||0)} MUSD · ${ev.length} rörelser mot förra rapporten${m.stale?` · <b class="dn">lämnar inte längre – räknas inte i signalerna</b>`:""}${m.note?`<br><span class="dn">${esc(m.note)}</span>`:""}`;
@@ -3521,13 +3381,6 @@ function anHTML(t,inCard){const a=anFor(t),s=S[t];
   ${a.pt30?`<div class="mu" style="font-size:11px;margin:6px 0 0">Riktkursändringar 30 d per analyshus: <b class="up">${a.pt30.up} höjda</b> · <b class="dn">${a.pt30.dn} sänkta</b> · median <b class="${cls(a.pt30.med)}">${sg(a.pt30.med,1)}</b>${a.asof?` · hämtad ${esc(a.asof)}`:""}</div>`:a.asof?`<div class="mu" style="font-size:11px;margin:6px 0 0">Hämtad ${esc(a.asof)}</div>`:""}
   ${ch.length?`<div class="mu" style="font-size:11px;margin:8px 0 2px">Senaste 30 dagarna: <b class="up">${ups.length} höjningar</b> · <b class="dn">${downs.length} sänkningar</b></div>${ch.slice(0,8).map(c=>`<div class="k mu" style="padding:2px 0;font-size:11.5px;display:flex;justify-content:space-between"><span><b class="${AN_DOWN.test(c.action)?"dn":AN_UP.test(c.action)?"up":""}">${esc(c.to||"")}</b>${c.from&&c.from!==c.to?` <span style="opacity:.7">(från ${esc(c.from)})</span>`:""} · ${esc(c.firm)}</span><span>${esc(c.date)}</span></div>`).join("")}`:'<div class="mu" style="font-size:11px;margin-top:6px">Inga graderingsändringar senaste 30 dagarna.</div>'}
   <div class="mu" style="font-size:11px;margin-top:6px">Yahoo, ${AN.updated?hhmm(AN.updated):""}. Information – styr inget (SPEC § 12). Riktkursens nivå är svag; revideringar (höjningar/sänkningar, riktkurs 30 d) är signalen.</div>${inCard?"":"</div>"}`}
-function anSignals(){const L=[];if(!AN||!AN.stocks)return{hojn:[],sank:[]};
-  for(const t in AN.stocks){const a=AN.stocks[t];if(!S[t])continue;const ch=anChanges(a,30);const ups=ch.filter(c=>AN_UP.test(c.action)&&!/down/i.test(c.action)).length,downs=ch.filter(c=>AN_DOWN.test(c.action)).length;
-    const tc=anTc(a)!=null?anTc(a):0;L.push({t,a,ups,downs,tc,score:ups-downs+(tc>=5?1:tc<=-5?-1:0)})}
-  return{hojn:L.filter(x=>x.ups>0||x.tc>=5).sort((a,b)=>b.score-a.score||b.ups-a.ups||b.tc-a.tc),sank:L.filter(x=>x.downs>0||x.tc<=-5).sort((a,b)=>a.score-b.score||b.downs-a.downs||a.tc-b.tc)}}
-function anRow(x,i){const s=S[x.t],a=x.a,open=!!(Ui.ropen&&Ui.ropen["an:"+x.t]);const ch=anChanges(a,30);
-  return`<div class="sr wrap" style="flex-wrap:wrap"><div class="n">${i+1}</div><div class="m" data-act="rtog" data-t="an:${esc(x.t)}" style="cursor:pointer"><div>${fl(s)}<b>${esc(s.d)}</b> <span class="mu">${esc(s.n)}</span></div><div class="mu" style="font-size:11px">${x.ups?`<b class="up">${x.ups} höjningar</b>`:""}${x.ups&&x.downs?" · ":""}${x.downs?`<b class="dn">${x.downs} sänkningar</b>`:""}${anTc(a)!=null?` · riktkurs 30 d <b class="${cls(anTc(a))}">${sg(anTc(a),1)}</b>`:""}${a.tgt?` · riktkurs ${f(a.tgt)} (${sg(a.upside||0,0)})`:""}${a.n?` · ${a.n} analytiker`:""} <span class="mu">${open?"▲":"▼"}</span></div></div><div class="p"><span class="tlk" data-go="#/stock/${enc(x.t)}" style="font-size:11px">🎯</span></div>
-  ${open?`<div style="flex-basis:100%;padding:4px 0 2px 44px;border-top:1px dashed var(--ln);margin-top:4px">${ch.length?ch.map(c=>`<div class="k" style="padding:2px 0;font-size:11.5px;display:flex;justify-content:space-between"><span><b class="${AN_DOWN.test(c.action)?"dn":AN_UP.test(c.action)?"up":""}">${esc(c.to||"")}</b>${c.from&&c.from!==c.to?` <span class="mu">(från ${esc(c.from)})</span>`:""} · ${esc(c.firm)}</span><span class="mu">${esc(c.date)}</span></div>`).join(""):'<div class="mu" style="font-size:11px">Inga graderingsändringar – signalen är riktkursens förändring.</div>'}${a.rec!=null?`<div class="mu" style="font-size:11px;margin-top:3px">Rekommendation ${anRec(a.rec)} (${f(a.rec,1)})</div>`:""}</div>`:""}</div>`}
 function vRadar(arg){
   if(!RD){view(`${topbar("Radar",true)}<div class="empty">Radarn har inte körts ännu (Actions → Institutionell radar).</div>`);return}
   if(arg&&arg.startsWith("t:")){vRadarStock(arg.slice(2));return}
@@ -3721,7 +3574,7 @@ async function loadNews(){
 }
 (async()=>{
   const t0=performance.now();introRun(t0);setTimeout(introHide,7000);
-  const r=await loadData();D=r.d;DEMO=r.demo;OLD=r.old;mergePending();migrateTP();indexData();regimeCheck();await Promise.all([loadLive(),loadNews(),loadRadar(),loadAnalysts()]);snapshot();demoTick();route();startMate();autoScan();
+  const r=await loadData();D=r.d;DEMO=r.demo;OLD=r.old;mergePending();indexData();regimeCheck();await Promise.all([loadLive(),loadNews(),loadRadar(),loadAnalysts()]);snapshot();demoTick();route();startMate();autoScan();
   setInterval(async()=>{autoScan();const h=location.hash,a=await loadLive(),b=await loadNews();if((!h||/#\/(daytrade|home)/.test(h))&&a)route(true);else if((!h||/#\/(home|news)/.test(h))&&b)route(true)},120000)
 })();
 </script></body></html>

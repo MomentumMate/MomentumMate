@@ -1695,6 +1695,10 @@ def build(t, d, intr, info, news, mk0, sent=None, nf=None):
     # Nu: poäng 0 under golvet → aktien rankas inte som köpkandidat. Hållregeln (§ 6) påverkas inte; den läser m121 och a200.
     liq = not (adv_loc is not None and adv_loc < LIGHT_MIN_DV)          # sparas som "liqok" i posten
     if not liq: score = score2 = 0.0
+    # Trendfilter (SPEC § 3, paritet med backtestet 2026-12-16, 3.0 steg 0): bara aktier över SMA200 rankas som köpkandidater.
+    # Backtestet ger ingen poäng alls under SMA200 (trendfilter=True → sc.where(close > s200)); skannern gav tidigare poäng
+    # även under SMA200 (608 aktier 16 dec, högst plats 107). Hållregeln (§ 6) påverkas inte; den läser m121 och a200.
+    if not (sma200 == sma200 and px > sma200): score2 = 0.0
     score = round(max(0.0, min(100.0, float(score))), 1); score2 = round(max(0.0, min(100.0, float(score2))), 1)
 
     hit = bool(chg >= 5 or (us and px - pc >= 3) or pre_vol >= 50_000)

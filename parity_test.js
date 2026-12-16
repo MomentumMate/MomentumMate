@@ -2,7 +2,10 @@
    Kör appens förslagsmotor (autoPlan) och en oberoende referens skriven direkt från SPEC.md på samma data
    och samma portföljer, och jämför rad för rad. Avviker de är något oprövat inblandat i appen.
    Körning:  node parity_test.js [katalog med index.html + data.json]   (standard: .)
-   Kräver: node + playwright (Chromium). Avslutar med kod 1 vid avvikelse. */
+   Kräver: node + playwright (Chromium). Avslutar med kod 1 vid avvikelse.
+   2026-12-16 (3.0 steg 0): scenarierna körs två gånger – med skanningens datum fryst till 2026-11-02 (månadsfönstret efter 30 okt och
+   kvartalsfönstret efter 30 sep står då öppna som scenarienamnen förutsätter, så SÄLJ/MINSKA/ÖKA-vägarna prövas vid varje körning) och med
+   skanningens verkliga datum. Datumet styr bara fönstren (monthCheckWindow/quarterDue läser D.updated). */
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
 const DIR=path.resolve(process.argv[2]||'.');
 const PORT=8779;
@@ -20,14 +23,14 @@ function reference(ctx,p,o){
   const px=h=>{const s=S[h.t];return s&&s.px>0?s.px:(h.lp>0?h.lp:h.c)};
   const F=h=>{const s=S[h.t];return fx[s?s.ccy:(h.ccy||"SEK")]||1};
   const val=h=>h.q*px(h)*F(h);
-  // § 3 rankning: poäng, lika poäng → högst 12-1
-  const ranked=Object.values(S).filter(x=>x&&x.px>0&&SC(x)>0&&x.inf!==false).sort((a,b)=>(SC(b)-SC(a))||(TIE(b)-TIE(a))||(a.t<b.t?-1:a.t>b.t?1:0));   // SPEC § 18: exakt lika Clenow → alfabetisk ticker
+  // § 3 rankning: poäng, lika poäng → högst Clenow; bara aktier över SMA200 (trendfilter, 2026-12-16)
+  const ranked=Object.values(S).filter(x=>x&&x.px>0&&SC(x)>0&&x.a200&&x.inf!==false).sort((a,b)=>(SC(b)-SC(a))||(TIE(b)-TIE(a))||(a.t<b.t?-1:a.t>b.t?1:0));   // SPEC § 18: exakt lika Clenow → alfabetisk ticker
   const rank={};ranked.forEach((x,i)=>rank[x.t]=i+1);
   const rk=t=>rank[t]||1e9;
   const tot=p.h.reduce((a,h)=>a+val(h),0);
   const amt=+o.cash||0,free=!(amt>0),tot1=tot+(free?0:amt);
   // § 4 portföljstorlek (inkl. nytt kapital)
-  const cost=tot1<MIN_POST*5,want=p.targetN||(cost?COST_N:FULL_N);
+  const cost=tot1<MIN_POST*5,want=cost?COST_N:FULL_N;   // § 4: målantalet följer bara kapitalet
   const FLOOR=1500;
   const rows=[];const sold=new Set();let proceeds=0;
   const add=(t,a,q)=>rows.push({t,a,q});
@@ -44,7 +47,7 @@ function reference(ctx,p,o){
   const tgt=tot1/want,rwBuy=[];
   if(quarterOpen)live.forEach(h=>{const v=val(h),per=px(h)*F(h);
     if(v>tgt*1.25){const q=Math.floor((v-tgt)/per);if(q>=1&&q<h.q&&q*per>=FLOOR){proceeds+=q*per;add(h.t,"SÄLJ",q)}}
-    else if(v<tgt*0.75&&!isNew(S[h.t]))rwBuy.push({t:h.t,cur:v})});
+    else if(v<tgt*0.75&&!isNew(S[h.t])&&!(num(S[h.t].m121)&&S[h.t].m121<=0)&&(S[h.t].sh||S[h.t].a200))rwBuy.push({t:h.t,cur:v})});   // § 7: ÖKA bara om hållregeln klaras
   // § 5 köp
   const budget=free?proceeds:amt+(o.incl?proceeds:0),held=new Set(p.h.map(h=>h.t));
   const top=cost?ranked.filter(x=>isNord(x.t)).slice(0,want):ranked.slice(0,want);
@@ -67,11 +70,11 @@ function reference(ctx,p,o){
   const info=await pg.evaluate(()=>({updated:D.updated,n:Object.keys(S).length,appv:APPV}));
   console.log(`Data ${info.updated} · ${info.n} aktier · app ${info.appv}`);
   const load=f=>{try{return JSON.parse(fs.readFileSync(path.join(DIR,f),'utf8')).h}catch(e){return null}};
-  const top=await pg.evaluate(()=>Object.values(S).filter(x=>x&&x.px>0&&SC(x)>0&&x.inf!==false).sort(bySc).map(x=>x.t));
+  const top=await pg.evaluate(()=>Object.values(S).filter(x=>x&&x.px>0&&SC(x)>0&&x.a200&&x.inf!==false).sort(bySc).map(x=>x.t));
   const pick=await pg.evaluate(()=>{const o={};const all=Object.values(S).filter(x=>x&&x.px>0&&typeof x.m121==="number");
     o.bad=all.filter(x=>x.m121<=0||!x.a200).slice(0,6).map(x=>x.t);o.nord=all.filter(x=>/\.ST$/.test(x.t)&&x.a200&&x.m121>0).slice(0,8).map(x=>x.t);
     o.neu=Object.values(S).filter(x=>x&&x.px>0&&x.nb&&x.nb<150).slice(0,2).map(x=>x.t);return o});
-  const mk=(h,extra)=>Object.assign({id:"t",name:"T",h:h.map(x=>Object.assign({d:"2026-09-01"},x)),tx:[],cash:0,rules:null,targetN:null,qrw:null,mchk:null},extra||{});
+  const mk=(h,extra)=>Object.assign({id:"t",name:"T",h:h.map(x=>Object.assign({d:"2026-09-01"},x)),tx:[],cash:0,rules:null,qrw:null,mchk:null},extra||{});
   const hq=(t,sek)=>({t,q:1,c:1});   // antal sätts nedan efter kurs
   const byVal=async(ts,sek)=>pg.evaluate(([ts,sek])=>ts.map(t=>{const s=S[t];return{t,q:Math.max(1,Math.floor(sek/(s.px*fx(s.ccy)))),c:s.px*0.8,n:s.n,ccy:s.ccy}}),[ts,sek]);
   const scen=[];
@@ -91,6 +94,10 @@ function reference(ctx,p,o){
   scen.push({name:"tom portfölj, 1 000 000 nytt",p:mk([],{}),o:{cash:1000000}});
   scen.push({name:"tom portfölj, 100 000 nytt (kostnadsläge)",p:mk([],{}),o:{cash:100000}});
   let fails=0;
+  const realUpd=info.updated;
+  for(const frozen of ["2026-11-02T21:40Z",null]){
+  await pg.evaluate(u=>{D.updated=u;RANKC=null},frozen||realUpd);
+  console.log(`\n— skanningens datum ${frozen?"fryst till "+frozen.slice(0,10):"verkligt, "+String(realUpd).slice(0,10)} —`);
   for(const sc of scen){
     const ticks=[...new Set(sc.p.h.map(h=>h.t).concat(top.slice(0,40)))];
     const ctx=await pg.evaluate(([p,ticks])=>{const mt={};ticks.forEach(t=>mt[t]=minTrade(t));const fxm={};Object.values(S).forEach(s=>{if(s&&s.ccy&&!(s.ccy in fxm))fxm[s.ccy]=fx(s.ccy)});fxm.SEK=1;
@@ -105,7 +112,7 @@ function reference(ctx,p,o){
     const cnt=a=>app.filter(i=>i.a===a).length;
     console.log(`${ok?"OK  ":"FEL "} ${sc.name}  [månad ${ctx.monthOpen?"öppet":"stängt"}, kvartal ${ctx.quarterOpen?"öppet":"stängt"}]  SÄLJ ${cnt("SÄLJ")} · KÖP ${cnt("KÖP")} · BEHÅLL ${cnt("BEHÅLL")}`);
     if(!ok){console.log("   bara i appen:     "+onlyA.join(", "));console.log("   bara i referensen: "+onlyR.join(", "))}
-  }
+  }}
   if(errs.length)console.log("Sidfel: "+errs.join(" | "));
   await b.close();srv.close();
   console.log(fails?`\n${fails} scenario(n) avviker.`:"\nAlla scenarion lika – appen följer specifikationen.");

@@ -39,7 +39,7 @@ Poäng 0–100 per aktie:
 - **Trendkvalitet (20 %)**: kurs > SMA50 (30), kurs > SMA200 (30), SMA50 > SMA200 (20), SMA200 i dag > SMA200 i går (20).
 - **Överhettningsavdrag**: (1-månadsuppgång − 25)/25 × 15 om uppgången överstiger 25 %, plus (RSI14 − 80)/20 × 10 om RSI överstiger 80; summan högst 25. *(Validerat 2026-10-16; formeln harmoniserad 2026-11-05.)*
 - **Lika poäng avgörs av högre Clenow-mått; exakt lika Clenow-mått av ticker i bokstavsordning.** *(Avgörare-varianter testade #74: måttet spelar roll, inte avgöraren. Bokstavsordningen 2026-11-11 = backtestets kolumnordning.)*
-- Bara aktier **över SMA200** rankas som köpkandidater (trendfilter).
+- Bara aktier **över SMA200** rankas som köpkandidater (trendfilter). *(Byggnot 2026-12-16, 3.0 steg 0: skannern gav tidigare poäng även under SMA200 – 608 aktier den 16 dec, högst plats 107 – medan backtestet ger ingen poäng alls under SMA200 (`trendfilter`). Nu ger skannern `sc2 = 0` under SMA200, och appen och paritetsreferensen rankar bara `a200`.)*
 - **12-1 (används i § 6 och som information):** stängning senaste på eller före samma datum **en kalendermånad** tillbaka, dividerad med stängning
   på eller före samma datum **tolv kalendermånader** tillbaka, minus 1. *(Paritetstest P2 2026-11-05; samma i app och backtest.)*
 
@@ -87,7 +87,7 @@ Vid sista handelsdagen i **mars, juni, september, december** (appen får agera i
 
 - Innehav som väger **över 1,25 × målvikt** säljs ner till målvikt (MINSKA).
 - Innehav som väger **under 0,75 × målvikt** köps upp till målvikt (ÖKA), om de klarar hållregeln och inte är nynoterade.
-- Likaviktningsköp går före nya köp när kassan inte räcker till allt.
+- Likaviktningsköp går före nya köp när kassan inte räcker till allt. *(Byggnot 2026-12-16: appen prövade inte hållregeln för ÖKA – kunde slå när likaviktningen räknades dag 11–45 efter kvartalsskiftet och ett innehav sedan dess brutit ett villkor; backtestet likaviktar samma dag som månadsprövningen. Rättat i app och referens.)*
 *(Likaviktning mot ingen: +2 procentenheter, 2026-11-04. Bara ner / bara topp 20 / viktning efter styrka: ingen robust skillnad.)*
 
 Det finns **inget tak per aktie mellan kvartalen**. En vinnare får växa till nästa kvartalsskifte.
@@ -155,7 +155,7 @@ Innehav med mindre än tolv kalendermånaders historik kan inte prövas (saknar 
 ## 12. Information som visas men inte styr
 
 RSI, MACD, stöd/motstånd, volym, OBV, ATH-avstånd, fundamenta, blankning, nyheter, sektor, daghandelslistan,
-rankningsplats för befintliga innehav, ⏳ mellan prövningarna, 1.0-rankningen (visas bredvid 2.0 under övergången),
+rankningsplats för befintliga innehav, ⏳ mellan prövningarna, 
 omsättning relativt börsens median, **rekylzonen** (Fibonacci 61,8–78,6 % av senaste stora uppgången, fält `fz`, i aktiekortet och grafen; startsidans modul borttagen 2026-11-25 efter T11), **rapportkalendern** (nästa rapport och kursreaktion på de senaste åtta, fält `ed`/`er`, startsidans RAPPORTER 14 DAGAR), **sektorfliken** i Börsdesken (sektorstyrka och rotation, fält `r3ly`), riktkursen på aktiekortet (Börsdeskens Price target-flik borttagen efter T12 2026-11-25), radarns **Stora insiderköp** (≥ 5 Mkr eller ledningen), **låg bevakning** och **uppskattad 13F-inköpskurs** (kvartalssnitt, fält `qavg`), **påminnelsen** inför månadsprövningen (alla 2026-11-23), **institutionella radarn** (nedan). Allt detta får visas; inget av det får ändra en rad i förslaget.
 
 **Institutionell radar** *(2026-11-11, `radar.py`/`radar.yml`, fliken Radar):* fyra källor, samlade varje morgon till `radar.json`.
@@ -173,6 +173,7 @@ Radarn som avgörare inom topp 20 är en framtida strategitest (TESTPLAN), inte 
 samma portföljer (verkliga + syntetiska: månadsfönster, kvartal, kostnadsläge, fler än målet, nynoterade, tom portfölj)
 och jämför rad för rad. Körs i Actions (`parity.yml`) vid varje ändring av index.html, parity_test.js, SPEC.md eller data.json,
 på skanningens data och på data med 2.0-fält. Röd körning = appen avviker från specifikationen.
+*2026-12-16:* scenarierna körs två gånger – med skanningens datum fryst till 2026-11-02 (månads- och kvartalsfönstren öppna som scenarienamnen förutsätter) och med det verkliga datumet. Tidigare prövades SÄLJ/MINSKA/ÖKA-vägarna bara de dagar i månaden då fönstren råkade stå öppna.
 
 ## 14. Förväntan
 
@@ -259,6 +260,8 @@ MSCI World i SEK (ETF:en URTH × USD/SEK), serier i `data.json` (`idx`). Modellp
 | Likviditetsgolv | 3 M i handelsvalutan → ingen poäng | Samma sedan 2026-11-05 (`liqok`) |
 | Universum | `get_tickers` + `collapse_share_classes` | Samma sedan 2026-11-05 |
 | Poänggolv | Inget golv, ingen övre gräns | 0–100 (påverkar inte ordningen i toppen) |
+| Trendfilter | Ingen poäng under SMA200 (`trendfilter`) | `sc2 = 0` under SMA200; bara `a200` rankas – samma sedan 2026-12-16 |
+| Målantal | `n` fast per körning | Räknas ur kapitalet (§ 4) vid varje förslag; låst `targetN` per portfölj borttaget 2026-12-16 |
 | Lika Clenow-värde | Kolumnordning (alfabetisk ticker) | Alfabetisk ticker, A först – samma sedan 2026-11-11 |
 | Felkurser | Lagar dagen (`repair_glitches`), kastar bara om felet består | Lagar dagen (`repair_closes`) – samma regel sedan 2026-11-05 |
 | Avnotering | Säljs till sista kända kurs | Varning (§ 16) |
