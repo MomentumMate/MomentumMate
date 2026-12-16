@@ -86,8 +86,10 @@ body.fsv #nav,body.fsv #mate{display:none}body.fsv #app{padding:0}
 .fsh{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--mu);flex:none;padding:4px 0 2px}.fsh .tk{font-size:17px;font-weight:700;color:var(--tx)}.fsh .px{font-size:17px;font-weight:700;color:var(--tx);margin-left:6px}.fsh .x{margin-left:auto;align-self:center;color:var(--tx);cursor:pointer;padding:4px}.fsh .x svg{width:18px;height:18px;display:block}
 .fsb{flex:1;min-height:0;display:flex;flex-direction:column}.fsb svg{flex:1;min-height:0;width:100%;height:100%;display:block}.fsb .cvfoot{font-size:11px;color:var(--mu);display:flex;justify-content:space-between;margin:2px 2px}
 .fsf{display:flex;align-items:center;gap:20px;flex:none;padding-top:4px}.fsf .rtabs{margin:0}.fsf .lays{margin-left:auto;display:flex;gap:16px}.fsf .lays span{font-size:13px;font-weight:600;color:var(--mu);padding:8px 0 6px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}.fsf .lays span.on{color:var(--tx);border-bottom-color:var(--or)}.fsf .lays span.dis{opacity:.35}
-.fshint{display:none;font-size:11px;text-align:center;flex:none;padding:2px 0}.fsh .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media (max-width:560px){.fshint{display:block}.fsh .nm{display:none}.fsh{font-size:12px}.fsf{flex-wrap:wrap;gap:4px 16px}.fsf .lays{margin-left:0;flex-wrap:wrap;gap:4px 14px}.fsf .rtabs{gap:14px}}
+.fsh .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Stående telefon: grafen ritas liggande (roterad 90°) så att den blir fullskärm när telefonen vrids, oavsett rotationslås */
+.fs.rot{width:100vh;height:100vw;top:0;left:0;right:auto;bottom:auto;transform:rotate(90deg) translateY(-100%);transform-origin:top left;padding:10px max(10px,env(safe-area-inset-top,0px)) 10px max(10px,env(safe-area-inset-bottom,0px))}
+@media (max-width:560px){.fs:not(.rot) .fsh .nm{display:none}.fs:not(.rot) .fsf{flex-wrap:wrap;gap:4px 16px}.fs:not(.rot) .fsf .lays{margin-left:0;flex-wrap:wrap;gap:4px 14px}}
 .cvin.cv{padding:0}
 .cvwrap{margin-top:14px}
 .cvin svg{width:100%;display:block;background:transparent;border-radius:8px;border:0}.g div{background:none;border:1px solid var(--bd);border-radius:8px;padding:6px 8px}.g b{display:block;font-size:15px}.g small{color:var(--mu);font-size:11px}
@@ -111,10 +113,6 @@ h4[data-i]{cursor:pointer}
 .sr.wrap .m div{white-space:normal;overflow:visible;text-overflow:clip}
 .chip.dis{opacity:.3}
 .cvin svg,.fsb svg{touch-action:pinch-zoom}
-.cpath{stroke-dasharray:4000;stroke-dashoffset:4000;animation:cdraw 1.1s ease-out forwards}
-@keyframes cdraw{to{stroke-dashoffset:0}}
-.cfade{opacity:0;animation:cfade .5s ease-out .9s forwards}
-@keyframes cfade{to{opacity:1}}
 .ddbar{display:flex;align-items:center;gap:8px;margin:2px 0 12px}
 .dd{position:relative;flex:1;min-width:0}
 .dd>button{display:inline-flex;max-width:100%;align-items:center;gap:8px;padding:4px 0;border:0;background:none;color:var(--or);font:inherit;font-size:17px;font-weight:600;letter-spacing:-.2px;cursor:pointer;text-align:left}
@@ -416,7 +414,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-16-h";
+const APPV="2026-12-16-i";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -1238,6 +1236,7 @@ document.addEventListener("input",e=>{
   if(e.target.id==="sq"){const v=e.target.value.trim();if(v)$("#sres").innerHTML=resHtml(v,30);else route(true);const x=e.target.parentNode.querySelector('[data-act=sqclear]');if(x)x.style.display=v?"flex":"none"}
   if(e.target.id==="dcap"||e.target.id==="drk"){const c=getCalc();if(e.target.id==="dcap")c.cap=+e.target.value||0;else c.rk=+e.target.value||0;try{localStorage.setItem(CAPK,JSON.stringify(c))}catch(er){}const tk=decodeURIComponent((location.hash.split("/")[2])||""),s0=S[tk],x0=D.dtx&&D.dtx[tk];if(s0&&x0)$("#dcres").innerHTML=calcRes(s0,x0)}
 });
+let _fsT=null;window.addEventListener("resize",()=>{if(!document.body.classList.contains("fsv")||!CV.t)return;clearTimeout(_fsT);_fsT=setTimeout(()=>{if(location.hash.startsWith("#/chart/"))chartView(CV.t)},150)});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="mi"&&e.target.value.trim()){mAsk(e.target.value.trim());e.target.value="";return}if(e.key==="Escape")closeSheet();if(e.key==="Enter"&&e.target.id==="sq"&&e.target.value.trim()){recentAdd(e.target.value.trim());e.target.blur()}});
 let y0=null,dy=0;
 PN.addEventListener("touchstart",e=>{y0=PN.scrollTop===0?e.touches[0].clientY:null;dy=0});
@@ -2245,7 +2244,7 @@ const endChip=()=>{if(!CD)return;clearTimeout(CD.t);if(CD.drag){const el=CD.c,ro
   try{const ids=[...row.querySelectorAll(".pfc")].map(x=>x.dataset.id),rest=P.ps.filter(p=>!ids.includes(p.id));P.ps=ids.map(id=>getP(id)).filter(Boolean).concat(rest);save()}catch(x){}}CD=null};
 document.addEventListener("pointerup",endChip);document.addEventListener("pointercancel",endChip);
 /* ---------- Kurshistorik-graf (popup) ---------- */
-const HR=[["1D","1d"],["1V","1w"],["1M","1m"],["3M","3m"],["1Y","1y"],["2Y","2y"],["5Y","5y"]];
+const HR=[["1D","1d"],["1V","1w"],["1M","1m"],["3M","3m"],["6M","6m"],["1Y","1y"],["2Y","2y"],["5Y","5y"]];
 const HC={};let HCUR={t:null,rng:"3m"};
 const histName=t=>t.replace(/[^A-Za-z0-9._=-]/g,"_");
 function histBase(){try{const o=localStorage.getItem("mm_histbase");if(o)return o}catch(e){}const h=location.hostname;if(!h.endsWith(".github.io"))return null;const repo=location.pathname.split("/")[1];return repo?"https://raw.githubusercontent.com/"+h.split(".")[0]+"/"+repo+"/hist/h/":null}
@@ -2364,9 +2363,9 @@ function chartView(t,rng){
      Ljusstakar · Volym · Handelsplan · Rekyl · SMA50 · SMA200 (orange streck = på). Vrid telefonen för liggande läge. */
   const s=S[t];if(!s){go("#/desk");return}
   CV.t=t;if(rng)CV.rng=rng;HCUR={t,rng:CV.rng};
-  document.body.classList.add("fsv");
-  view(`<div class="fs"><div class="fsh"><span class="tk">${esc(s.d)}</span><span class="nm">${esc(s.n)}</span><span id="cvhead" style="display:contents"></span><span class="x" data-act="fsclose" aria-label="Stäng">${IC.x}</span></div>
-   <div class="fsb" id="cvbody"><div class="empty">Laddar…</div></div><div class="fshint mu">Vrid telefonen för liggande graf</div>
+  document.body.classList.add("fsv");const rot=window.innerHeight>window.innerWidth;
+  view(`<div class="fs${rot?" rot":""}"><div class="fsh"><span class="tk">${esc(s.d)}</span><span class="nm">${esc(s.n)}</span><span id="cvhead" style="display:contents"></span><span class="x" data-act="fsclose" aria-label="Stäng">${IC.x}</span></div>
+   <div class="fsb" id="cvbody"><div class="empty">Laddar…</div></div>
    <div class="fsf"><div class="rtabs">${HR.map(x=>`<span class="${x[1]===CV.rng?"on":""}" data-act="cvrng" data-r="${x[1]}">${x[0]}</span>`).join("")}</div>
    <div class="lays">${[["candle","Ljusstakar"],["vol","Volym"],["plan","Handelsplan"],["fz","Rekyl"],["sma50","SMA50"],["sma200","SMA200"]].map(([k,n])=>`<span class="${CV.lay[k]?"on":""}" data-act="cvlay" data-k="${k}">${n}</span>`).join("")}</div></div>
 </div>`);
@@ -2407,26 +2406,26 @@ function cvSvg(s,h,rng,lay,R,Wopt){
   for(let k=0;k<=4;k++){const v=mn+sp*k/4,y=Y(v);g+=`<line x1="6" x2="${W-6}" y1="${y}" y2="${y}" stroke="#2A2C2A" stroke-width="1"/><text x="${W-8}" y="${y-3}" fill="#9A9B94" font-size="8.5" text-anchor="end">${v.toFixed(v<10?2:v<100?1:0)}</text>`}
   // stöd/motstånd-zoner
   lv.forEach(z=>{if(z.lvl<mn||z.lvl>mx)return;const y1=Y(Math.min(mx,z.hi)),y2=Y(Math.max(mn,z.lo)),col=z.role==="stöd"?"#237A45":"#A82A33";
-    g+=`<rect class="cfade" x="6" y="${y1}" width="${W-12}" height="${Math.max(3,y2-y1)}" fill="${col}" opacity="${Math.min(.5,.12+z.str*.09)}"/><line class="cfade" x1="6" x2="${W-6}" y1="${Y(z.lvl)}" y2="${Y(z.lvl)}" stroke="${col}" stroke-width="1.2" stroke-dasharray="2 3" opacity=".9"/><text class="cfade" x="9" y="${Y(z.lvl)-3}" fill="${col}" font-size="8.5" font-weight="600">${z.role==="stöd"?"S":"M"} ${z.lvl}${z.n>=2?` ×${z.n}`:""}</text>`});
+    g+=`<rect x="6" y="${y1}" width="${W-12}" height="${Math.max(3,y2-y1)}" fill="${col}" opacity="${Math.min(.5,.12+z.str*.09)}"/><line x1="6" x2="${W-6}" y1="${Y(z.lvl)}" y2="${Y(z.lvl)}" stroke="${col}" stroke-width="1.2" stroke-dasharray="2 3" opacity=".9"/><text x="9" y="${Y(z.lvl)-3}" fill="${col}" font-size="8.5" font-weight="600">${z.role==="stöd"?"S":"M"} ${z.lvl}${z.n>=2?` ×${z.n}`:""}</text>`});
   // rekylzon (Fibonacci 61,8–78,6 %), information. Ligger zonen utanför grafens kursintervall eller saknas den sägs det under grafen.
-  let fzNote="";if(lay.fz&&!s.fz)fzNote="Rekylzon saknas – kräver en uppgång på minst 30 % senaste året (räknas av skanningen).";
+  let lab="";let fzNote="";if(lay.fz&&!s.fz)fzNote="Rekylzon saknas – kräver en uppgång på minst 30 % senaste året (räknas av skanningen).";
   else if(FZ&&(FZ.z786>mx||FZ.z618<mn))fzNote=`Rekylzonen ${f(FZ.z618,2)}–${f(FZ.z786,2)} ligger ${FZ.z618<mn?"under":"över"} grafens kursintervall${FZ.z618<mn?` (${f((1-FZ.z618/mn)*100,1)} % under grafens lägsta punkt) – välj ett längre intervall`:""}.`;
-  if(FZ){const a=Math.min(mx,FZ.z618),b=Math.max(mn,FZ.z786);if(a>b){g+=`<rect class="cfade" x="6" y="${Y(a)}" width="${W-12}" height="${Math.max(2,Y(b)-Y(a))}" fill="#4A7FB5" opacity=".22"/><text class="cfade" x="${W-9}" y="${Y(a)+10}" fill="#4A7FB5" font-size="8.5" text-anchor="end" font-weight="600">Rekyl ${f(FZ.z618,0)}–${f(FZ.z786,0)}</text>`;
-    if(FZ.z786>=mn)g+=`<line class="cfade" x1="6" x2="${W-6}" y1="${Y(FZ.z786)}" y2="${Y(FZ.z786)}" stroke="#4A7FB5" stroke-width="1" stroke-dasharray="4 3"/><text class="cfade" x="9" y="${Y(FZ.z786)+10}" fill="#4A7FB5" font-size="8">bruten under</text>`}}
+  if(FZ){const a=Math.min(mx,FZ.z618),b=Math.max(mn,FZ.z786);if(a>b){g+=`<rect x="6" y="${Y(a)}" width="${W-12}" height="${Math.max(2,Y(b)-Y(a))}" fill="#4A7FB5" opacity=".12"/>`;lab+=`<text x="${W-9}" y="${Y(a)+10}" fill="#4A7FB5" font-size="8.5" text-anchor="end" font-weight="600">Rekyl ${f(FZ.z618,0)}–${f(FZ.z786,0)}</text>`;
+    if(FZ.z786>=mn)g+=`<line x1="6" x2="${W-6}" y1="${Y(FZ.z786)}" y2="${Y(FZ.z786)}" stroke="#4A7FB5" stroke-width="1" stroke-dasharray="4 3"/><text x="9" y="${Y(FZ.z786)+10}" fill="#4A7FB5" font-size="8">bruten under</text>`}}
   // handelsplan
   // Handelsplan (2026-12-01): nivåer utanför grafens kursintervall visas som kantmarkering (▲ över / ▼ under) i stället för att försvinna;
   // köpzonen ritas så långt den ryms; inträdesnivån ritas som egen linje.
   if(tp){let up=0,dn=0;const L=(v,col,lbl)=>{if(typeof v!=="number")return"";
-      if(v>mx)return`<text class="cfade" x="9" y="${pt+10+11*up++}" fill="${col}" font-size="8.5" font-weight="600">${lbl} ${f(v,2)} · över grafen</text>`;
-      if(v<mn)return`<text class="cfade" x="9" y="${Hp-4-11*dn++}" fill="${col}" font-size="8.5" font-weight="600">${lbl} ${f(v,2)} · under grafen</text>`;
-      const y=Y(v);return`<line class="cfade" x1="6" x2="${W-6}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="1.2" stroke-dasharray="2 3"/><text class="cfade" x="${W-9}" y="${y+9}" fill="${col}" font-size="8.5" text-anchor="end" font-weight="600">${lbl} ${f(v,2)}</text>`};
+      if(v>mx)return`<text x="9" y="${pt+10+11*up++}" fill="${col}" font-size="8.5" font-weight="600">${lbl} ${f(v,2)} · över grafen</text>`;
+      if(v<mn)return`<text x="9" y="${Hp-4-11*dn++}" fill="${col}" font-size="8.5" font-weight="600">${lbl} ${f(v,2)} · under grafen</text>`;
+      const y=Y(v);lab+=`<text x="${W-9}" y="${y+9}" fill="${col}" font-size="8.5" text-anchor="end" font-weight="600">${lbl} ${f(v,2)}</text>`;return`<line x1="6" x2="${W-6}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="1.2" stroke-dasharray="2 3"/>`};
     g+=L(tp.t1,"#C4601C","Mål")+(tp.entry>tp.eHi*1.001?L(tp.entry,"#2E9E5B","Entry"):"")+L(tp.stop,"#A82A33","Stopp");
     const za=Math.min(mx,tp.eHi),zb=Math.max(mn,tp.eLo);
-    if(za>zb)g+=`<rect class="cfade" x="6" y="${Y(za)}" width="${W-12}" height="${Math.max(2,Y(zb)-Y(za))}" fill="#237A45" opacity=".25"/><text class="cfade" x="9" y="${Y(za)+10}" fill="#2E9E5B" font-size="8.5" font-weight="600">Köp ${f(tp.eLo,2)}–${f(tp.eHi,2)}</text>`;
+    if(za>zb){g+=`<rect x="6" y="${Y(za)}" width="${W-12}" height="${Math.max(2,Y(zb)-Y(za))}" fill="#237A45" opacity=".14"/>`;lab+=`<text x="9" y="${Y(za)+10}" fill="#F3F2EE" font-size="8.5" font-weight="600">Köp ${f(tp.eLo,2)}–${f(tp.eHi,2)}</text>`}
     else g+=L(tp.eHi<mn?tp.eHi:tp.eLo,"#2E9E5B","Köp")}
   // SMA
   if((lay.sma||lay.sma50||lay.sma200)&&daily){const base=h["2y"].p,s50=smaSeries(base,50).slice(off),s200=smaSeries(base,200).slice(off);
-    const path=(arr,col)=>{let d="",st=false;arr.forEach((v,i)=>{if(v==null||v<mn||v>mx){st=false;return}d+=(st?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)+" ";st=true});return d?`<path class="cfade" d="${d}" fill="none" stroke="${col}" stroke-width="1.2" opacity=".85"/>`:""};
+    const path=(arr,col)=>{let d="",st=false;arr.forEach((v,i)=>{if(v==null||v<mn||v>mx){st=false;return}d+=(st?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)+" ";st=true});return d?`<path d="${d}" fill="none" stroke="${col}" stroke-width="1.2" opacity=".85"/>`:""};
     g+=((lay.sma||lay.sma50)?path(s50,"#A89F8E"):"")+((lay.sma||lay.sma200)?path(s200,"#4A7FB5"):"")}
   // kurs: ljusstakar eller linje
   if(candle){const bw=Math.max(1.5,(W-12)/slots*0.62);
@@ -2434,14 +2433,15 @@ function cvSvg(s,h,rng,lay,R,Wopt){
       g+=`<line x1="${x}" x2="${x}" y1="${Y(hi)}" y2="${Y(lo)}" stroke="${col}" stroke-width="1"/><rect x="${x-bw/2}" y="${Y(Math.max(o,c))}" width="${bw}" height="${Math.max(1,Math.abs(Y(o)-Y(c)))}" fill="${col}"/>`}}
   else{let d="";r.p.forEach((v,i)=>{d+=(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)+" "});
     const up=r.p[n-1]>=r.p[0],lc=up?"#2E9E5B":"#A82A33",gid="cva"+s.t.replace(/[^A-Za-z0-9]/g,"_");
-    g+=`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lc}" stop-opacity=".32"/><stop offset="1" stop-color="${lc}" stop-opacity="0"/></linearGradient></defs><path class="cfade" d="${d}L${X(n-1).toFixed(1)} ${Hp}L${X(0).toFixed(1)} ${Hp}Z" fill="url(#${gid})"/><path class="cpath" d="${d}" fill="none" stroke="${lc}" stroke-width="2.2" stroke-linejoin="round"/>`}
+    g+=`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lc}" stop-opacity=".18"/><stop offset="1" stop-color="${lc}" stop-opacity="0"/></linearGradient></defs><path d="${d}L${X(n-1).toFixed(1)} ${Hp}L${X(0).toFixed(1)} ${Hp}Z" fill="url(#${gid})"/><path d="${d}" fill="none" stroke="${lc}" stroke-width="2.2" stroke-linejoin="round"/>`}
   // svängpunkter
   if(lay.swing&&n>=20){const sw=swings(r.p,5);
-    sw.hi.slice(-6).forEach(i=>{g+=`<circle class="cfade" cx="${X(i)}" cy="${Y(r.p[i])-5}" r="2.4" fill="#A82A33"/>`});
-    sw.lo.slice(-6).forEach(i=>{g+=`<circle class="cfade" cx="${X(i)}" cy="${Y(r.p[i])+5}" r="2.4" fill="#237A45"/>`})}
+    sw.hi.slice(-6).forEach(i=>{g+=`<circle cx="${X(i)}" cy="${Y(r.p[i])-5}" r="2.4" fill="#A82A33"/>`});
+    sw.lo.slice(-6).forEach(i=>{g+=`<circle cx="${X(i)}" cy="${Y(r.p[i])+5}" r="2.4" fill="#237A45"/>`})}
   // volym
   if(lay.vol&&V){const vm=Math.max(...V)||1,y0=Hp+Hv+4;
-    for(let i=0;i<n;i++){const hgt=V[i]/vm*(Hv-6),up=i?r.p[i]>=r.p[i-1]:true;g+=`<rect class="cfade" x="${X(i)-Math.max(1,(W-12)/slots*0.35)}" y="${y0-hgt}" width="${Math.max(1.5,(W-12)/slots*0.7)}" height="${hgt}" fill="${up?"#237A45":"#A82A33"}" opacity=".55"/>`}}
+    for(let i=0;i<n;i++){const hgt=V[i]/vm*(Hv-6),up=i?r.p[i]>=r.p[i-1]:true;g+=`<rect x="${X(i)-Math.max(1,(W-12)/slots*0.35)}" y="${y0-hgt}" width="${Math.max(1.5,(W-12)/slots*0.7)}" height="${hgt}" fill="${up?"#237A45":"#A82A33"}" opacity=".55"/>`}}
+  g+=lab;
   // hårkors
   g+=`<line id="cvcl" x1="0" x2="0" y1="${pt}" y2="${Hp}" stroke="#A89F8E" stroke-width="1" stroke-dasharray="2 2" style="display:none"/><circle id="cvdot" r="3.5" fill="#F3F2EE" style="display:none"/>`;
   return{svg:`<svg viewBox="0 0 ${W} ${H}">${g}</svg>${fzNote?`<div class="mu" style="font-size:11px;margin:3px 2px;color:#4A7FB5">${esc(fzNote)}</div>`:""}<div class="mu cvfoot" style="display:flex;justify-content:space-between;font-size:10.5px;margin:3px 2px"><span>${sw?histFmt(sw.open,rng,s.t):r.t?histFmt(r.t[0],rng,s.t):""}</span>${sw?`<span>${histFmt(r.t[n-1],rng,s.t).replace(/^.*?(\d\d:\d\d)$/,"senast $1")}</span>`:""}<span>${sw?histFmt(sw.close,rng,s.t).replace(/^.*?(\d\d:\d\d)$/,"stängning $1"):r.t?histFmt(r.t[n-1],rng,s.t):"nu"}</span></div>${(rng==="1d"||rng==="1w")?`<div class="mu" style="font-size:11.5px;margin:2px 2px 6px">${intraNote(r,rng,s.t)}</div>`:""}`,r,n,W,X,Y,O,HI,LO,candle,tp,daily};
@@ -2461,7 +2461,7 @@ function chgLabel(s,h,r,rng,n){const a=r.p[0],b=r.p[n-1],intra=rng==="1d"||rng==
 function nearestI(X,n,x){let b=0,bd=1e9;for(let i=0;i<n;i++){const d=Math.abs(X(i)-x);if(d<bd){bd=d;b=i}}return b}
 async function drawCV(){
   const t=CV.t,s=S[t];let h=await loadHist(t);if(CV.rng==="1d"||CV.rng==="1w")h=await mergeIntra(t,h);if(CV.t!==t||!$("#cvbody"))return;
-  const bx=$("#cvbody").getBoundingClientRect(),Hs=270+(CV.lay.vol?46:0)+22;CV.W=Math.max(360,Math.min(1000,Math.round(Hs*bx.width/Math.max(120,bx.height-30))));
+  const el=$("#cvbody"),Hs=270+(CV.lay.vol?46:0)+22;CV.W=Math.max(360,Math.min(1000,Math.round(Hs*el.offsetWidth/Math.max(120,el.offsetHeight-30))));
   const out=cvSvg(s,h,CV.rng,CV.lay,null,CV.W);
   if(!out){$("#cvbody").innerHTML='<div class="empty">Ingen kurshistorik för det här intervallet än.</div>';return}
   const{r,n,X,Y,O,HI,LO,candle,tp,daily}=out;
@@ -2471,7 +2471,7 @@ async function drawCV(){
   $("#cvhead").innerHTML=`<span class="px" id="cvpr">${(+b).toFixed(2)}</span><span>${esc(s.cur)} ·</span><span class="${cls(ch)}" style="font-weight:600">${sg(ch,1)} ${rl}</span><span class="mu" id="cvdt" style="font-size:12px">${cl.live?"live":(r.t?histFmt(r.t[n-1],CV.rng):"")}</span>`;
   const st=s.strc&&s.strc.k,stl={upp:"Högre toppar och bottnar – upptrend",ned:"Lägre toppar och bottnar – nedtrend",sidled:"Sidled",kil:"Smalnande intervall",vidgande:"Vidgande svängar"}[st];
   const svg=$("#cvsvg");
-  const mv=e=>{const bb=svg.getBoundingClientRect(),x=(e.clientX-bb.left)/bb.width*CV.W,i=nearestI(X,n,x),px=X(i),py=Y(r.p[i]);
+  const mv=e=>{const bb=svg.getBoundingClientRect(),rot=document.querySelector(".fs.rot"),x=(rot?(e.clientY-bb.top)/bb.height:(e.clientX-bb.left)/bb.width)*CV.W,i=nearestI(X,n,x),px=X(i),py=Y(r.p[i]);
     const cl=$("#cvcl"),dt=$("#cvdot");cl.setAttribute("x1",px);cl.setAttribute("x2",px);cl.style.display="";dt.setAttribute("cx",px);dt.setAttribute("cy",py);dt.style.display="";
     $("#cvpr").textContent=r.p[i].toFixed(2)+" "+s.cur;$("#cvdt").textContent=(r.t?histFmt(r.t[i],CV.rng):"")+(candle?`  Ö ${O[i]} H ${HI[i]} L ${LO[i]}`:"")};
   svg.addEventListener("pointerdown",mv);svg.addEventListener("pointermove",e=>{if(e.buttons||e.pointerType==="touch")mv(e)});
