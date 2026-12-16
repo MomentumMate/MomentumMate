@@ -1,109 +1,103 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8"><title>MomentumMate</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0E0F0E">
 <meta name="apple-mobile-web-app-title" content="MomentumMate"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);--bg:#000;--card:#0f0d09;--tx:#f8f3e8;--mu:#a3977f;--bd:#2b2314;--ac:#e8b64a;--gd:#ffd166;--up:#7ddc9b;--dn:#f0846f;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);--bg:#0E0F0E;--card:#131413;--tx:#F3F2EE;--mu:#9A9B94;--bd:#2A2C2A;--ac:#A89F8E;--gd:#A89F8E;--or:#C4601C;--up:#237A45;--dn:#A82A33;--bl:#4A7FB5;--trk:#3A362F;--mod:radial-gradient(circle at 100% 0%,#3B352C 0%,#241F1A 16%,#171716 38%,#131413 100%);--raised:linear-gradient(180deg,#46403A 0%,#2E2A25 45%,#1C1B19 100%);color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:radial-gradient(110% 50% at 85% -8%,#3a2a0a 0,transparent 62%),#000;background-attachment:fixed;color:var(--tx);font:15px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
-#app{max-width:640px;margin:auto;padding:0 14px 110px}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+#app{max-width:640px;margin:auto;padding:0 16px 110px}
 small,.mu{color:var(--mu);font-size:12px}
 a{color:inherit}
 .up{color:var(--up)}.dn{color:var(--dn)}
 [data-go],[data-act],[data-i]{cursor:pointer}
 /* topbar */
-.top{display:flex;align-items:center;gap:10px;padding:14px 2px 10px}
-.top .ttl{flex:1;font-weight:700;font-size:20px}
-.brand b{color:var(--gd)}
-.back{width:36px;height:36px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--gd);display:grid;place-items:center;font-size:22px;text-decoration:none;flex:none}
-.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#b8862b,#ffd98a);display:grid;place-items:center;font-weight:700;color:#1a1200;font-size:13px;flex:none}
-.rfb{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;cursor:pointer;background:radial-gradient(circle at 38% 32%,#e0be50,#c89530 40%,#6a4810 75%,#2a1a04);box-shadow:0 3px 10px rgba(0,0,0,.5);color:#1a1200;transition:background .4s}
+.top{display:flex;align-items:baseline;gap:10px;padding:16px 0 8px}
+.top .ttl{flex:1;font-weight:700;font-size:20px;letter-spacing:-.3px;-webkit-user-select:none;user-select:none}
+.brand b{color:var(--ac);font-weight:700}
+.top .tm{font-size:12px;color:var(--mu);white-space:nowrap}
+.top .gear{color:var(--ac);display:flex;align-items:center;padding:6px;margin:-6px -6px -6px 0;cursor:pointer;align-self:center}.top .gear svg{width:20px;height:20px}
+.ptitle{display:flex;align-items:center;gap:8px;margin:2px 0 12px;min-height:30px}.ptitle .back{color:var(--ac);display:flex;align-items:center;padding:4px;margin-left:-6px;cursor:pointer}.ptitle .back svg{width:22px;height:22px}.ptitle .ttl{flex:1;min-width:0;font-size:17px;font-weight:600;letter-spacing:-.2px;color:var(--or);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ptitle .ttl .fg{display:none}
+.rfb{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;cursor:pointer;background:var(--raised);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 3px 10px rgba(0,0,0,.5);color:var(--tx);transition:background .4s}
 .rfb svg{width:18px;height:18px}
-.rfb.stale{background:radial-gradient(circle at 38% 32%,#ff9a86,#e86b5c 40%,#7a2a1e 75%,#2a0e08);animation:rfpulse 1.6s ease-in-out infinite}
-@keyframes rfpulse{0%,100%{box-shadow:0 3px 10px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 6px rgba(232,107,92,.28),0 3px 10px rgba(0,0,0,.5)}}
+.rfb.stale{color:var(--or);animation:rfpulse 1.6s ease-in-out infinite}
+@keyframes rfpulse{0%,100%{box-shadow:0 3px 10px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 6px rgba(196,96,28,.25),0 3px 10px rgba(0,0,0,.5)}}
 .mh h2.nowrap{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .psum{display:flex;align-items:flex-start;gap:8px}.psum>span:first-child{flex:1;min-width:0;white-space:normal}.psum .ii{flex:none;margin:0}
-.tbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);display:grid;place-items:center;font-size:17px;flex:none;cursor:pointer;line-height:1}
-.tbtn .ii{margin:0;vertical-align:0;font-size:17px;color:var(--tx);font-style:normal}
+.tbtn{width:36px;height:36px;display:grid;place-items:center;color:var(--ac);flex:none;cursor:pointer;line-height:1;font-size:18px}
+.tbtn .ii{margin:0;vertical-align:0;font-size:17px;color:var(--ac);font-style:normal}
 /* moduler */
-.mod{background:linear-gradient(180deg,#14100a,#0b0905);border:1px solid var(--bd);border-radius:22px;padding:20px 16px 14px;margin-bottom:12px;display:block;overflow:hidden;position:relative}
-.mod::before{content:"";position:absolute;top:0;left:0;right:0;height:3.5px;background:linear-gradient(90deg,var(--gd) 0%,#c8953060 75%,transparent 100%);border-radius:22px 22px 0 0;pointer-events:none}
-.mh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.mh .ico{width:16px;height:16px;display:grid;place-items:center;color:var(--gd);font-size:14px;line-height:1;flex:none}
+.mod{background:var(--mod);border:0;border-radius:12px;padding:12px 14px 14px;margin-bottom:10px;display:block;overflow:hidden;position:relative}
+.mh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mh .ico{display:none}
 .mh .ico svg{width:15px;height:15px}
 .mh .ico.fg{font-size:13px}
-.mh h2{margin:0;font-size:13px;letter-spacing:1.8px;color:var(--gd);flex:1}
-.mh .go{color:var(--mu);font-size:22px;line-height:1}
-.big{font-size:30px;font-weight:700;letter-spacing:-.5px}
-.pill{font-size:12px;background:#2a2010;color:var(--gd);padding:3px 9px;border-radius:99px;margin-left:8px;font-weight:600;letter-spacing:0;vertical-align:middle}
+.mh h2{margin:0;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--mu);flex:1}
+.mh .go{color:var(--ac);display:flex;align-items:center;font-size:18px;line-height:1}.mh .go svg{width:16px;height:16px}
+.big{font-size:30px;font-weight:700;letter-spacing:-.6px}
+.pill{font-size:12px;background:none;color:var(--mu);padding:0;margin-left:8px;font-weight:600;letter-spacing:0;vertical-align:middle}
 .pill.up{color:var(--up)}.pill.dn{color:var(--dn)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .scrollx{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin:0 -14px;padding-left:14px;padding-right:14px;scrollbar-width:none}.scrollx::-webkit-scrollbar{display:none}
-.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 12px;border-radius:99px;font-size:13px;white-space:nowrap;flex:none}
-.chip.on{border-color:var(--gd);color:var(--gd);font-weight:600}
-.sr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #1a160d}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);padding:7px 12px;border-radius:9px;font-size:13px;white-space:nowrap;flex:none}
+.chip.on{border-color:var(--ac);color:var(--tx);font-weight:600}
+.sr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
 .sr:last-child{border-bottom:0}
 .sr .m{flex:1;min-width:0}.sr .m div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .p{text-align:right;flex:none}
 /* sök */
-.srch{display:flex;align-items:center;gap:8px;background:#17130b;border:1px solid var(--bd);border-radius:14px;padding:0 12px;color:var(--gd)}
+.srch{display:flex;align-items:center;gap:8px;background:#171716;border:1px solid var(--bd);border-radius:10px;padding:0 12px;color:var(--ac)}
 .srch input{border:0;background:none;padding:13px 0;outline:none}
 /* nyhetsticker */
 .tk{height:124px;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
 .tk .in{will-change:transform}
-.tl{padding:6px 0;font-size:13.5px;line-height:1.3;border-bottom:1px solid #1a160d}
-.nt{display:inline-block;font-size:10.5px;font-weight:700;color:#1a1200;background:linear-gradient(135deg,#d4a537,#ffd166);border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
-.nw{display:block;text-decoration:none;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.tl{padding:6px 0;font-size:13px;line-height:1.3;border-bottom:1px solid var(--bd)}
+.nt{display:inline-block;font-size:12px;font-weight:600;color:var(--tx);margin-right:8px}
+.nw{display:block;text-decoration:none;color:var(--tx);background:var(--mod);border:0;border-radius:12px;padding:12px 14px;margin-bottom:8px}
 .nh{font-weight:600;font-size:15px;line-height:1.3}
 .ns{color:var(--mu);font-size:13px;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .nm{color:var(--mu);font-size:11.5px;margin-top:6px}
 /* kort */
-.c{background:var(--card);border:1px solid var(--bd);border-radius:20px;margin-bottom:8px;overflow:hidden}
-.r{display:flex;align-items:flex-start;gap:10px;padding:12px;cursor:pointer}
-.r .n{margin-top:1px}
-.n{width:28px;min-width:28px;height:28px;border-radius:8px;background:#17130b;display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--gd)}
-.n.w{width:40px;min-width:40px;font-size:12px}
+.c{background:var(--mod);border:0;border-radius:12px;margin-bottom:8px;overflow:hidden}
+.r{display:flex;flex-direction:column;gap:5px;padding:11px 14px;cursor:pointer}
+.r .l1,.r .l2,.r .l3{display:flex;align-items:center;gap:10px;min-width:0}.r .l1{align-items:baseline}.r .nn{flex:none;font-size:11px;color:var(--mu)}.r .tkr{font-size:15px;font-weight:600;white-space:nowrap}.r .mc{font-size:11px;font-weight:500;color:var(--mu);letter-spacing:.5px}.r .co{flex:1;min-width:0;font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r .rt{margin-left:auto;display:flex;align-items:baseline;gap:6px;flex:none}.r .rt b{font-size:13px;font-weight:600}.r .rt i{font-style:normal;min-width:48px;text-align:right;font-size:12px;font-weight:600}.r .chev{flex:none;width:14px;height:14px;color:var(--ac)}.r .chev svg{width:14px;height:14px;display:block;transition:transform .2s}.c.o .r .chev svg{transform:rotate(180deg)}.r .sw{font-size:11px;font-weight:600;letter-spacing:.5px}.r .mb{margin-left:auto;width:100px;height:4px;background:var(--trk);border-radius:2px;overflow:hidden;flex:none}.r .mb i{display:block;height:4px;background:var(--up)}.r .warn{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--dn)}.r .fill{flex:1}
+.r .n{margin-top:0}
+.n{width:18px;min-width:18px;font-weight:400;font-size:12px;color:var(--mu);text-align:left}
+.n.w{width:34px;min-width:34px;font-size:11px}
 /* 2026-11-24: topp 3 utan guldrutor (ägarens önskemål) */
-.c.hc .al2{padding-left:62px}
-.m{flex:1;min-width:0}.m b{font-size:16px}.m>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* 2026-11-18: bolagsnamnet på aktiekortets rad 2 skrivs ut helt (radbryts), pilen linjerar med rad 1 */
-.c .r .m>div.mu{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}
-/* 2026-11-24: tickerraden får radbrytas så att RAPPORT/NYNOTERAD/DAGHANDEL alltid syns (texten står på tickerns baslinje) */
-.c .r .m>div:first-child{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35}.c .r .m>div:first-child b{white-space:nowrap}
-.c .r .tarrow{height:22px;margin-top:0;align-self:flex-start}
-.sp{width:64px;height:26px;flex:none}
-.bar{height:4px;background:var(--bd)}.bar i{display:block;height:100%;background:linear-gradient(90deg,#8a5a12,#ffd166)}
-.tag{background:linear-gradient(135deg,#d4a537,#ffd166);color:#1a1200;font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;margin-left:6px}
-.d{display:none;padding:0 12px 12px;border-top:1px solid var(--bd)}.c.o .d{display:block}
+.c.hc .al2{padding-left:14px}
+.m{flex:1;min-width:0}.m b{font-size:15px}.m>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:4px;background:var(--trk)}.bar i{display:block;height:100%;background:var(--up)}
+.tag{color:var(--ac);font-size:10px;font-weight:700;letter-spacing:.5px;margin-left:6px}
+.d{display:none;padding:0 14px 14px;border-top:1px solid var(--bd)}.c.o .d{display:block}
 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.g3 div{background:#17130b;border:1px solid var(--bd);border-radius:12px;padding:10px 8px;text-align:center}.g3 small{display:block;color:var(--mu);font-size:11px}.g3 b{display:block;font-size:20px;margin-top:2px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.g3 div{background:none;border:1px solid var(--bd);border-radius:8px;padding:10px 8px;text-align:center}.g3 small{display:block;color:var(--mu);font-size:11px}.g3 b{display:block;font-size:20px;margin-top:2px}
 .cvin{margin:10px 0 4px}
 .cvin.cv{padding:0}
 .cvwrap{margin-top:14px}
 .cvwrap .cvhead,.cvwrap .ctl{padding:0;margin-left:0}
-.g3.sm{grid-template-columns:repeat(4,1fr);gap:5px}.g3.sm div{padding:6px 3px;border-radius:9px}.g3.sm small{font-size:9.5px}.g3.sm b{font-size:13px;margin-top:1px}.cvin svg{width:100%;display:block;background:#0f0c08;border-radius:14px;border:1px solid var(--bd)}.g div{background:#17130b;border-radius:8px;padding:6px 8px}.g b{display:block;font-size:14px}
-h4{margin:12px 0 4px;font-size:12px;color:var(--ac);text-transform:uppercase;letter-spacing:.5px}
+.g3.sm{grid-template-columns:repeat(4,1fr);gap:5px}.g3.sm div{padding:6px 3px;border-radius:8px}.g3.sm small{font-size:9.5px}.g3.sm b{font-size:13px;margin-top:1px}.cvin svg{width:100%;display:block;background:transparent;border-radius:8px;border:0}.g div{background:none;border:1px solid var(--bd);border-radius:8px;padding:6px 8px}.g b{display:block;font-size:15px}.g small{color:var(--mu);font-size:11px}
+h4{margin:14px 0 6px;font-size:11px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:1px}
 h4[data-i]{cursor:pointer}
 .k{font-size:13px;padding:2px 0}
-.news{display:block;font-size:13px;padding:6px 0;border-bottom:1px solid #1a160d;color:var(--tx);text-decoration:none}
+.news{display:block;font-size:13px;padding:6px 0;border-bottom:1px solid var(--bd);color:var(--tx);text-decoration:none}
 .al{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
-.al2{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 12px 10px 50px}
+.al2{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 0 4px}
 /* Signalordet (BEHÅLL/SÄLJ/KÖP/MINSKA) på egen rad ovanför flaggorna, i signalfärg */
 .al2 .sig:first-child{flex:0 0 100%;background:none;padding:0;margin:0 0 2px;font-size:11.5px;letter-spacing:.6px}
-.sigw{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}.sigw.SELL,.sigw.TRIM{color:#f0846f}.sigw.BUY{color:#7ddc9b}.sigw.HOLD,.sigw.WATCH,.sigw.INPOS{color:var(--gd)}.sigw.NA,.sigw.WAIT{color:var(--mu)}
-.al2 .sig.SELL:first-child,.al2 .sig.TRIM:first-child{color:#f0846f}.al2 .sig.BUY:first-child{color:#7ddc9b}.al2 .sig.HOLD:first-child{color:var(--gd)}.al2 .sig{margin:0}
-.ab{font-size:10.5px;padding:2px 7px;border-radius:7px;background:#1b1710;border:1px solid var(--bd);color:var(--mu);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.ab.decay{color:#e2a07a;border-color:#6b3a28;background:#2a1a14}
-.ab.level{color:#8fd3b0;border-color:#2f5a44;background:#132419}
-.ab.struct{color:#c9b8e8;border-color:#4a3d66;background:#1c1726}
-.fc{font-size:10px;font-weight:700;letter-spacing:.6px;padding:2px 7px;border-radius:6px;border:1px solid var(--bd);color:var(--gd);background:#1b1710;white-space:nowrap}
-.fc.up{color:var(--up);border-color:#2f5a44;background:#132419}.fc.dn{color:var(--dn);border-color:#6b3a28;background:#2a1a14}
-.sig.HOLD{background:#2a2410;color:var(--gd)}
+.sigw{font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase}.sigw.SELL,.sigw.TRIM{color:var(--dn)}.sigw.BUY{color:var(--up)}.sigw.HOLD,.sigw.WATCH,.sigw.INPOS{color:var(--ac)}.sigw.NA,.sigw.WAIT{color:var(--mu)}
+.al2 .sig.SELL:first-child,.al2 .sig.TRIM:first-child{color:var(--dn)}.al2 .sig.BUY:first-child{color:var(--up)}.al2 .sig.HOLD:first-child{color:var(--ac)}.al2 .sig{margin:0}
+.ab{font-size:10.5px;padding:2px 7px;border-radius:6px;background:none;border:1px solid var(--bd);color:var(--mu);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ab.decay{color:var(--or);border-color:var(--bd)}
+.ab.level{color:var(--up);border-color:var(--bd)}
+.ab.struct{color:var(--bl);border-color:var(--bd)}
+.fc{font-size:10px;font-weight:700;letter-spacing:.6px;padding:2px 7px;border-radius:6px;border:1px solid var(--bd);color:var(--ac);background:none;white-space:nowrap}
+.fc.up{color:var(--up)}.fc.dn{color:var(--dn)}
+.sig.HOLD{color:var(--ac)}
 .sr.wrap .m div{white-space:normal;overflow:visible;text-overflow:clip}
-.tarrow{width:44px;height:26px;flex:none;display:grid;place-items:center;font-size:22px;font-weight:700;line-height:1}
 .srt{margin:0 0 14px}
 .cv{padding:0 10px 90px}
 .cv .ctl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
@@ -112,152 +106,150 @@ h4[data-i]{cursor:pointer}
 .cv .lay .chip{font-size:11px;padding:4px 9px}
 .cv .lay .chip.off{opacity:.45}
 .chip.dis{opacity:.3}
-.cv svg{width:100%;display:block;touch-action:pinch-zoom;background:#0f0c08;border-radius:14px;border:1px solid var(--bd)}
+.cv svg{width:100%;display:block;touch-action:pinch-zoom;background:transparent;border-radius:8px;border:0}
 .cv .cpath{stroke-dasharray:4000;stroke-dashoffset:4000;animation:cdraw 1.1s ease-out forwards}
 @keyframes cdraw{to{stroke-dashoffset:0}}
 .cv .cfade{opacity:0;animation:cfade .5s ease-out .9s forwards}
 @keyframes cfade{to{opacity:1}}
 .cv .leg{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--mu);margin:6px 2px}
 .cv .leg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}
-#verbar{position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:#2a2217;border:1.5px solid var(--gd);color:var(--tx);font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-#verbar button{padding:8px 14px;border-radius:10px;border:0;background:var(--gd);color:#1a1408;font:inherit;font-weight:700}
-.ddbar{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+#verbar{position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;background:var(--raised);color:var(--tx);font-size:13px;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 6px 18px rgba(0,0,0,.7)}
+#verbar button{padding:8px 14px;border-radius:9px;border:0;background:var(--or);color:#fff;font:inherit;font-weight:600}
+.ddbar{display:flex;align-items:center;gap:8px;margin:2px 0 12px}
 .dd{position:relative;flex:1;min-width:0}
-.dd>button{width:100%;display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:22px;border:1px solid var(--bd);background:linear-gradient(90deg,var(--gd) 0%,#c89530 55%,#2a2010 92%,#14100a 100%);color:#1a1200;font:inherit;font-size:13px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;cursor:pointer;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.dd>button .ic{color:#1a1200;display:grid;place-items:center;width:16px;height:16px;flex:none;font-size:14px;line-height:1}
+.dd>button{display:inline-flex;max-width:100%;align-items:center;gap:8px;padding:4px 0;border:0;background:none;color:var(--or);font:inherit;font-size:17px;font-weight:600;letter-spacing:-.2px;cursor:pointer;text-align:left}
+.dd>button .ic{display:none}
 .dd>button .ic svg{width:15px;height:15px;stroke-width:2}
 .dd>button .lbl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dd>button::after{content:"▾";color:var(--gd);font-size:14px;margin-left:4px;flex:none}
-.ddbar .ddr{display:flex;align-items:center;gap:6px;flex:none}
-.ddbar .ddr .chip{padding:8px 12px}
+.dd>button::after{content:"";width:18px;height:18px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23A89F8E%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%3E") center/18px no-repeat}
+.ddbar .ddr{display:flex;align-items:center;gap:2px;flex:none;margin-left:auto}
+.ddbar .ddr .chip{padding:8px 10px;border:0;color:var(--ac)}
 .ddbar .ddr .ii{margin:0;font-size:17px;vertical-align:0}
-.dd .ddl{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;max-height:60vh;overflow:auto;background:#15110b;border:1px solid var(--bd);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.6);padding:6px}
+.dd .ddl{display:none;position:absolute;left:0;top:calc(100% + 4px);z-index:40;min-width:220px;max-width:min(320px,calc(100vw - 32px));max-height:60vh;overflow:auto;background:var(--raised);border:0;border-radius:10px;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 6px 18px rgba(0,0,0,.7);padding:4px 0}
 .dd.open .ddl{display:block}
-.dd .ddl .it{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:9px;cursor:pointer;white-space:nowrap;font-size:14.5px}
-.dd .ddl .it .ic{color:var(--gd);display:inline-flex;width:18px;justify-content:center}
-.icb{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:4px;background:#000;color:var(--gd);font-size:12px;line-height:1;margin-right:6px;vertical-align:-4px;flex:none}
+.dd .ddl .it{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;white-space:nowrap;font-size:13px;font-weight:600;color:var(--tx);border-top:1px solid var(--bd)}.dd .ddl .it:first-child{border-top:0}
+.dd .ddl .it .ic{color:var(--ac);display:inline-flex;width:18px;justify-content:center}
+.icb{display:none}
 .icb svg{width:12px;height:12px}
-.dd .ddl .it:hover,.dd .ddl .it.on{background:#2a2217}
-.dd .ddl .it.on{color:var(--gd)}
-.dd .ddl .sep{height:1px;background:var(--bd);margin:6px 4px}
+.dd .ddl .it:hover,.dd .ddl .it.on{color:var(--or)}
+.dd .ddl .it.on{color:var(--or)}
+.dd .ddl .sep{height:0}
 .dd .ddl .it .mu{margin-left:auto;font-size:11px}
-.hz{font-size:10.5px;padding:2px 7px;border-radius:7px;border:1px solid;white-space:nowrap;font-weight:600}
-.sig{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap;margin-left:6px;vertical-align:2px}
-.sig.SELL{background:#4a1d16;color:#ffb4a3}.sig.TRIM{background:#4a3513;color:#ffd166}.sig.BUY{background:#143a24;color:#7ddc9b}
-.sig.WATCH{border:1px solid #6a5420;color:var(--gd)}.sig.HOLD,.sig.NA{background:#1b1710;color:var(--mu)}
+.hz{display:none}
+.sig{font-size:11px;font-weight:600;letter-spacing:.5px;padding:0;border-radius:0;white-space:nowrap;margin-left:6px;vertical-align:0;background:none!important;border:0!important}
+.sig.SELL,.sig.TRIM{color:var(--dn)}.sig.BUY{color:var(--up)}
+.sig.WATCH{color:var(--ac)}.sig.NA{color:var(--mu)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 /* tabbar / knappar */
-.tabs{display:flex;gap:4px;background:var(--card);padding:4px;border-radius:14px;border:1px solid var(--bd);margin:10px 0}
-.tabs button{flex:1;border:0;background:none;color:var(--mu);padding:9px 4px;border-radius:10px;font-weight:600;font-size:13px;font-family:inherit}
-.tabs button.on{background:linear-gradient(135deg,#b8862b,#ffd166);color:#1a1200}
-.btn{border:0;border-radius:14px;padding:12px 18px;font-weight:700;font-size:15px;color:#1a1200;background:linear-gradient(135deg,#d4a537,#ffd166);font-family:inherit;cursor:pointer}
-.btn.sm{padding:8px 12px;font-size:13px;border-radius:11px}
-.btn.ghost{background:#17130b;color:var(--gd);border:1px solid var(--bd)}
-.btn.dn{background:#3a1a14;color:#ffb4a3;border:1px solid #5a2a20}
-.btn.up{background:#143a24;color:#7ddc9b;border:1px solid #1f5a36}
+.tabs{display:flex;gap:20px;background:none;padding:0;border:0;border-bottom:1px solid var(--bd);border-radius:0;margin:6px 0 12px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;border-bottom:2px solid transparent;background:none;color:var(--mu);padding:10px 0 8px;border-radius:0;font-weight:500;font-size:13px;font-family:inherit;white-space:nowrap}
+.tabs button.on{background:none;color:var(--tx);font-weight:600;border-bottom-color:var(--or)}.tabs .ii{margin-left:auto;align-self:center;color:var(--ac);display:flex;padding:0 2px 0 8px;cursor:pointer}.tabs .ii svg{width:18px;height:18px}
+.btn{border:0;border-radius:10px;padding:12px 18px;font-weight:600;font-size:14px;color:var(--tx);background:var(--raised);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 4px 12px rgba(0,0,0,.5);font-family:inherit;cursor:pointer}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:9px}
+.btn.ghost{background:var(--bg);color:var(--tx);border:1px solid var(--bd);box-shadow:none}
+.btn.dn{background:var(--bg);color:var(--dn);border:1px solid var(--bd);box-shadow:none}
+.btn.up{background:var(--bg);color:var(--up);border:1px solid var(--bd);box-shadow:none}
 .acts.one{flex-wrap:nowrap;gap:6px}.acts.one .btn{flex:1 1 auto;padding:7px 8px;font-size:12.5px;line-height:1.2;white-space:nowrap}
 .wide{width:100%}
 .ii{color:var(--ac);font-size:15px;margin-left:6px;font-weight:400;vertical-align:super}
 /* portfölj */
-.alloc{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:12px 0 8px;background:var(--bd)}
+.alloc{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:12px 0 8px;background:var(--trk)}
 .leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--mu)}.leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
-.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.kv div{background:#17130b;border-radius:10px;padding:8px 10px}.kv b{display:block;font-size:14px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.kv div{background:none;border:1px solid var(--bd);border-radius:8px;padding:8px 10px}.kv b{display:block;font-size:14px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .empty{text-align:center;color:var(--mu);padding:30px 10px}
 /* formulär */
 .fld{display:block;margin:0 0 10px}.fld>span{display:block;font-size:12px;color:var(--mu);margin-bottom:4px}
-input,select,textarea{width:100%;background:#17130b;border:1px solid var(--bd);border-radius:12px;padding:12px;color:var(--tx);font-size:16px;font-family:inherit}
+input,select,textarea{width:100%;background:#171716;border:1px solid var(--bd);border-radius:10px;padding:12px;color:var(--tx);font-size:16px;font-family:inherit}
 textarea{min-height:110px;font-size:12px}
 .srch input{border:0;background:none;padding:13px 0}
-.banner{background:#2a2010;color:var(--gd);padding:9px 12px;border-radius:12px;font-size:12px;margin:0 0 12px}
+.banner{background:var(--mod);color:var(--or);padding:9px 12px;border-radius:10px;font-size:12px;margin:0 0 12px}
 /* nav */
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#000000ee;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--bd);padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));z-index:9}
-nav a{flex:1;color:var(--mu);font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;cursor:pointer}
-nav a.on{color:var(--gd)}nav a.on svg{filter:drop-shadow(0 0 5px #e8b64a)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;background:rgba(14,15,14,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--bd);padding:10px 10px calc(6px + env(safe-area-inset-bottom,0px));z-index:9}
+nav a{flex:1;color:var(--mu);font-size:10px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;cursor:pointer;padding:4px 6px}
+nav a.on{color:var(--or)}
 /* sheet */
 #sh{position:fixed;inset:0;z-index:40;visibility:hidden;transition:visibility .3s}#sh.on{visibility:visible}
 #sh .bk{position:absolute;inset:0;background:#000b;opacity:0;transition:opacity .25s}#sh.on .bk{opacity:1}
-#sh .pn{position:absolute;left:0;right:0;bottom:0;max-width:640px;margin:auto;max-height:88vh;overflow:auto;background:#14110b;border:1px solid var(--bd);border-bottom:0;border-radius:24px 24px 0 0;padding:10px 22px calc(28px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px #e8b64a22}
+#sh .pn{position:absolute;left:0;right:0;bottom:0;max-width:640px;margin:auto;max-height:88vh;overflow:auto;background:#131413;border:0;border-radius:16px 16px 0 0;padding:10px 20px calc(28px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 #sh.on .pn{transform:none}
-#sh .gr{width:44px;height:5px;border-radius:9px;background:#3a3226;margin:0 auto 16px}
-#sh h3{margin:0 0 8px;color:var(--gd);font-size:19px}#sh p{margin:0 0 10px;font-size:14.5px;line-height:1.5}
-#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:#1b1508;border:1px solid #5a4418;color:var(--gd);padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;z-index:60;pointer-events:none;max-width:90%;text-align:center}
+#sh .gr{width:36px;height:4px;border-radius:9px;background:#3A362F;margin:0 auto 16px}
+#sh h3{margin:0 0 8px;color:var(--tx);font-size:17px;font-weight:600}#sh p{margin:0 0 10px;font-size:14px;line-height:1.5}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:var(--raised);color:var(--tx);padding:10px 16px;border-radius:10px;opacity:0;transition:.25s;z-index:60;pointer-events:none;max-width:90%;text-align:center;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.7)}
 #toast.on{opacity:1;transform:translateX(-50%)}
 
 /* intro */
-#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(90% 45% at 78% 12%,#3a2a0a 0,transparent 65%),#000;transition:opacity .55s;overflow:hidden}
-#intro svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 16px #e8b64a66)}
+#intro{position:fixed;inset:0;z-index:100;background:var(--bg);transition:opacity .55s;overflow:hidden}
+#intro svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 18px rgba(243,242,238,.18))}
 #intro .word{position:absolute;right:26px;bottom:calc(36px + env(safe-area-inset-bottom,0px));font-size:26px;font-weight:700;letter-spacing:-.4px;opacity:0;transition:opacity .6s}
-#intro .word b{color:var(--gd)}#intro .word.on{opacity:1}
+#intro .word b{color:var(--ac)}#intro .word.on{opacity:1}
 #intro.gone{opacity:0;pointer-events:none}
-.about{background:#17130b;border:1px solid #241d10;border-radius:12px;padding:9px 11px;margin:10px 0 4px}
+.about{background:none;border:1px solid var(--bd);border-radius:8px;padding:9px 11px;margin:10px 0 4px}
 .about .fc{font-size:11.5px;line-height:1.35}.about .abt{font-size:13px;line-height:1.4;margin-top:4px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .chip.mk{padding:5px 6px;gap:3px}
 .fg{font-size:13px;margin-right:4px;vertical-align:-1px}
-.mkm.cmp{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:10px 12px;margin-bottom:8px}
+.mkm.cmp{display:flex;align-items:center;gap:10px;background:var(--mod);border:0;border-radius:12px;padding:10px 12px;margin-bottom:8px}
 .mkm .dh{width:36px;height:36px;display:grid;place-items:center;font-size:24px;color:var(--gd);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-.mkm .ico2{font-size:24px}.mkm.drag{position:relative;z-index:6;box-shadow:0 8px 30px #000a,0 0 0 1px var(--gd);background:#1b1508}
-details.nwd summary{cursor:pointer;list-style:none;font-size:12px;color:var(--ac);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 4px;font-weight:700}
+.mkm .ico2{font-size:24px}.mkm.drag{position:relative;z-index:6;box-shadow:0 8px 30px #000a,0 0 0 1px var(--ac);background:#1C1B19}
+details.nwd summary{cursor:pointer;list-style:none;font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;margin:14px 0 6px;font-weight:600}
 details.nwd summary::-webkit-details-marker{display:none}details.nwd summary:after{content:" ▾"}details.nwd[open] summary:after{content:" ▴"}
 .pla{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:8px;font-size:11.5px;font-weight:700}
-.pla.S{background:#3a1a14;color:#f0846f}.pla.B{background:#143a24;color:#7ddc9b}.pla.H{background:#2a2410;color:var(--gd)}
+.pla.S{color:var(--dn)}.pla.B{color:var(--up)}.pla.H{color:var(--ac)}.pla{background:none;padding:0}
 .plr.done{opacity:.5}.plr .btn.sm{padding:6px 10px}
-.rep{display:inline-flex;align-items:center;gap:3px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.75);color:#fff;border-radius:6px;padding:1px 5px;font-size:10.5px;font-weight:700;white-space:nowrap;margin-left:5px}
-.htx{color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.6px;margin:0 2px;white-space:nowrap}
-.rep.soon{background:rgba(255,255,255,.16);border-color:#fff;color:#fff}
-.tlk{color:var(--gd);text-decoration:underline;text-decoration-color:#e8b64a66;cursor:pointer}
+.rep{display:inline-flex;align-items:center;gap:4px;color:var(--ac);font-size:11px;font-weight:600;letter-spacing:.3px;white-space:nowrap}.rep svg{width:13px;height:13px}.rep.soon{color:var(--or)}
+.htx{color:var(--tx);font-size:11px;font-weight:600;letter-spacing:.5px;margin:0 2px;white-space:nowrap}
+.tlk{color:var(--ac);text-decoration:underline;text-decoration-color:rgba(168,159,142,.5);cursor:pointer}
 .pbody[hidden],.psum[hidden]{display:none!important}
-.pchev{margin-left:8px;color:var(--gd);font-size:15px}
+.pchev{margin-left:8px;color:var(--ac);font-size:15px}
 .pmh{cursor:pointer;-webkit-user-select:none;user-select:none}
 .pfc{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.pfc.dragc{position:relative;z-index:8;box-shadow:0 6px 22px #000a,0 0 0 1px var(--gd);background:#1b1508}
-.nw.hl{border-color:var(--gd)!important;box-shadow:0 0 0 1px var(--gd)}
+.pfc.dragc{position:relative;z-index:8;box-shadow:0 6px 22px #000a,0 0 0 1px var(--ac);background:#1C1B19}
+.nw.hl{box-shadow:0 0 0 1px var(--ac)}
 .srt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
-.rk{display:inline-block;min-width:26px;color:var(--gd);font-weight:800;font-size:12px;margin-right:4px}
+.rk{display:inline-block;min-width:26px;color:var(--mu);font-weight:600;font-size:12px;margin-right:4px}
 /* ---- v3 ---- */
-.top .gear{width:36px;height:36px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--gd);display:grid;place-items:center;font-size:17px;flex:none;cursor:pointer}
-.sig.WAIT{background:#1b1710;color:var(--mu)}
+.sig.WAIT{color:var(--mu)}
 .stat .k b,.stat .mu b,.stat .k span{display:inline;font-size:inherit;letter-spacing:0;color:var(--tx);margin:0}
-.sig.INPOS{border:1px solid #6a5420;color:var(--gd)}
-.chart{width:100%;display:block;background:#0a0805;border:1px solid var(--bd);border-radius:16px}
+.sig.INPOS{color:var(--ac)}
+.chart{width:100%;display:block;background:transparent;border:0;border-radius:8px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--mu);margin:8px 2px}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
-.stat{border-radius:14px;padding:12px 14px;margin:10px 0;border:1px solid var(--bd);background:var(--card);font-size:14px}
-.stat.BUY{border-color:#2d6a45;background:#0f2418}.stat.SELL{border-color:#7a3426;background:#2a130e}.stat.BAD{border-color:#b33a2a;background:#2a130e}.stat.HOLD{border-color:#6a5420;background:#1d170a}
-.stat b{display:block;font-size:12px;letter-spacing:1.4px;color:var(--gd);margin-bottom:3px}
+.stat{border-radius:10px;padding:12px 14px;margin:10px 0;border:1px solid var(--bd);background:none;font-size:14px}
+.stat.BUY{border-color:var(--up)}.stat.SELL{border-color:var(--dn)}.stat.BAD{border-color:var(--dn)}.stat.HOLD{border-color:var(--bd)}
+.stat b{display:block;font-size:11px;letter-spacing:1px;color:var(--mu);margin-bottom:3px}.stat b~b,.stat b:not(:first-child){display:inline;font-size:inherit;letter-spacing:0;color:inherit;margin:0}
 .stat.BUY b{color:var(--up)}.stat.SELL b{color:var(--dn)}
-.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.plan div{background:#17130b;border-radius:10px;padding:8px 10px}.plan b{display:block;font-size:15px}
-.plan .sl b{color:var(--dn)}.plan .tg b{color:var(--up)}.plan .en b{color:var(--gd)}
-.fl{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:13px;border-bottom:1px solid #1a160d}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.plan div{background:none;border:1px solid var(--bd);border-radius:8px;padding:8px 10px}.plan b{display:block;font-size:15px}
+.plan .sl b{color:var(--dn)}.plan .tg b{color:var(--or)}.plan .en b{color:var(--up)}
+.fl{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:13px;border-bottom:1px solid var(--bd)}
 .fl em{font-style:normal;font-weight:700;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-size:11px;flex:none}
-.fl em.B{background:#143a24;color:var(--up)}.fl em.S{background:#4a1d16;color:#ffb4a3}
+.fl em.B{color:var(--up);border:1px solid var(--bd)}.fl em.S{color:var(--dn);border:1px solid var(--bd)}
 /* mate */
-#mate{position:fixed;right:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:transparent;border:0;z-index:30;display:block;cursor:pointer;padding:0;overflow:visible;filter:drop-shadow(0 5px 14px #000a)}
+#mate{position:fixed;right:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:transparent;border:0;z-index:30;display:block;cursor:pointer;padding:0;overflow:visible;filter:drop-shadow(0 5px 14px rgba(0,0,0,.6))}
 #mate svg{display:block;width:100%;height:100%;overflow:visible}
-#mb{position:fixed;right:12px;bottom:calc(144px + env(safe-area-inset-bottom,0px));max-width:min(310px,calc(100vw - 24px));background:#17120a;border:1px solid #6a5420;border-radius:16px 16px 4px 16px;padding:11px 13px;font-size:13.5px;line-height:1.38;z-index:30;box-shadow:0 8px 30px #000a;opacity:0;transform:translateY(10px) scale(.96);pointer-events:none;transition:opacity .25s,transform .25s}
+#mb{position:fixed;right:12px;bottom:calc(144px + env(safe-area-inset-bottom,0px));max-width:min(310px,calc(100vw - 24px));background:var(--raised);border:0;border-radius:12px 12px 4px 12px;padding:11px 13px;font-size:13px;line-height:1.38;z-index:30;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 8px 30px rgba(0,0,0,.7);opacity:0;transform:translateY(10px) scale(.96);transition:.25s;pointer-events:none}
 #mb.on{opacity:1;transform:none;pointer-events:auto}
-#mb.alert{border-color:#ffd166;box-shadow:0 0 22px #ffd16655,0 8px 30px #000a}
+#mb.alert{box-shadow:0 0 0 1px var(--ac),0 8px 30px rgba(0,0,0,.7)}
 #mb .x{float:right;margin:-6px -4px 0 10px;color:var(--mu);font-size:20px;cursor:pointer;line-height:1}
-#mb .more{display:inline-block;margin-top:6px;color:var(--gd);font-weight:700;font-size:12.5px;cursor:pointer}
+#mb .more{display:inline-block;margin-top:6px;color:var(--ac);font-weight:600;font-size:12.5px;cursor:pointer}
 .chat{display:flex;flex-direction:column;gap:8px;max-height:44vh;overflow:auto;margin-bottom:10px}
-.bub{background:#1b160c;border:1px solid var(--bd);border-radius:14px 14px 14px 4px;padding:9px 12px;font-size:14px;line-height:1.4;align-self:flex-start;max-width:94%}
-.bub.me{align-self:flex-end;background:#2a2010;border-radius:14px 14px 4px 14px}
-.lnk{color:var(--gd);font-weight:600;cursor:pointer;white-space:nowrap}
-.imp td,.imp th{font-size:11px;padding:3px 5px;border-bottom:1px solid #1a160d;text-align:left;white-space:nowrap}.imp{border-collapse:collapse;width:100%}
+.bub{background:#1C1B19;border:0;border-radius:12px 12px 12px 4px;padding:9px 12px;font-size:14px;line-height:1.4;align-self:flex-start;max-width:94%}
+.bub.me{align-self:flex-end;background:#2E2A25;border-radius:12px 12px 4px 12px}
+.lnk{color:var(--ac);font-weight:600;cursor:pointer;white-space:nowrap}
+.imp td,.imp th{font-size:11px;padding:3px 5px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}.imp{border-collapse:collapse;width:100%}
 select.sm{padding:8px;font-size:14px}
-nav a{min-width:0}nav a svg{width:21px;height:21px}
+nav a{min-width:0}nav a svg{width:22px;height:22px}
 
 </style></head><body>
 
 <div id="intro" aria-hidden="true"><svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
-<defs><linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="0" y1="844" x2="390" y2="0"><stop offset="0" stop-color="#7a4d0e"/><stop offset=".5" stop-color="#e8b64a"/><stop offset="1" stop-color="#ffe7a8"/></linearGradient></defs>
+<defs><linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="0" y1="844" x2="390" y2="0"><stop offset="0" stop-color="#5E5850"/><stop offset=".5" stop-color="#A89F8E"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs>
 <g><animateTransform attributeName="transform" type="translate" values="80 -80;0 0" dur=".9s" begin="0s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1"/><animate attributeName="opacity" values="0;1" dur=".6s" begin="0s" fill="freeze"/>
 <g><animateTransform attributeName="transform" type="translate" values="0 0;0 10;0 0" dur="1.8s" begin=".9s" repeatCount="indefinite"/>
 <g transform="rotate(18 305 150)">
-<path d="M174.9 104A138 138 0 0 1 435.1 104" fill="none" stroke="#e8b64a" stroke-opacity=".17" stroke-width="57" stroke-linecap="round"/>
+<path d="M174.9 104A138 138 0 0 1 435.1 104" fill="none" stroke="#A89F8E" stroke-opacity=".17" stroke-width="57" stroke-linecap="round"/>
 <path d="M435.1 196A138 138 0 0 1 174.9 196" fill="none" stroke="url(#ig)" stroke-width="57" stroke-linecap="round"/>
-<rect x="262.5" y="101.4" width="27" height="54" rx="13.5" fill="#ffd166"><animate attributeName="height" values="54;54;6;54" keyTimes="0;.72;.8;1" dur="2.4s" begin=".9s" repeatCount="indefinite"/><animate attributeName="y" values="101.4;101.4;125.4;101.4" keyTimes="0;.72;.8;1" dur="2.4s" begin=".9s" repeatCount="indefinite"/></rect>
-<rect x="320.5" y="101.4" width="27" height="54" rx="13.5" fill="#ffd166"><animate attributeName="height" values="54;54;6;54" keyTimes="0;.72;.8;1" dur="2.4s" begin=".9s" repeatCount="indefinite"/><animate attributeName="y" values="101.4;101.4;125.4;101.4" keyTimes="0;.72;.8;1" dur="2.4s" begin=".9s" repeatCount="indefinite"/></rect>
+<rect x="262.5" y="101.4" width="27" height="54" rx="13.5" fill="#F3F2EE"><animate attributeName="height" values="54;54;6;54" keyTimes="0;.72;.8;1" dur="2.4s" begin=".9s" repeatCount="indefinite"/><animate attributeName="y" values="101.4;101.4;125.4;101.4" keyTimes="0;.72;.8;1" dur="2.4s" begin=".9s" repeatCount="indefinite"/></rect>
+<rect x="320.5" y="101.4" width="27" height="54" rx="13.5" fill="#F3F2EE"><animate attributeName="height" values="54;54;6;54" keyTimes="0;.72;.8;1" dur="2.4s" begin=".9s" repeatCount="indefinite"/><animate attributeName="y" values="101.4;101.4;125.4;101.4" keyTimes="0;.72;.8;1" dur="2.4s" begin=".9s" repeatCount="indefinite"/></rect>
 </g></g></g>
 <g><animateTransform attributeName="transform" type="translate" values="-80 80;0 0" dur=".9s" begin=".15s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1"/><animate attributeName="opacity" values="0;1" dur=".6s" begin=".15s" fill="freeze"/>
 <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="2.2s" begin="1s" repeatCount="indefinite"/>
@@ -266,22 +258,22 @@ nav a{min-width:0}nav a svg{width:21px;height:21px}
 <script>try{var _h=location.hash;if(localStorage.getItem("mm_intro_off")==="1"||sessionStorage.getItem("mm_intro")||(_h&&!/^#\/?(home)?$/.test(_h)))document.getElementById("intro").style.display="none"}catch(e){}</script>
 <div id="app"><div class="empty" style="margin-top:40vh">Laddar…</div></div>
 <nav id="nav">
- <a data-go="#/home" data-n="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Hem</a>
- <a data-go="#/portfolio" data-n="portfolio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Portfölj</a>
- <a data-go="#/desk" data-n="desk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Börsdesk</a>
- <a data-go="#/radar" data-n="radar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v9l6 3"/></svg>Radar</a>
- <a data-go="#/news" data-n="news"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7"/></svg>Nyheter</a>
- <a data-go="#/search" data-n="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Sök</a>
+ <a data-go="#/home" data-n="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Hem</a>
+ <a data-go="#/portfolio" data-n="portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg>Portfölj</a>
+ <a data-go="#/desk" data-n="desk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Börsdesk</a>
+ <a data-go="#/radar" data-n="radar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/><circle cx="12" cy="12" r="1"/></svg>Radar</a>
+ <a data-go="#/news" data-n="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13a2 2 0 0 1 2 2v11a2 2 0 0 0 2-2V8M4 5v13a2 2 0 0 0 2 2h13M7 9h4v4H7zM13 9h3M13 13h3M7 16h9"/></svg>Nyheter</a>
+ <a data-go="#/search" data-n="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Sök</a>
 </nav>
 <div id="mb"><span class="x" data-act="mclose" aria-label="Stäng">×</span><div id="mbt"></div><span class="more" id="mbm" data-act="mgo">Visa ›</span></div>
-<button id="mate" data-act="mopen" aria-label="Mate – din assistent"><svg width="44" height="44" viewBox="0 0 54 54"><defs><radialGradient id="mgGold" cx=".38" cy=".32" r=".65" fx=".35" fy=".28"><stop offset="0%" stop-color="#e0be50"/><stop offset="20%" stop-color="#c89530"/><stop offset="45%" stop-color="#9a6a18"/><stop offset="70%" stop-color="#6a4810"/><stop offset="90%" stop-color="#3a2808"/><stop offset="100%" stop-color="#2a1a04"/></radialGradient><radialGradient id="mgEdge" cx=".5" cy=".5" r=".5"><stop offset="0%" stop-color="#2a1a04" stop-opacity="0"/><stop offset="86%" stop-color="#2a1a04" stop-opacity="0"/><stop offset="95%" stop-color="#7a5a18" stop-opacity=".25"/><stop offset="100%" stop-color="#8a6a2a" stop-opacity=".5"/></radialGradient></defs>
+<button id="mate" data-act="mopen" aria-label="Mate – din assistent"><svg width="44" height="44" viewBox="0 0 54 54"><defs><radialGradient id="mgGold" cx=".38" cy=".32" r=".65" fx=".35" fy=".28"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="22%" stop-color="#EDE9E1"/><stop offset="48%" stop-color="#C9C1B2"/><stop offset="72%" stop-color="#A89F8E"/><stop offset="90%" stop-color="#7E7668"/><stop offset="100%" stop-color="#5E5850"/></radialGradient><radialGradient id="mgEdge" cx=".5" cy=".5" r=".5"><stop offset="0%" stop-color="#0E0F0E" stop-opacity="0"/><stop offset="86%" stop-color="#0E0F0E" stop-opacity="0"/><stop offset="95%" stop-color="#0E0F0E" stop-opacity=".2"/><stop offset="100%" stop-color="#0E0F0E" stop-opacity=".45"/></radialGradient></defs>
 <g><animateTransform id="mw" attributeName="transform" type="rotate" values="0 27 27;-16 27 27;16 27 27;-9 27 27;0 27 27" dur=".7s" begin="indefinite"/>
 <g><animateTransform attributeName="transform" type="translate" values="0 0;0 2.2;0 0" dur="2.2s" repeatCount="indefinite"/>
 <circle cx="27" cy="27" r="26.5" fill="url(#mgGold)"/><circle cx="27" cy="27" r="26.5" fill="url(#mgEdge)"/>
-<g transform="rotate(18 27 27)"><path d="M12.9 21.9A15 15 0 0 1 41.1 21.9" fill="none" stroke="#e8b64a" stroke-opacity=".22" stroke-width="7" stroke-linecap="round"/>
-<path d="M41.1 32.1A15 15 0 0 1 12.9 32.1" fill="none" stroke="#e8b64a" stroke-width="7" stroke-linecap="round"/>
-<rect x="20.5" y="17" width="4" height="8.5" rx="2" fill="#ffd166"><animate attributeName="height" values="8.5;8.5;1;8.5" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="17;17;20.7;17" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/></rect>
-<rect x="29.5" y="17" width="4" height="8.5" rx="2" fill="#ffd166"><animate attributeName="height" values="8.5;8.5;1;8.5" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="17;17;20.7;17" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/></rect></g></g></g></svg></button>
+<g transform="rotate(18 27 27)"><path d="M12.9 21.9A15 15 0 0 1 41.1 21.9" fill="none" stroke="#2A2C2A" stroke-opacity=".18" stroke-width="7" stroke-linecap="round"/>
+<path d="M41.1 32.1A15 15 0 0 1 12.9 32.1" fill="none" stroke="#2A2C2A" stroke-width="7" stroke-linecap="round"/>
+<rect x="20.5" y="17" width="4" height="8.5" rx="2" fill="#2A2C2A"><animate attributeName="height" values="8.5;8.5;1;8.5" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="17;17;20.7;17" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/></rect>
+<rect x="29.5" y="17" width="4" height="8.5" rx="2" fill="#2A2C2A"><animate attributeName="height" values="8.5;8.5;1;8.5" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="17;17;20.7;17" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/></rect></g></g></g></svg></button>
 <div id="sh"><div class="bk"></div><div class="pn"><div class="gr"></div><div id="shb"></div></div></div>
 <div id="toast"></div>
 <script>
@@ -416,7 +408,7 @@ function dataStatusHTML(){
   return`<div class="stat ${g?"BAD":"WAIT"}" style="margin:0 0 8px;font-size:11.5px"><b>${g?"⛔ DATAPROBLEM":"✅ Datakontroll "+dhm(DC.updated)}</b> ${g?esc(g):row}${DC.own_flagged&&DC.own_flagged.length?"<br>Egna innehav flaggade: "+DC.own_flagged.map(esc).join(", "):""}${DC.gone&&DC.gone.length?"<br>Borta ur listorna sedan i går: "+DC.gone.length:""}${g?(scanGate()?runLink("scan.yml","<br>Starta skanningen nu ›"):runLink("datacheck.yml","<br>Kör datakontrollen nu ›")):""}</div>`}
 
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-16-a";
+const APPV="2026-12-16-b";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -523,22 +515,16 @@ const srow=s=>`<div class="sr" data-go="#/stock/${encodeURIComponent(s.t)}"><div
 
 
 /* ---------- SMÅ KOMPONENTER ---------- */
-const trendArrow=s=>{const k=s.strc&&s.strc.k;const up=k==="upp"||(!k&&s.a200&&(s.m121||0)>0),dn=k==="ned"||(!k&&!s.a200);
-  return`<div class="tarrow ${up?"up":dn?"dn":""}" style="color:${up?"var(--up)":dn?"var(--dn)":"var(--gd)"}" title="Långsiktig trend: ${up?"stigande":dn?"fallande":"sidledes"}">${up?"↗":dn?"↘":"→"}</div>`};
 
 const coName=s=>(!s.n||s.n===s.t||s.n===s.d)?'<span style="font-style:italic;opacity:.7">Namn saknas från Yahoo</span>':esc(s.n);
 /* Ett och samma aktiekort överallt: börsdesk, daghandel och portfölj. I portföljläge (o.hold)
    visas vikt i stället för plats, värde och avkastning till höger, innehavsuppgifter och
    signal överst i utfällt läge – och sedan exakt samma avsnitt som på övriga sidor. */
 /* Sidhuvudets högerdel – lika i portfölj, Momentum 25 och Daghandel (2026-11-20). Ägs aktien i någon portfölj visas värde och avkastning som i portföljen. */
-function hdrRight(s,h){if(!h){const hh=P.ps.filter(p=>!p.demo).flatMap(p=>(p.h||[]).filter(x=>x.t===s.t));if(hh.length&&s.px>0){const q=hh.reduce((a,x)=>a+x.q,0),c=hh.reduce((a,x)=>a+x.q*x.c,0)/q,val=q*s.px*fx(s.ccy||s.cur),ret=(s.px/c-1)*100;h={val,ret,px:s.px}}}
-  return h?`<div class="p"><b>${kr(h.val)} kr</b><div class="${cls(h.ret)}">${sg(h.ret,1)}</div><div class="mu" style="font-size:11.5px;white-space:nowrap">${f(h.px)} ${esc(s.cur)} <span class="${cls(s.chg)}">${sg(s.chg,2)}</span></div></div>`
-          :`<div class="p"><b>${f(s.px)} ${esc(s.cur)}</b><div class="${cls(s.chg)}">${sg(s.chg,2)}</div></div>`}
 function card(s,i,o={}){
   const sc=SC(s),h=o.hold,p=o.p,key=h?"h:"+s.t:s.t;
   const rk0=rankOf(s.t);const sub=`plats ${rk0||"–"} · 12-1 ${typeof s.m121==="number"?sg(s.m121,0):"–"} · ${s.a200?"över":"under"} SMA200`;
-  const left=h?`<div class="n w">${f(h.w,0)}%</div>`:`<div class="n">${i}</div>`;
-  const right=hdrRight(s,h);
+  const left=h?`<span class="n w">${f(h.w,1)} %</span>`:`<span class="n">${i}</span>`;
   const chips=h?`<span class="sig ${h.sig.k}">${SIGL[h.sig.k]}</span>${h.hl?`<span class="sig SELL">${esc(h.hl.short)}</span>`:""}`:"";
   const holdBlock=null;const _unused=h?`<div class="g"><div><small>Vikt</small><b>${f(h.w,1)}%</b></div><div><small>Antal</small><b>${f(h.h.q,h.h.q%1?2:0)}</b></div><div><small>GAV</small><b>${f(h.h.c)}</b></div><div><small>Inköpsdatum</small><b>${esc(h.h.d)}</b></div><div><small>Innehavstid</small><b>${(()=>{const dd=Math.round((Date.now()-Date.parse(h.h.d))/864e5);return dd>=0?(dd<60?dd+" dagar":(dd/30.4).toFixed(1)+" mån"):"–"})()}</b></div><div><small>Värde</small><b>${kr(h.val)} kr</b></div><div><small>Vinst/förlust</small><b class="${cls(h.pnl)}">${h.pnl>=0?"+":"−"}${kr(Math.abs(h.pnl))} kr</b></div><div><small>Avkastning</small><b class="${cls(h.ret)}">${sg(h.ret,1)}</b></div></div>
    ${h.hl?`<div class="stat SELL" style="margin:10px 0 0"><b>⚠ DATASTATUS</b>${esc(h.hl.msg)}</div>`:""}
@@ -546,22 +532,30 @@ function card(s,i,o={}){
    <div class="acts"><button class="btn sm" data-act="buy" data-t="${esc(s.t)}" data-pid="${p.id}">Köp mer</button><button class="btn sm ghost" data-act="sell" data-t="${esc(s.t)}" data-pid="${p.id}">Sälj</button><button class="btn sm ghost" data-act="move" data-t="${esc(s.t)}" data-pid="${p.id}">Omfördela</button><button class="btn sm ghost" data-act="edit" data-t="${esc(s.t)}" data-pid="${p.id}">Ändra</button></div>`:"";
   const preObj=h?{sig:h.sig,rule:h.rule,html:`<h4>Innehav</h4><div class="g"><div><small>Vikt</small><b>${f(h.w,1)}%</b></div><div><small>Antal</small><b>${f(h.h.q,h.h.q%1?2:0)}</b></div><div><small>GAV</small><b>${f(h.h.c)}</b></div><div><small>Inköpsdatum</small><b>${esc(h.h.d)}</b></div><div><small>Innehavstid</small><b>${(()=>{const dd=Math.round((Date.now()-Date.parse(h.h.d))/864e5);return dd>=0?(dd<60?dd+" dagar":(dd/30.4).toFixed(1)+" mån"):"–"})()}</b></div><div><small>Värde</small><b>${kr(h.val)} kr</b></div><div><small>Vinst/förlust</small><b class="${cls(h.pnl)}">${h.pnl>=0?"+":"−"}${kr(Math.abs(h.pnl))} kr</b></div><div><small>Avkastning</small><b class="${cls(h.ret)}">${sg(h.ret,1)}</b></div></div>${h.hl?`<div class="stat SELL" style="margin:10px 0 0"><b>⚠ DATASTATUS</b>${esc(h.hl.msg)}</div>`:""}`,
     acts:`<div class="acts one"><button class="btn sm up" data-act="buy" data-t="${esc(s.t)}" data-pid="${p.id}">Köp</button><button class="btn sm dn" data-act="sell" data-t="${esc(s.t)}" data-pid="${p.id}">Sälj</button><button class="btn sm ghost" data-act="move" data-t="${esc(s.t)}" data-pid="${p.id}">Omfördela</button><button class="btn sm ghost" data-act="edit" data-t="${esc(s.t)}" data-pid="${p.id}">Ändra</button></div>`}:null;
-  return`<div class="c${open.has(key)?" o":""}${h?" hc":""}" data-t="${esc(key)}"><div class="r">${left}
-  <div class="m"><div><span style="white-space:nowrap">${fl(s)}<b>${esc(s.d)}</b></span> ${s.dok?'<span class="htx" data-act="tip" data-tip="Klarar alla fem daghandelskriterierna i dag. Information – ingår inte i strategin.">DAGHANDEL</span> ':""}${newChip(s)} ${repChip(s)}</div><div class="mu">${coName(s)}</div></div>
-  ${trendArrow(s)}${right}</div>
-  <div class="al2">${chips}${flagChips(s)}${shortChip(s)}${o.sub?`<div class="mu csub" style="flex:0 0 100%;font-size:11px;line-height:1.45;margin:0;white-space:normal;overflow-wrap:anywhere">${o.sub}</div>`:""}</div>
-  <div class="bar"><i style="width:${Math.min(100,sc)}%"></i></div>${detail(s,o.mk,h?"":`<button class="btn sm" data-act="add" data-t="${esc(s.t)}">+ Portfölj</button>`,preObj)}</div>`
+  /* Aktiehuvud 3.0 (DESIGN § 3, 2026-12-16): tre rader med fasta kolumner. Rad 1 vikt/plats · ticker · marknadskod … kurs · dagens %.
+     Rad 2 bolagsnamn … innehavsbelopp · avkastning (när aktien ägs). Rad 3 signal · rapport … momentumstapel (eller rött varningsord, § 13.3).
+     Övriga flaggor (DAGHANDEL, NYNOTERAD, blankning, struktur …) ligger i det utfällda kortet. */
+  const own=ownInfo(s,h),warn=h&&h.hl&&(h.hl.k==="stale"||h.hl.k==="nodata"||h.hl.k==="zero")?(h.hl.k==="stale"?"INGEN KURS 7 D":"AVNOTERAD · REGISTRERA"):(s.stale?"INGEN KURS 7 D":"");
+  const sigk=h?h.sig.k:(own?"OWN":(rk0&&rk0<=(profileFor(allTotals().tot)||{}).n?"CAND":""));
+  const sigTxt={OWN:"ÄGS",CAND:"KANDIDAT"}[sigk]||(h?SIGL[h.sig.k]:""),sigCls=sigk==="OWN"||sigk==="CAND"?"HOLD":sigk;
+  return`<div class="c${open.has(key)?" o":""}${h?" hc":""}" data-t="${esc(key)}"><div class="r">
+  <div class="l1">${left}<span class="tkr">${esc(s.d)}</span><span class="mc">${mkCode(s.t)}</span><span class="rt"><b>${f(s.px)}</b><i class="${cls(s.chg)}">${sg(s.chg,1)}</i></span><span class="chev">${IC.d}</span></div>
+  <div class="l2"><span class="n${h?" w":""}"></span><span class="co">${coName(s)}</span>${own?`<span class="rt"><b>${kr(own.val)} kr</b><i class="${cls(own.ret)}">${sg(own.ret,1)}</i></span>`:""}<span class="chev"></span></div>
+  <div class="l3"><span class="n${h?" w":""}"></span>${sigTxt?`<span class="sw sigw ${sigCls}">${sigTxt}</span>`:""}${repChip(s)}${warn?`<span class="warn">${warn}</span>`:`<span class="mb"><i style="width:${Math.min(100,sc)}%"></i></span>`}<span class="chev"></span></div></div>
+  ${detail(s,o.mk,h?"":`<button class="btn sm" data-act="add" data-t="${esc(s.t)}">+ Portfölj</button>`,preObj,`<div class="al2">${chips}${s.dok?'<span class="htx" data-act="tip" data-tip="Klarar alla fem daghandelskriterierna i dag. Information – ingår inte i strategin.">DAGHANDEL</span>':""}${newChip(s)}${flagChips(s)}${shortChip(s)}${o.sub?`<div class="mu csub" style="flex:0 0 100%;font-size:11px;line-height:1.45;margin:0;white-space:normal;overflow-wrap:anywhere">${o.sub}</div>`:""}</div>`)}</div>`
 }
+/* Ägs aktien i någon verklig portfölj? Ger värde och avkastning för aktiehuvudets rad 2 (lika i portfölj, Börsdesk och Daghandel). */
+function ownInfo(s,h){if(h)return{val:h.val,ret:h.ret};const hh=P.ps.filter(p=>!p.demo).flatMap(p=>(p.h||[]).filter(x=>x.t===s.t));if(!hh.length||!(s.px>0))return null;const q=hh.reduce((a,x)=>a+x.q,0),c=hh.reduce((a,x)=>a+x.q*x.c,0)/q;return{val:q*s.px*fx(s.ccy||s.cur),ret:(s.px/c-1)*100}}
 /* Aktiesidan – samma överallt. Byggd om 2026-10-21 för kärnmodellen: tre tal avgör allt
    (plats, 12-1, läge mot SMA200), grafen visar var stopp, köpzon och mål ligger. Teknik-raden,
    placeringshorisont och daghandelsfilter togs bort – de hörde till den gamla signalmotorn. */
-function detail(s,mk,extra="",pre=""){
+function detail(s,mk,extra="",pre="",flags=""){
   const rk=rankOf(s.t),tot=rankMap().n,R=rulesOf0({rules:{}}),tp=tradePlan(s,R),key=s.t;
   const st=s.strc&&s.strc.k,stl={upp:"Högre toppar & bottnar",ned:"Lägre toppar & bottnar",sidled:"Sidled",kil:"Smalnande",vidgande:"Vidgande"}[st];
   const s50=sma(s.sp,20);  // 20-dagars ur sparkline som närmevärde för SMA50-riktning
   const box=(lab,val,cls)=>`<div><small>${lab}</small><b class="${cls||""}">${val}</b></div>`;
   const sigk=(pre&&pre.sig)?pre.sig:null;
-  return`<div class="d">${aboutHTML(s).replace("🏢 ","")}
+  return`<div class="d">${flags}${aboutHTML(s).replace("🏢 ","")}
   <div class="cvwrap" data-cv="${esc(s.t)}"><div class="cvhead mu" style="min-height:36px"></div>
    <div class="ctl" style="display:flex;gap:4px;margin:6px 0 8px">${HR.map(x=>`<span class="chip" style="font-size:10.5px;padding:4px 7px" data-act="cvr" data-t="${esc(s.t)}" data-r="${x[1]}">${x[0]}</span>`).join("")}</div>
    <div class="cvin"><div class="empty" style="padding:30px 0">Laddar graf…</div></div>
@@ -597,8 +591,18 @@ async function fillCharts(root){
 }
 
 /* ---------- VY-RAMVERK ---------- */
-const topbar=(t,back=true,extra="")=>`<div class="top">${back?'<a class="back" data-act="back" aria-label="Tillbaka">‹</a>':""}<div class="ttl">${t}</div>${extra}<span class="av">MM</span></div>`;
-const topBtn=(attrs,inner,label)=>`<span class="tbtn" ${attrs} aria-label="${label||""}">${inner}</span>`;
+/* 3.0 steg 1 (2026-12-16): egna streckikoner i textens färg – inga emojis eller teckensymboler (DESIGN § 1). */
+const SVGA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+const IC={r:SVGA+'<path d="M9 6l6 6-6 6"/></svg>',d:SVGA+'<path d="M6 9l6 6 6-6"/></svg>',l:SVGA+'<path d="M15 6l-6 6 6 6"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  rep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13a2 2 0 0 1 2 2v11a2 2 0 0 0 2-2V8M4 5v13a2 2 0 0 0 2 2h13M7 9h4v4H7zM13 9h3M13 13h3M7 16h9"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+  dots:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'};
+/* Sidhuvudets datum/tid = senaste skanningen (den tid alla kurser och poäng gäller). */
+const hdrTime=()=>{if(!D.updated)return"";try{const d=new Date(D.updated);const w=d.toLocaleDateString("sv-SE",{weekday:"short"}).replace(".","");const dm=d.toLocaleDateString("sv-SE",{day:"numeric",month:"short"}).replace(".","");return`${w[0].toUpperCase()+w.slice(1)} ${dm} · ${hhmm(D.updated)}`}catch(e){return""}};
+/* Sidhuvud (DESIGN § 2): MomentumMate · datum/tid · kugghjul – lika på alla sidor. Med titel läggs en sidrubrik i orange under, med tillbakapil. */
+const topbar=(t,back=true,extra="")=>`<div class="top"><div class="ttl brand">Momentum<b>Mate</b></div><span class="tm">${hdrTime()}</span><span class="gear" data-act="settings" aria-label="Inställningar">${IC.gear}</span></div>${t?`<div class="ptitle">${back?`<span class="back" data-act="back" aria-label="Tillbaka">${IC.l}</span>`:""}<div class="ttl">${t}</div>${extra}</div>`:""}`;
+const topBtn=(attrs,inner,label)=>`<span class="tbtn" ${attrs} aria-label="${label||""}">${inner==="⋯"?IC.dots:/ⓘ/.test(inner)?IC.info:inner}</span>`;
 const banner=()=>DEMO?`<div class="banner">${OLD?"Gammalt dataformat – kör scanner.py igen (uppdaterad version).":"Demodata – slumpade siffror. Riktig data visas när appen ligger på samma adress som data.json."}</div>`:"";
 let tk=0;
 function stopTicker(){cancelAnimationFrame(tk)}
@@ -628,19 +632,18 @@ function vHome(){
   const items=feed("home").slice(0,16),upd=D.updated?new Date(D.updated).toLocaleString("sv-SE",{dateStyle:"short",timeStyle:"short"}):"";
   let rotN=0,badN=0;P.ps.forEach(p=>{const cc=calc(p);badN+=cc.rows.filter(r=>r.hl).length});
   const sigN=T.sg.SELL+T.sg.TRIM,buyN=T.sg.BUY,watchN=T.sg.WATCH;
-  view(`<div class="top"><div class="ttl brand">Momentum<b>Mate</b></div><span class="gear" data-act="settings" aria-label="Inställningar">⚙</span><span class="av">MM</span></div>
-  <div class="mu" style="margin:-4px 2px 12px">${DEMO?"Demoläge":"Uppdaterad "+esc(upd)}</div>${banner()}${staleBanner()}${tokenHomeHTML()}${backupHomeHTML()}${mchkHomeHTML()}
-  <div class="mod" data-go="#/news"><div class="mh"><h2>NYHETER</h2><span class="go">›</span></div>
+  view(`${topbar(null)}${DEMO?'<div class="mu" style="margin:-4px 2px 12px">Demoläge</div>':""}${banner()}${staleBanner()}${tokenHomeHTML()}${backupHomeHTML()}${mchkHomeHTML()}
+  <div class="mod" data-go="#/news"><div class="mh"><h2>NYHETER</h2><span class="go">${IC.r}</span></div>
    ${items.length?`<div class="tk"><div class="in" id="tkin">${[0,1].map(()=>items.map(n=>`<div class="tl" data-go="#/news/${nid(n)}">${tchip(n)}${esc(n.h)}</div>`).join("")).join("")}</div></div>`:'<div class="mu">'+newsDiag()+'</div>'}</div>
-  <div class="mod" data-go="#/portfolio"><div class="mh"><h2>PORTFÖLJ</h2><span class="go">›</span></div>
+  <div class="mod" data-go="#/portfolio"><div class="mh"><h2>PORTFÖLJ</h2><span class="go">${IC.r}</span></div>
    ${P.ps.length&&T.n?`<div><span class="big">${kr(T.tot)} kr</span><span class="pill ${cls(T.day)}">${sg(T.dp)} idag</span></div>
     <div class="mu" style="margin-top:4px">${P.ps.length} portfölj${P.ps.length>1?"er":""} · ${T.n} innehav · ${T.day>=0?"+":"−"}${kr(Math.abs(T.day))} kr idag</div>
     <div class="al">${badN?`<span class="sig SELL" style="margin:0">${badN} saknar data</span>`:""}${sigN?`<span class="sig SELL" style="margin:0">${sigN} sälj/omfördela</span>`:""}${rotN?`<span class="sig TRIM" style="margin:0">${rotN} byte</span>`:""}${buyN?`<span class="sig BUY" style="margin:0">${buyN} köp mer</span>`:""}${watchN?`<span class="sig WATCH" style="margin:0">${watchN} bevaka</span>`:""}${!sigN&&!rotN&&!buyN&&!watchN&&!badN?'<span class="sig HOLD" style="margin:0">Inga signaler – allt ser lugnt ut</span>':""}</div>`
    :`<div class="mu" style="font-size:14px">Lägg in dina innehav i en eller flera portföljer och få dagliga signaler för köp, sälj och omfördelning.</div><div class="chips" style="margin-top:10px"><span class="chip on">+ Skapa portfölj</span></div>`}</div>
   ${erHomeHTML()}
-  <div class="mod" data-go="#/desk"><div class="mh"><h2>BÖRSDESK</h2><span class="go">›</span></div>
+  <div class="mod" data-go="#/desk"><div class="mh"><h2>BÖRSDESK</h2><span class="go">${IC.r}</span></div>
    ${top.length?`<div style="margin-top:10px"><small>Dagens starkaste momentum</small>${top.map(s=>`<div class="sr" data-go="#/stock/${enc(s.t)}"><div class="m"><div>${fl(s)}<b>${esc(s.d)}</b> <span class="mu">${esc(s.n)}</span></div></div><div class="p"><b>${s.px} ${s.cur}</b> <span class="${cls(s.chg)}">${sg(s.chg)}</span></div></div>`).join("")}</div>`:""}</div>
-  <div class="mod" data-go="#/daytrade"><div class="mh"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h2>DAGHANDEL</h2><span class="go">›</span></div>
+  <div class="mod" data-go="#/daytrade"><div class="mh"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h2>DAGHANDEL</h2><span class="go">${IC.r}</span></div>
    ${ps?`<div class="stat ${pdx?pdx.st.k:"WAIT"}" style="margin-top:0"><b>★ DIN AKTIE IDAG: ${esc(ps.d)}</b>${pdx?esc(pdx.st.t):ps.px+" "+ps.cur+" "+sg(ps.chg)}</div>`:""}
    ${dtc.length?`<div class="mu">${dtc.length} kandidater klarar alla 5 kriterier${D.liveAt?" · live "+hhmm(D.liveAt):""}</div>${dtc.slice(0,3).map((s,i)=>`<div class="sr" data-go="#/daytrade/${enc(s.t)}"><div class="n">${i+1}</div><div class="m"><div>${fl(s)}<b>${esc(s.d)}</b><span class="htx">DAGHANDEL</span></div><div class="mu">${esc(s.n)}</div><div class="mu">PM-vol ${fmtV(s.pmv)} · rel.vol ${s.vx}×</div></div><div class="p"><b>${s.px} ${s.cur}</b><div class="${cls(s.chg)}">${sg(s.chg)}</div></div></div>`).join("")}`
    :`<div class="mu">0 aktier klarar alla 5 kriterier just nu.</div>${dtn.length?`<div style="margin-top:8px"><small>Närmast (klarar övriga kriterier)</small>${dtn.slice(0,3).map(s=>`<div class="sr" data-go="#/daytrade/${enc(s.t)}"><div class="m"><div>${fl(s)}<b>${esc(s.d)}</b><span class="tag" style="background:#3a2f16;color:var(--gd)">${s.dtn}/${s.dte}</span></div><div class="mu">${esc(s.n)}</div></div><div class="p"><b>${s.px} ${s.cur}</b><div class="${cls(s.chg)}">${sg(s.chg)}</div></div></div>`).join("")}</div>`:""}`}</div>
@@ -652,7 +655,7 @@ function vHome(){
 const PAL=["#ffd166","#e8b64a","#c99a3a","#a67c2e","#8a6a2c","#6f5a2e","#59482a","#4a3d26"];
 function pfHero(p,c,mode){
   const hzw={};c.rows.forEach(r=>{const k=r.s?r.s.h:"none";hzw[k]=(hzw[k]||0)+r.w});const snap=(P.snap&&P.snap[p.id])||[];
-  return`<div class="mod"${mode==="list"?` data-go="#/portfolio/${p.id}" style="margin-top:10px;cursor:pointer"`:` style="margin-top:10px"`}><div class="mh"><div class="ico">${p.demo?"🧪":"◔"}</div><h2>${esc(p.name).toUpperCase()}${p.demo?' <span class="tag" style="margin-left:6px">DEMO</span>':""}</h2>${mode==="list"?'<span class="go">›</span>':""}</div>
+  return`<div class="mod"${mode==="list"?` data-go="#/portfolio/${p.id}" style="margin-top:10px;cursor:pointer"`:` style="margin-top:10px"`}><div class="mh"><div class="ico">${p.demo?"🧪":"◔"}</div><h2>${esc(p.name).toUpperCase()}${p.demo?' <span class="tag" style="margin-left:6px">DEMO</span>':""}</h2>${mode==="list"?'<span class="go">${IC.r}</span>':""}</div>
    <div><span class="big">${kr(c.tot)} kr</span><span class="pill ${cls(c.day)}">${sg(c.dayPct)} idag</span></div>
    <div class="mu" style="margin-top:2px">${c.day>=0?"+":"−"}${kr(Math.abs(c.day))} kr idag</div>
       ${mode==="list"?"":`<div class="kv"><div><small>Insatt</small><b>${kr(c.cost)} kr</b></div><div><small>Vinst/förlust</small><b class="${cls(c.pnl)}">${c.pnl>=0?"+":"−"}${kr(Math.abs(c.pnl))} kr</b></div><div><small>Avkastning</small><b class="${cls(c.ret)}">${sg(c.ret,1)}</b></div></div>`}
@@ -664,8 +667,8 @@ function pfHero(p,c,mode){
 function vPortOverview(){
   if(Ui.pfReorder){pfReorderView();return}
   const items=P.ps.map(p=>({p,c:calc(p)})),real=items.filter(x=>!x.p.demo),tot=real.reduce((a,x)=>a+x.c.tot,0),day=real.reduce((a,x)=>a+x.c.day,0);
-  view(`${topbar("Portfölj",true,topBtn(`data-act="pmenu" data-pid="${P.cur||P.ps[0].id}"`,"⋯","Meny")+topBtn(`data-act="propinfo"`,'<span class="ii">ⓘ</span>',"Om förslagen"))}${staleBanner()}
-  ${dropdown("ddpf","Alla portföljer",[{html:"▦ Översikt",on:true,attrs:`data-go="#/portfolio"`},{sep:true}].concat(P.ps.map(x=>({html:esc(x.name),attrs:`data-act="psel" data-id="${x.id}"`}))).concat([{sep:true},{html:"＋ Ny portfölj",attrs:`data-act="newport"`},{html:"✨ Föreslå portfölj",attrs:`data-act="newpf"`},{html:"🧪 Ny demoportfölj",attrs:`data-act="demonew"`}]).concat(P.ps.length>1?[{html:"↕ Ändra ordning",attrs:`data-act="pfreorder"`}]:[]),{icon:"pf"})}
+  view(`${topbar(null)}${staleBanner()}
+  ${dropdown("ddpf","Alla portföljer",[{html:"▦ Översikt",on:true,attrs:`data-go="#/portfolio"`},{sep:true}].concat(P.ps.map(x=>({html:esc(x.name),attrs:`data-act="psel" data-id="${x.id}"`}))).concat([{sep:true},{html:"＋ Ny portfölj",attrs:`data-act="newport"`},{html:"✨ Föreslå portfölj",attrs:`data-act="newpf"`},{html:"🧪 Ny demoportfölj",attrs:`data-act="demonew"`}]).concat(P.ps.length>1?[{html:"↕ Ändra ordning",attrs:`data-act="pfreorder"`}]:[]),{icon:"pf",right:topBtn(`data-act="pmenu" data-pid="${P.cur||P.ps[0].id}"`,"⋯","Meny")+topBtn(`data-act="propinfo"`,'<span class="ii">ⓘ</span>',"Om förslagen")})}
   ${quoteStatus()}
   ${real.length>1?`<div class="mu" style="margin:8px 2px 0">Totalt alla portföljer${real.length<items.length?" (utom demo)":""}: <b style="color:var(--tx)">${kr(tot)} kr</b> · <span class="${cls(day)}">${day>=0?"+":"−"}${kr(Math.abs(day))} kr idag</span></div>`:""}
   ${items.map(x=>pfHero(x.p,x.p.demo?Object.assign({},x.c,{tot:x.c.tot+(x.p.demo.cash||0)}):x.c,"list")).join("")}
@@ -686,8 +689,8 @@ function vPort(id){
     ideas=needAct?((_cmI.onlyNordic?Object.values(S).filter(x=>x&&x.px>0&&SC(x)>0&&_nordI(x.t)).sort(bySc).map(x=>x.t):(D.rank.ALL?D.rank.ALL.mom:[])).map(t=>S[t]).filter(s=>s&&!held.has(s.t)&&s.sc>=60).slice(0,5)):[];   // kostnadsläge: bara nordiska idéer
   const hzw={};c.rows.forEach(r=>{const k=r.s?r.s.h:"none";hzw[k]=(hzw[k]||0)+r.w});
   const snap=(P.snap&&P.snap[p.id])||[];
-  view(`${topbar("Portfölj",true,topBtn(`data-act="pmenu" data-pid="${p.id}"`,"⋯","Meny")+topBtn(`data-act="propinfo"`,'<span class="ii">ⓘ</span>',"Om förslagen"))}
-  ${dropdown("ddpf",esc(p.name),[{html:"▦ Översikt",attrs:`data-go="#/portfolio"`},{sep:true}].concat(P.ps.map(x=>({html:esc(x.name),on:x.id===p.id,attrs:`data-act="psel" data-id="${x.id}"`}))).concat([{sep:true},{html:"＋ Ny portfölj",attrs:`data-act="newport"`},{html:"🧪 Ny demoportfölj",attrs:`data-act="demonew"`}]),{icon:"pf"})}
+  view(`${topbar(null)}
+  ${dropdown("ddpf",esc(p.name),[{html:"▦ Översikt",attrs:`data-go="#/portfolio"`},{sep:true}].concat(P.ps.map(x=>({html:esc(x.name),on:x.id===p.id,attrs:`data-act="psel" data-id="${x.id}"`}))).concat([{sep:true},{html:"＋ Ny portfölj",attrs:`data-act="newport"`},{html:"🧪 Ny demoportfölj",attrs:`data-act="demonew"`}]),{icon:"pf",right:topBtn(`data-act="pmenu" data-pid="${p.id}"`,"⋯","Meny")+topBtn(`data-act="propinfo"`,'<span class="ii">ⓘ</span>',"Om förslagen")})}
   ${quoteStatus()}
   ${staleBanner()}${healthPanel(c,p)}
   ${pfHero(p,p.demo?Object.assign({},c,{tot:c.tot+(p.demo.cash||0)}):c,"detail")}
@@ -717,7 +720,7 @@ function vDesk(){
   if(Ui.reorder){reorderView();return}
   const ms=orderedMkts(),lf=Object.keys((D.stats&&D.stats.list_fallback)||{}),st=mstats("ALL");
   if(!st){view(topbar("Börsdesk",true)+'<div class="empty">Ingen data.</div>');return}
-  view(`${topbar("Börsdesk",true,topBtn(`data-act="deskinfo"`,'<span class="ii">ⓘ</span>',"Info"))}${lf.length?`<div class="stat SELL" style="margin-top:0"><b>⚠ BOLAGSLISTOR</b>Skannern kunde inte hämta aktielistan för ${lf.map(k=>esc(MK(k).n)).join(", ")} och använde en reservlista – nyligen tillagda bolag kan saknas.</div>`:""}${dropdown("ddmk","Alla marknader",[{html:"🌍 Alla marknader",on:true,attrs:`data-go="#/desk"`},{sep:true}].concat(ms.filter(m=>m.k!=="ALL").map(m=>({html:`${m.flag} ${esc(m.n)}`,attrs:`data-go="#/desk/${m.k}"`}))).concat([{sep:true},{html:"＋ Lägg till börs",attrs:`data-act="addx"`},{html:"↕ Ändra ordning",attrs:`data-act="reorder"`}]),{icon:"globe"})}
+  view(`${topbar(null)}${lf.length?`<div class="stat SELL" style="margin-top:0"><b>⚠ BOLAGSLISTOR</b>Skannern kunde inte hämta aktielistan för ${lf.map(k=>esc(MK(k).n)).join(", ")} och använde en reservlista – nyligen tillagda bolag kan saknas.</div>`:""}${dropdown("ddmk","Alla marknader",[{html:"🌍 Alla marknader",on:true,attrs:`data-go="#/desk"`},{sep:true}].concat(ms.filter(m=>m.k!=="ALL").map(m=>({html:`${m.flag} ${esc(m.n)}`,attrs:`data-go="#/desk/${m.k}"`}))).concat([{sep:true},{html:"＋ Lägg till börs",attrs:`data-act="addx"`},{html:"↕ Ändra ordning",attrs:`data-act="reorder"`}]),{icon:"globe"})}
   <div class="mu" style="margin:0 2px 8px">Alla marknader · ${mktLine(st)}</div>
   ${mktTabs("ALL",st)}`)}
 /* Flikarna Momentum 25 / Daghandel / Alla – samma på Alla marknader och per marknad (2026-11-20). */
@@ -749,7 +752,7 @@ function mktTabs(k,st){let tab=Ui.mtab||"mom";if(!["mom","val","dt","all"].inclu
   else if(tab==="val")body=valueHTML(k,st);
   else if(tab==="dt")body=dtListHTML(k);
   else{const A=r.all.map(t=>S[t]).filter(Boolean),n=Ui.shown[k]||40;body=`<div class="mu" style="margin:0 2px 8px">Alla ${A.length} aktier, sorterade efter momentumpoäng.</div>`+A.slice(0,n).map((s,i)=>card(s,i+1,{mk:k,compact:true})).join("")+(A.length>n?`<button class="btn ghost wide" data-act="more" data-k="${k}">Visa fler (${A.length-n})</button>`:"")}
-  return`<div class="tabs"><button class="${tab==="mom"?"on":""}" data-act="tab" data-k="${k}" data-v="mom">Momentum</button><button class="${tab==="val"?"on":""}" data-act="tab" data-k="${k}" data-v="val">Value</button><button class="${tab==="dt"||tab==="all"?"on":""}" data-act="tab" data-k="${k}" data-v="dt">Daghandel</button></div>${tab==="all"?`<div class="mu" style="margin:0 2px 8px;font-size:12px"><span class="lnk" data-act="tab" data-k="${k}" data-v="mom">‹ Momentum</span></div>`:""}${body}`}
+  return`<div class="tabs"><button class="${tab==="mom"?"on":""}" data-act="tab" data-k="${k}" data-v="mom">Momentum</button><button class="${tab==="val"?"on":""}" data-act="tab" data-k="${k}" data-v="val">Value</button><button class="${tab==="dt"||tab==="all"?"on":""}" data-act="tab" data-k="${k}" data-v="dt">Daghandel</button><span class="ii" data-act="deskinfo" aria-label="Info">${IC.info}</span></div>${tab==="all"?`<div class="mu" style="margin:0 2px 8px;font-size:12px"><span class="lnk" data-act="tab" data-k="${k}" data-v="mom">‹ Momentum</span></div>`:""}${body}`}
 /* Daghandelslistan för en marknad (samma kort som sidan Daghandel, strikthet alla 5): kandidater + nästan kandidater. */
 function dtListHTML(k){const dt=D.rank.DT||{cand:[],near:[]};
   // 2026-11-23: inom kandidater och nästan-kandidater ordnas listan efter relativ volym (dagens volym mot snittet) – starkast volym först
@@ -762,7 +765,7 @@ function mktLine(st){return`${st.r.all.length} aktier · över SMA200: ${st.tr} 
 function vMarket(k){
   const m=MK(k),st=mstats(k);if(!st){view(topbar(esc(m.n))+'<div class="empty">Ingen data för den här marknaden.</div>');return}
   const r=st.r,lg=D.stats&&D.stats.light&&D.stats.light[k],lw=D.stats&&D.stats.list_fallback&&D.stats.list_fallback[k],li=D.stats&&D.stats.lists&&D.stats.lists[k],lc=D.stats&&D.stats.list_changes&&D.stats.list_changes[k],dr=((D.stats&&D.stats.dropped)||[]).filter(x=>(x[2]||[]).some(y=>k==="ALL"||mktMembers(k).includes(y)));H={av:st.av,cg:st.cg,tr:st.tr,dc:st.dc,n:st.n,ab:st.L.filter(x=>x.a200).length};
-  view(`${topbar(m.flag+" "+esc(m.n),true,topBtn(`data-act="deskinfo"`,'<span class="ii">ⓘ</span>',"Info"))}${dropdown("ddmk",esc(m.n),[{html:"🌍 Alla marknader",attrs:`data-go="#/desk"`},{sep:true}].concat(orderedMkts().filter(x=>x.k!=="ALL").map(x=>({html:`${x.flag} ${esc(x.n)}`,on:x.k===k,attrs:`data-go="#/desk/${x.k}"`}))),{icon:"globe"})}
+  view(`${topbar(null)}${dropdown("ddmk",esc(m.n),[{html:"🌍 Alla marknader",attrs:`data-go="#/desk"`},{sep:true}].concat(orderedMkts().filter(x=>x.k!=="ALL").map(x=>({html:`${x.flag} ${esc(x.n)}`,on:x.k===k,attrs:`data-go="#/desk/${x.k}"`}))),{icon:"globe"})}
   <div class="mu" style="margin:0 2px 8px">${mktLine(st)}</div>
   ${lw?`<div class="stat SELL"><b>⚠ LISTAN KAN VARA INKOMPLETT</b>Skannern kunde inte hämta bolagslistan för den här marknaden live och använde ${li?esc(li.src):"en reservlista"}. Nyligen tillagda bolag kan saknas. Slå upp saknade aktier eller lägg dem i Min bevakning.</div>`:""}
   ${lc?`<div class="stat WAIT"><b>ÄNDRING I MARKNADSLISTAN ${esc(lc.ts)}</b>${lc.added.length?"Nya: "+lc.added.map(esc).join(", "):""}${lc.added.length&&lc.removed.length?" · ":""}${lc.removed.length?"Borttagna: "+lc.removed.map(esc).join(", "):""}</div>`:""}
@@ -774,7 +777,7 @@ function vMarket(k){
 /* ---------- NYHETER / SÖK / AKTIE ---------- */
 function vNews(arg){
   if(arg)Ui.news="all";const sc=Ui.news,items=feed(sc).slice(0,80),lab={all:"Alla",sv:"Sverige",mom:"Momentum",port:"Min portfölj",mkt:"Marknaden"};
-  view(`${topbar("Nyheter",true)}${dropdown("ddnw",sc==="all"?"Alla nyheter":lab[sc],Object.keys(lab).map(k=>({html:(k==="all"?"▤ ":"")+lab[k],on:k===sc,attrs:`data-act="news" data-v="${k}"`})),{icon:"news"})}${D.newsAt?`<div class="mu" style="margin:6px 2px 0;font-size:11.5px">Nyhetsflödet uppdaterades ${hhmm(D.newsAt)} · för ${ago(Math.floor(Date.parse(D.newsAt)/1000))} sedan</div>`:""}<div style="margin-top:10px">${items.length?items.map(nitem).join(""):`<div class="empty">${sc==="port"?"Inga nyheter för dina innehav ännu.":newsDiag()}</div>`}</div><div class="mu" style="text-align:center;padding:8px">Klicka på en nyhet för att läsa den hos källan.</div>`);if(arg)setTimeout(()=>{const el=document.getElementById("n-"+arg);if(el){el.scrollIntoView({block:"center"});el.classList.add("hl")}},90)
+  view(`${topbar(null)}${dropdown("ddnw",sc==="all"?"Alla nyheter":lab[sc],Object.keys(lab).map(k=>({html:(k==="all"?"▤ ":"")+lab[k],on:k===sc,attrs:`data-act="news" data-v="${k}"`})),{icon:"news"})}${D.newsAt?`<div class="mu" style="margin:6px 2px 0;font-size:11.5px">Nyhetsflödet uppdaterades ${hhmm(D.newsAt)} · för ${ago(Math.floor(Date.parse(D.newsAt)/1000))} sedan</div>`:""}<div style="margin-top:10px">${items.length?items.map(nitem).join(""):`<div class="empty">${sc==="port"?"Inga nyheter för dina innehav ännu.":newsDiag()}</div>`}</div><div class="mu" style="text-align:center;padding:8px">Klicka på en nyhet för att läsa den hos källan.</div>`);if(arg)setTimeout(()=>{const el=document.getElementById("n-"+arg);if(el){el.scrollIntoView({block:"center"});el.classList.add("hl")}},90)
 }
 function vSearch(q){
   view(`${topbar("Sök",false)}<div class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="sq" value="${esc(q)}" placeholder="Sök aktie eller ticker…" autocomplete="off" autocapitalize="off" enterkeyhint="search"></div><div id="sres" style="margin-top:8px">${q?resHtml(q,30):'<div class="mu" style="padding:12px 2px">Skriv ett namn eller en ticker, t.ex. “Volvo” eller “NVDA”. Tryck + för att lägga till aktien i en portfölj.</div>'}</div>`);
@@ -1053,11 +1056,14 @@ function usHint(){
 }
 function dcard(s,i,near){
   const need=CRIT.filter((c,j)=>s.dt[j]===false),wait=CRIT.filter((c,j)=>s.dt[j]==null),x=D.dtx&&D.dtx[s.t],m=MK(s.m[0]);
-  return`<div class="c${open.has("d:"+s.t)?" o":""}${i<=3&&!near?" t3":""}" data-t="d:${esc(s.t)}"><div class="r"><div class="n">${i}</div>
-  <div class="m"><div><span style="white-space:nowrap">${fl(s)}<b>${esc(s.d)}</b></span> ${s.dok?'<span class="htx">DAGHANDEL</span>':`<span class="htx" data-act="tip" data-tip="${s.dtn} av 5 inträdeskriterier uppfyllda just nu. Saknas: ${esc(CRIT.filter((c,j)=>(s.dt||[])[j]===false).join(", ")||"–")}${CRIT.some((c,j)=>(s.dt||[])[j]==null)?". Väntar på data: "+esc(CRIT.filter((c,j)=>(s.dt||[])[j]==null).join(", ")):""}." style="color:var(--gd)">${s.dtn}/5</span>`} ${newChip(s)} ${repChip(s)}${dayPick()===s.t?" ★":""}</div><div class="mu">${coName(s)}</div></div>
-  ${trendArrow(s)}${hdrRight(s)}</div>
-  <div class="al2">${flagChips(s)}${shortChip(s)}</div>
-  <div class="bar"><i style="width:${Math.min(100,SC(s)||0)}%"></i></div>${detail(s,s.m[0],`<button class="btn sm" data-go="#/daytrade/${enc(s.t)}">Handla idag ›</button>`,{html:`<h4>Daghandel</h4>${s.dtq!=null?`<div class="k" style="font-size:12px;margin-bottom:4px">${dtqTxt(s)}</div>`:""}<div class="k mu" style="font-size:12px">${m.flag} ${esc(m.n)} · PM-vol ${fmtV(s.pmv)} · rel.vol ${s.vx}× · ${s.dtn}/5 kriterier${x?` · struktur: ${STL[x.st.k]}`:""}</div>${need.length?`<div class="k mu" style="font-size:12px">Saknar: ${need.map(esc).join(", ")}</div>`:""}${wait.length?`<div class="k mu" style="font-size:12px">Ej bedömbart: ${wait.map(esc).join(", ")}</div>`:""}<div class="bar" style="margin:6px 0 0"><i style="width:${Math.min(100,s.dts||0)}%"></i></div>`})}</div>`
+  /* Daghandelskort 3.0 (DESIGN § 3): rad 2 höger rel.vol, rad 3 N/5 · BRYT/VÄNTA · daghandelsmåttets stapel. */
+  const own=ownInfo(s),stk=x&&x.st&&x.st.k,stTxt=stk==="BUY"?"BRYT":stk==="SELL"?"SÄLJ":stk==="HOLD"?"I POSITION":"VÄNTA",stCls=stk==="BUY"?"BUY":stk==="SELL"?"SELL":"HOLD";
+  const n5=`<span class="sw sigw ${s.dok?"BUY":"HOLD"}" data-act="tip" data-tip="${s.dtn} av 5 inträdeskriterier uppfyllda just nu. Saknas: ${esc(CRIT.filter((c,j)=>(s.dt||[])[j]===false).join(", ")||"–")}${CRIT.some((c,j)=>(s.dt||[])[j]==null)?". Väntar på data: "+esc(CRIT.filter((c,j)=>(s.dt||[])[j]==null).join(", ")):""}.">${s.dtn}/5</span>`;
+  return`<div class="c${open.has("d:"+s.t)?" o":""}${i<=3&&!near?" t3":""}" data-t="d:${esc(s.t)}"><div class="r">
+  <div class="l1"><span class="n">${i}</span><span class="tkr">${esc(s.d)}</span><span class="mc">${mkCode(s.t)}</span><span class="rt"><b>${f(s.px)}</b><i class="${cls(s.chg)}">${sg(s.chg,1)}</i></span><span class="chev">${IC.d}</span></div>
+  <div class="l2"><span class="n"></span><span class="co">${coName(s)}</span><span class="rt"><b class="mu" style="font-weight:500">rel.vol</b><i>${s.vx!=null?s.vx+"×":"–"}</i></span><span class="chev"></span></div>
+  <div class="l3"><span class="n"></span>${n5}<span class="sw sigw ${stCls}">${stTxt}</span>${repChip(s)}<span class="mb"><i style="width:${Math.min(100,s.dtq!=null?s.dtq:(SC(s)||0))}%"></i></span><span class="chev"></span></div></div>
+  ${detail(s,s.m[0],`<button class="btn sm" data-go="#/daytrade/${enc(s.t)}">Handla idag ›</button>`,{html:`<div class="al2">${flagChips(s)}${shortChip(s)}${newChip(s)}</div><h4>Daghandel</h4>${s.dtq!=null?`<div class="k" style="font-size:12px;margin-bottom:4px">${dtqTxt(s)}</div>`:""}<div class="k mu" style="font-size:12px">${m.flag} ${esc(m.n)} · PM-vol ${fmtV(s.pmv)} · rel.vol ${s.vx}× · ${s.dtn}/5 kriterier${x?` · struktur: ${STL[x.st.k]}`:""}</div>${need.length?`<div class="k mu" style="font-size:12px">Saknar: ${need.map(esc).join(", ")}</div>`:""}${wait.length?`<div class="k mu" style="font-size:12px">Ej bedömbart: ${wait.map(esc).join(", ")}</div>`:""}<div class="bar" style="margin:6px 0 0"><i style="width:${Math.min(100,s.dts||0)}%"></i></div>`})}</div>`
 }
 function vDT(){
   const dt=D.rank.DT||{cand:[],near:[]},mk=Ui.dtm,L=Ui.dtl===3?3:5,pk=dayPick(),ps=pk&&S[pk],px=ps&&D.dtx&&D.dtx[pk],hint=usHint(),ms=D.markets.filter(m=>!m.hidden);
@@ -1066,10 +1072,10 @@ function vDT(){
   else single=SL.filter(s=>inMkt(s,mk)&&!s.t.endsWith("-USD")&&s.dtn>=L).sort((a,b)=>(b.dok-a.dok)||dtOrd(a,b)).slice(0,25);
   if(DTL===null)loadDtLog().then(()=>{if(/#\/daytrade$/.test(location.hash))route(true)});
   const mn=MK(mk);
-  view(`${topbar("Daghandel",true,topBtn(`data-act="dtinfo"`,'<span class="ii">ⓘ</span>',"Info"))}
-  ${dropdown("dddt",esc(mn.n),orderedMkts().map(m=>({html:`${m.flag} ${esc(m.n)}`,on:m.k===mk,attrs:`data-act="dtm" data-k="${m.k}"`})),{icon:"bolt"})}<div>
+  view(`${topbar(null)}
+  ${dropdown("dddt",esc(mn.n),orderedMkts().map(m=>({html:`${m.flag} ${esc(m.n)}`,on:m.k===mk,attrs:`data-act="dtm" data-k="${m.k}"`})),{icon:"bolt",right:topBtn(`data-act="dtinfo"`,'<span class="ii">ⓘ</span>',"Info")})}<div>
   <div class="chips" style="margin:8px 0;align-items:center">${[[5,"Kandidater"],[3,"Bredare"]].map(x=>`<span class="chip${x[0]===L?" on":""}" data-act="dtl" data-v="${x[0]}">${x[1]}</span>`).join("")}</div>
-  ${ps?`<div class="mod" data-go="#/daytrade/${enc(pk)}"><div class="mh"><h2>DIN AKTIE IDAG</h2><span class="go">›</span></div><div><b style="font-size:18px">${esc(ps.d)}</b> <span class="mu">${esc(ps.n)}</span></div><div><b>${ps.px} ${ps.cur}</b> <span class="${cls(ps.chg)}">${sg(ps.chg)}</span>${px?` <span class="sig ${STC[px.st.k]}">${STL[px.st.k]}</span>`:""}</div>${px?`<div class="mu" style="margin-top:4px">${esc(px.st.t)}</div>`:""}</div>`:""}
+  ${ps?`<div class="mod" data-go="#/daytrade/${enc(pk)}"><div class="mh"><h2>DIN AKTIE IDAG</h2><span class="go">${IC.r}</span></div><div><b style="font-size:18px">${esc(ps.d)}</b> <span class="mu">${esc(ps.n)}</span></div><div><b>${ps.px} ${ps.cur}</b> <span class="${cls(ps.chg)}">${sg(ps.chg)}</span>${px?` <span class="sig ${STC[px.st.k]}">${STL[px.st.k]}</span>`:""}</div>${px?`<div class="mu" style="margin-top:4px">${esc(px.st.t)}</div>`:""}</div>`:""}
   ${L>=5?`<div class="mh" style="margin:12px 2px 8px"><h2 style="margin:0;font-size:13px;letter-spacing:1.8px;color:var(--gd)">KANDIDATER${C.length?" 1–"+C.length:""}</h2></div>
    ${C.length?C.map((s,i)=>dcard(s,i+1,false)).join(""):'<div class="mu" style="margin:0 2px 10px">Inga aktier klarar alla fem kriterier.</div>'}
    ${N.length?`<div class="mh" style="margin:16px 2px 4px"><h2 style="margin:0;font-size:13px;letter-spacing:1.8px;color:var(--gd)">NÄSTAN KANDIDATER</h2></div><div class="mu" style="margin:0 2px 8px">Klarar alla bedömbara kriterier utom ett (t.ex. 4 av 5), eller – för aktier utan pre-market-data – alla tre bedömbara.</div>${N.map((s,i)=>dcard(s,C.length+i+1,true)).join("")}`:""}`
@@ -1857,7 +1863,8 @@ const SVA={
 "NOKIA.HE":"Nätverksutrustning och telekomteknik (Nokia)."
 };
 const epDays=s=>{if(!s||!s.ed)return null;const d=Math.ceil((Date.parse(s.ed+"T12:00:00Z")-Date.now())/864e5);return(d<0||d>14)?null:d};
-const repChip=s=>{const d=epDays(s);if(d==null)return"";const lbl=d===0?"idag":d===1?"imorgon":"om "+d+" d";return`<span class="htx" style="color:var(--gd)" data-act="tip" data-tip="Kvartalsrapport ${s.ed} · ${lbl}">Rapport ${s.ed.slice(2).replace(/-/g,"")}</span>`};
+/* Rapportdatum i aktiehuvudet: alltid när det är känt och ligger framåt – orange inom 14 dagar, annars greige (DESIGN § 1, § 3). */
+const repChip=s=>{if(!s||!s.ed)return"";const d=Math.ceil((Date.parse(s.ed+"T12:00:00Z")-Date.now())/864e5);if(d<0)return"";const lbl=d===0?"i dag":d===1?"i morgon":"om "+d+" dagar";return`<span class="rep${d<=14?" soon":""}" data-act="tip" data-tip="Kvartalsrapport ${s.ed} · ${lbl}">${IC.rep}${s.ed.slice(2).replace(/-/g,"")}</span>`};
 const f52=(s,k)=>typeof s[k]==="number"?f(s[k])+" "+(s.cur||""):"–";
 function edWarn(s){const d=epDays(s);if(d==null)return"";return`<div class="chips" style="margin:0 0 8px"><span class="rep${d<=3?" soon":""}" style="font-size:12px;padding:3px 8px">Rapportdag ${esc(s.ed)} · ${d===0?"idag":d===1?"imorgon":"om "+d+" dagar"}</span></div>`}
 function aboutHTML(s){
@@ -1930,6 +1937,8 @@ const ddIc=t=>t.replace(/^(▦|🌍|＋|✨|↕|▤)\s?/,(m)=>`<span class="ic">
 const SUFF={".ST":"🇸🇪",".CO":"🇩🇰",".OL":"🇳🇴",".DE":"🇩🇪",".PA":"🇫🇷",".L":"🇬🇧",".AS":"🇳🇱",".HE":"🇫🇮",".SW":"🇨🇭",".IL":"🇬🇧",".T":"🇯🇵",".HK":"🇭🇰",".MC":"🇪🇸",".MI":"🇮🇹",".BR":"🇧🇪",".TO":"🇨🇦",".TW":"🇹🇼",".NS":"🇮🇳",".BO":"🇮🇳",".AX":"🇦🇺",".KS":"🇰🇷",".KQ":"🇰🇷",".SA":"🇧🇷",".SS":"🇨🇳",".SZ":"🇨🇳",".NZ":"🇳🇿",".WA":"🇵🇱",".VI":"🇦🇹",".IR":"🇮🇪",".LS":"🇵🇹"};   // .WA/.VI/.IR/.LS tillagda 2026-11-24 (visades som USA)
 const flagOf=t=>{if(/-USD$/.test(t))return"🪙";for(const k in SUFF)if(t.endsWith(k))return SUFF[k];return"🇺🇸"};
 const fl=s=>`<span class="fg">${flagOf(s.t)}</span>`;
+const MKC={".ST":"SE",".CO":"DK",".OL":"NO",".DE":"DE",".PA":"FR",".L":"GB",".AS":"NL",".HE":"FI",".SW":"CH",".IL":"GB",".T":"JP",".HK":"HK",".MC":"ES",".MI":"IT",".BR":"BE",".TO":"CA",".TW":"TW",".NS":"IN",".BO":"IN",".AX":"AU",".KS":"KR",".KQ":"KR",".SA":"BR",".SS":"CN",".SZ":"CN",".NZ":"NZ",".WA":"PL",".VI":"AT",".IR":"IE",".LS":"PT"};
+const mkCode=t=>{if(/-USD$/.test(t))return"KRYPTO";for(const k in MKC)if(t.endsWith(k))return MKC[k];return"US"};
 /* Blankning (2026-11-02): andel blankat – Yahoo (av float) eller FI:s register (summa positioner ≥ 0,5 %).
    Enbart information som loggas i Signalutfall; styr inga förslag. Trösklar: ≥ 5 % visas, ≥ 10 % hög. */
 const SHORT_HI=10,SHORT_LO=5;
@@ -3246,7 +3255,7 @@ const rLink=t=>S[t]?`<b class="tlk" data-act="gostock" data-t="${esc(t)}">${esc(
 function rHoldRow(h,i){return`<div class="sr wrap"><div class="n">${i+1}</div><div class="m"><div>${h.t&&S[h.t]?fl(S[h.t]):""}${rLink(h.t||h.n)} <span class="mu">${esc(h.t&&S[h.t]?S[h.t].n:(h.n||""))}</span></div>${h.kind&&h.kind!=="innehav"&&h.kind!=="oförändrat"?`<div class="mu" style="font-size:11px"><b class="${["ny","ökat"].includes(h.kind)?"up":"dn"}">${esc(h.kind)}</b> sedan förra rapporten</div>`:""}</div><div class="p"><b>${f(h.w,1)} %</b>${h.v?`<div class="mu" style="font-size:11px">${kr(h.v)} MUSD</div>`:""}</div></div>`}
 function rInvCard(m,mode){const ev=(m.events||[]).filter(e=>["ny","ökat","minskat","ut","köp","sälj"].includes(e.kind));
   const head=m.kind==="ark"?`Innehav per ${esc(m.asof||"–")} · ${m.n_pos} positioner · ${ev.length} rörelser senaste dagen`:m.err?`<span class="dn">${esc(m.err)}</span>`:`Rapport per ${esc(m.period||"")}, inlämnad ${esc(m.filed||"")} · ${m.n_pos} positioner · ${kr(m.value_musd||0)} MUSD · ${ev.length} rörelser mot förra rapporten${m.stale?` · <b class="dn">lämnar inte längre – räknas inte i signalerna</b>`:""}${m.note?`<br><span class="dn">${esc(m.note)}</span>`:""}`;
-  return`<div class="mod" data-go="#/radar/${enc(m.id)}"><div class="mh"><h2>${esc(m.n).toUpperCase()}</h2><span class="go">›</span></div><div class="mu" style="font-size:11.5px">${head}</div>${(m.top3||[]).map((h,i)=>rHoldRow(h,i)).join("")}</div>`}
+  return`<div class="mod" data-go="#/radar/${enc(m.id)}"><div class="mh"><h2>${esc(m.n).toUpperCase()}</h2><span class="go">${IC.r}</span></div><div class="mu" style="font-size:11.5px">${head}</div>${(m.top3||[]).map((h,i)=>rHoldRow(h,i)).join("")}</div>`}
 function rMoveRow(e){const who=esc(e.who||""),d=esc(e.date||"");const k=e.kind;const det=e.src==="13F"?`${k}${e.w?` · ${f(e.w,1)} % av portföljen`:""}`:e.src==="ARK"?`${k} ${e.d?f(Math.abs(e.d),0)+" st":""}${e.w?` · vikt ${f(e.w,2)} %`:""}`:e.src==="INSYN"?`${k}${e.amt?` ≈ ${kr(e.amt)} ${esc(e.ccy)}`:""}`:k;
   return`<div class="sr wrap"><div class="m"><div>${e.t&&S[e.t]?fl(S[e.t]):""}${e.t?rLink(e.t):`<b>${esc(e.n||"?")}</b>`}${e.t&&!S[e.t]?'<span class="mu" style="font-size:10.5px"> (utanför universumet)</span>':""} <b class="${rBuy(e)?"up":rSell(e)?"dn":""}" style="font-size:12px">${det}</b></div><div class="mu" style="font-size:11px">${RSRC[e.src]||esc(e.src)} · ${who}</div></div><div class="p mu" style="font-size:11px">${d}</div></div>`}
 /* Signaler i översikten (ägarens Institutionell radar.pdf, 2026-11-09): nya köp, ökade innehav, konsensus, övertygelse,
@@ -3386,11 +3395,11 @@ function vRadar(arg){
   if(arg&&arg.startsWith("t:")){vRadarStock(arg.slice(2));return}
   const inv=rInvestors(),cur=arg?rInv(arg):null;
   const RIC='<span class="icb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v9l6 3"/></svg></span>';
-  const dd=dropdown("ddrd",cur?esc(cur.n):"Alla investerare",[{html:"Alla investerare",on:!cur,attrs:`data-go="#/radar"`},{sep:true}].concat(inv.map(m=>({html:esc(m.n),on:cur&&cur.id===m.id,attrs:`data-go="#/radar/${enc(m.id)}"`}))),{icon:"radar"});
+  const dd=dropdown("ddrd",cur?esc(cur.n):"Alla investerare",[{html:"Alla investerare",on:!cur,attrs:`data-go="#/radar"`},{sep:true}].concat(inv.map(m=>({html:esc(m.n),on:cur&&cur.id===m.id,attrs:`data-go="#/radar/${enc(m.id)}"`}))),{icon:"radar",right:topBtn(`data-act="radarinfo"`,'<span class="ii">ⓘ</span>',"Om radarn")});
   const src=RD.sources||{};const srcLine=Object.entries(src).map(([k,v])=>`<span class="chip${v.ok?" on":""}" style="font-size:10.5px" title="${esc(v.err||"")}">${RSRC[k]||k} ${v.ok?"✓":"✗"}</span>`).join(" ");
   const foot=`<div class="acts" style="margin-top:10px"><button class="btn sm ghost" data-act="radarwatch">Förvaltare att skugga</button>${runLink("radar.yml","Kör radarn nu ›")}</div><div class="mu" style="font-size:11px;margin-top:6px">Uppdaterad ${RD.updated?hhmm(RD.updated):"–"} · ${srcLine}<br>13F släpar upp till 45 dagar efter kvartalsslut. Allt här är information – inget ändrar en rad i förslaget (SPEC § 12).</div>`;
   if(cur){const hl=cur.holdings||[],ev=(cur.events||[]);
-    view(`${topbar("Radar",true,topBtn(`data-act="radarinfo"`,'<span class="ii">ⓘ</span>',"Om radarn"))}${dd}
+    view(`${topbar(null)}${dd}
     <div class="mod"><div class="mh"><h2>${esc(cur.n).toUpperCase()}</h2></div><div class="mu" style="font-size:11.5px">${cur.kind==="ark"?`Innehav per ${esc(cur.asof||"–")} · ${cur.n_pos} positioner`:cur.err?esc(cur.err):`Rapport per ${esc(cur.period||"")}, inlämnad ${esc(cur.filed||"")} · ${cur.n_pos} positioner · ${kr(cur.value_musd||0)} MUSD`}${cur.stale?` · <b class="dn">lämnar inte längre – räknas inte i signalerna</b>`:""}${cur.note?`<br><span class="dn">${esc(cur.note)}</span>`:""}</div></div>
     ${ev.length?`<div class="mod"><div class="mh"><h2>${cur.kind==="ark"?"SENASTE DAGENS RÖRELSER":"RÖRELSER MOT FÖRRA RAPPORTEN"}</h2></div>${ev.slice(0,40).map(e=>rMoveRow(Object.assign({src:cur.kind==="ark"?"ARK":"13F",who:cur.n,date:cur.kind==="ark"?cur.asof:cur.filed},e))).join("")}</div>`:""}
     <div class="mod"><div class="mh"><h2>INNEHAV (${hl.length}${cur.n_pos>hl.length?" största av "+cur.n_pos:""})</h2></div>${hl.map((h,i)=>rHoldRow(h,i)).join("")||'<div class="mu">Inga innehav lästa.</div>'}</div>${foot}`);return}
@@ -3410,7 +3419,7 @@ function vRadar(arg){
   else{const ST=rStodCached().L,mcS=t=>{const z=S[t];return z&&z.mc?z.mc*fx(z.ccy):null};
     let L=sig==="sma"?ST.filter(x=>{const m=mcS(x.t);return m&&m<50e9}):sig==="aktivist"?ST.filter(x=>x.act):sig==="salj"?ST.filter(x=>x.fl<25).sort((a,b)=>a.fl-b.fl):ST;
     body=L.length?L.slice(0,40).map((x,i)=>rStodRow(x,i,sig)).join("")+(L.length>40?`<div class="mu" style="font-size:11px;padding:6px 2px">… och ${L.length-40} till</div>`:""):'<div class="mu">Inget att visa.</div>'}
-  view(`${topbar("Radar",true,topBtn(`data-act="radarinfo"`,'<span class="ii">ⓘ</span>',"Om radarn"))}${dd}
+  view(`${topbar(null)}${dd}
   ${chips}<div class="mod"><div class="mh" data-act="rinfo" style="cursor:pointer"><h2>${esc((RSIG.find(x=>x[0]===sig)||[])[1]||"").toUpperCase()}</h2><span class="ii" style="margin-left:auto;font-size:15px;color:${Ui.rinfo?"var(--gd)":"inherit"}" title="Om listan">ⓘ</span></div>${Ui.rinfo?`<div class="mu" style="font-size:11.5px;margin-bottom:6px">${RSIGTXT[sig]||""} Tryck på en rad för detaljer.</div>`:""}${body}</div>
   ${inv.map(m=>rInvCard(m)).join("")}${foot}`)
 }
