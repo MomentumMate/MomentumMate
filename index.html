@@ -405,7 +405,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-16-f";
+const APPV="2026-12-16-g";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -944,7 +944,7 @@ function vSearch(q){
   view(`${topbar(null)}<div class="ptitle"><div class="ttl">Sök</div><span class="tm" style="color:var(--mu);font-size:12px">${kr(n)} aktier</span></div>
   <div class="lh" style="margin:0 2px 6px">Ticker, bolag eller ISIN</div>
   <div class="srch"><span style="display:flex;color:var(--ac)">${IC.search.replace("<svg",'<svg style="width:18px;height:18px"')}</span><input id="sq" type="search" value="${esc(q)}" placeholder="t.ex. Volvo eller NVDA" autocomplete="off" autocapitalize="off" enterkeyhint="search"><span data-act="sqclear" aria-label="Rensa" style="display:${q?"flex":"none"};color:var(--ac);padding:4px;cursor:pointer">${IC.x}</span></div>
-  <div id="sres" style="margin-top:12px">${q?resHtml(q,30):""}</div>
+  <div id="sres" style="margin-top:12px">${q?resHtml(q,30):`<div class="mod"><div class="mh"><h2>Inte i universumet?</h2></div><div class="k mu" style="line-height:1.45">Skriv ticker, bolagsnamn eller ISIN i fältet. Hittas aktien inte bland de ${kr(n)} aktierna på dina marknader kan du slå upp den via Yahoo och skicka den till skannern – den finns med från nästa skanning.</div></div>`}</div>
   ${rec.length?`<div class="lh" style="margin:14px 2px 8px">Senaste sökningar</div><div class="chips">${rec.map(x=>`<span class="chip" data-go="#/search/${encodeURIComponent(x)}">${esc(x)}</span>`).join("")}</div>`:""}`);
   if(!q)setTimeout(()=>{const i=$("#sq");i&&i.focus()},50)
 }
@@ -1197,7 +1197,7 @@ document.addEventListener("click",e=>{
   const r=e.target.closest(".c .r");if(r){const c=r.parentElement;c.classList.toggle("o");const t=c.dataset.t;c.classList.contains("o")?open.add(t):open.delete(t);if(c.classList.contains("o"))fillCharts(c)}
 });
 document.addEventListener("input",e=>{
-  if(e.target.id==="sq"){const v=e.target.value.trim();$("#sres").innerHTML=v?resHtml(v,30):"";const x=e.target.parentNode.querySelector('[data-act=sqclear]');if(x)x.style.display=v?"flex":"none"}
+  if(e.target.id==="sq"){const v=e.target.value.trim();if(v)$("#sres").innerHTML=resHtml(v,30);else route(true);const x=e.target.parentNode.querySelector('[data-act=sqclear]');if(x)x.style.display=v?"flex":"none"}
   if(e.target.id==="dcap"||e.target.id==="drk"){const c=getCalc();if(e.target.id==="dcap")c.cap=+e.target.value||0;else c.rk=+e.target.value||0;try{localStorage.setItem(CAPK,JSON.stringify(c))}catch(er){}const tk=decodeURIComponent((location.hash.split("/")[2])||""),s0=S[tk],x0=D.dtx&&D.dtx[tk];if(s0&&x0)$("#dcres").innerHTML=calcRes(s0,x0)}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="mi"&&e.target.value.trim()){mAsk(e.target.value.trim());e.target.value="";return}if(e.key==="Escape")closeSheet();if(e.key==="Enter"&&e.target.id==="sq"&&e.target.value.trim()){recentAdd(e.target.value.trim());e.target.blur()}});
