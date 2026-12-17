@@ -1,38 +1,37 @@
 {
-"updated": "2026-12-16T00:13:14Z",
+"updated": "2026-12-17T10:24:04Z",
 "status": "warn",
 "red": [],
 "markets": {
 "Norden": {
 "antal": 201,
-"senaste": "2026-12-15",
+"senaste": "2026-12-16",
 "tysta": 0,
 "flaggade": 0
 },
 "USA": {
 "antal": 1597,
-"senaste": "2026-12-15",
-"tysta": 8,
-"flaggade": 12
+"senaste": "2026-12-16",
+"tysta": 7,
+"flaggade": 11
 },
 "Europa": {
 "antal": 497,
-"senaste": "2026-12-15",
+"senaste": "2026-12-16",
 "tysta": 2,
 "flaggade": 3
 }
 },
 "n": 2295,
-"silent": 10,
-"flagged": 15,
-"gone": [],
+"silent": 9,
+"flagged": 14,
+"gone": [
+"ACA"
+],
 "own_flagged": [],
 "issues": {
 "1COV.DE": [
 "tyst sedan 2026-11-11"
-],
-"ACA": [
-"tyst sedan 2026-10-22"
 ],
 "DV": [
 "tyst sedan 2026-11-27"
@@ -78,22 +77,22 @@
 "xcheck": [],
 "scan": {
 "Norden": {
-"har": 200,
+"har": 201,
 "antal": 203,
-"kalla": "2026-12-15",
-"skanning": "2026-12-15T22:19Z"
+"kalla": "2026-12-16",
+"skanning": "2026-12-16T22:29Z"
 },
 "USA": {
-"har": 1589,
+"har": 1590,
 "antal": 1600,
-"kalla": "2026-12-15",
-"skanning": "2026-12-15T22:19Z"
+"kalla": "2026-12-16",
+"skanning": "2026-12-16T22:29Z"
 },
 "Europa": {
 "har": 494,
 "antal": 497,
-"kalla": "2026-12-15",
-"skanning": "2026-12-15T22:19Z"
+"kalla": "2026-12-16",
+"skanning": "2026-12-16T22:29Z"
 }
 },
 "sources": {
@@ -149,7 +148,6 @@
 "ABT",
 "ABVX.PA",
 "AC.PA",
-"ACA",
 "ACA.PA",
 "ACAD",
 "ACGL",
@@ -1069,6 +1067,7 @@
 "HFG.DE",
 "HFWA",
 "HGV",
+"HHH",
 "HIAB.HE",
 "HIG",
 "HII",
