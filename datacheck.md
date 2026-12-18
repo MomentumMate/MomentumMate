@@ -1,19 +1,18 @@
-# Datakontroll 2026-12-17T10:24:04Z – WARN
+# Datakontroll 2026-12-18T10:01:29Z – WARN
 
 
 | Marknad | Aktier | Senaste stängning | Tysta | Flaggade |
 |---|---|---|---|---|
-| Norden | 201 | 2026-12-16 | 0 | 0 |
-| USA | 1597 | 2026-12-16 | 7 | 11 |
-| Europa | 497 | 2026-12-16 | 2 | 3 |
+| Norden | 201 | 2026-12-17 | 0 | 0 |
+| USA | 1597 | 2026-12-17 | 7 | 12 |
+| Europa | 497 | 2026-12-17 | 2 | 3 |
 
-**Borta sedan i går (1):** ACA
-
-**Flaggade aktier (14):**
+**Flaggade aktier (15):**
 - 1COV.DE: tyst sedan 2026-11-11
 - DV: tyst sedan 2026-11-27
 - HZO: tyst sedan 2026-11-30
 - INDV: tyst sedan 2026-11-02
+- IRDM: dagsrörelse +126 % den 2026-12-17
 - ITGR: tyst sedan 2026-11-16
 - LXP: tyst sedan 2026-10-30
 - OGN: dagsrörelse +241 % den 2026-12-10
