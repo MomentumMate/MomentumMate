@@ -166,7 +166,7 @@ textarea{min-height:110px;font-size:12px}
 .drow{font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.drow b{font-weight:600}.drow b.up{color:var(--up)}.drow b.dn{color:var(--dn)}.drow b.or{color:var(--or)}.drow b.mu{color:var(--mu)}
 .wrow{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--or);margin:-2px 2px 12px;cursor:pointer}.wrow b{font-weight:600}.wrow span{color:var(--ac)}.wrow svg{width:12px;height:12px;color:var(--ac)}
 .or{color:var(--or)}.b{font-weight:600}.mh h2.or{color:var(--or)}.mh h2.dn{color:var(--dn)}
-.pfrows{display:flex;flex-direction:column;gap:8px;margin-top:8px}.pfr{display:flex;align-items:baseline;gap:10px;font-size:14px;cursor:pointer}.pfr .nm{flex:1;min-width:0;font-size:11px;font-weight:600;letter-spacing:1px;color:var(--or);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfr .col{width:58px;flex:none;text-align:right;font-size:12px;font-weight:600;white-space:nowrap}.pfr.hd .col{font-size:10px;letter-spacing:1px;color:var(--mu)}.pfr .col.mu{color:var(--mu)}
+.pfrows{display:flex;flex-direction:column;gap:4px;margin-top:8px}.pfr{display:flex;align-items:baseline;gap:8px;font-size:14px;cursor:pointer}.pfr .nm{flex:1;min-width:0;font-size:11px;font-weight:600;letter-spacing:1px;color:var(--or);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfr .col{width:54px;flex:none;text-align:right;font-size:12px;font-weight:600;white-space:nowrap}.pfr.hd .col{font-size:10px;letter-spacing:1px;color:var(--mu)}.pfr .col.mu{color:var(--mu)}
 .tk{height:132px;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}.tk .in{will-change:transform}
 .tl{display:flex;align-items:flex-start;gap:10px;padding:6px 0;font-size:13px;line-height:1.35;color:var(--mu);cursor:pointer;border-bottom:1px solid var(--bd)}.tl .tx{flex:1;min-width:0}.tl .tkr{color:var(--tx);font-weight:600}.tl .age{flex:none;font-size:11px;color:var(--mu);padding-top:1px}
 .hrows{display:flex;flex-direction:column;gap:8px}.hrow{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer;min-width:0}.hrow .n{width:16px;min-width:16px}.hrow .tkr{font-weight:600;white-space:nowrap}.hrow .co{flex:1;min-width:0;color:var(--mu);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hrow .mb{width:100px;height:4px;background:var(--trk);border-radius:2px;overflow:hidden;flex:none}.hrow .mb i{display:block;height:4px;background:var(--up)}.hrow .tg{color:var(--ac);font-weight:600;letter-spacing:.5px;font-size:11px;white-space:nowrap}.hrow .age{color:var(--mu);font-size:12px;white-space:nowrap}.hrow.nw2{align-items:flex-start}.hrow.nw2 .age{line-height:20px}
@@ -282,7 +282,7 @@ nav a{min-width:0}nav a svg{width:22px;height:22px}
 <div id="mb"><span class="x" data-act="mclose" aria-label="Stäng">×</span><div id="mbt"></div><span class="more" id="mbm" data-act="mgo">Visa ›</span></div>
 <button id="mate" data-act="mopen" aria-label="Mate – din assistent"><svg width="44" height="44" viewBox="0 0 54 54"><defs>
 <radialGradient id="mgBody" cx=".30" cy=".24" r="1.05" fx=".24" fy=".16"><stop offset="0%" stop-color="#EE9050"/><stop offset="22%" stop-color="#C4601C"/><stop offset="50%" stop-color="#9A4A16"/><stop offset="74%" stop-color="#4A2A14"/><stop offset="100%" stop-color="#1A1410"/></radialGradient>
-<radialGradient id="mgShade" cx=".40" cy=".36" r=".78" fx=".36" fy=".30"><stop offset="0%" stop-color="#0E0F0E" stop-opacity="0"/><stop offset="64%" stop-color="#0E0F0E" stop-opacity="0"/><stop offset="82%" stop-color="#0E0F0E" stop-opacity=".45"/><stop offset="100%" stop-color="#0E0F0E" stop-opacity=".92"/></radialGradient>
+<radialGradient id="mgShade" cx=".42" cy=".40" r=".74" fx=".36" fy=".32"><stop offset="0%" stop-color="#0E0F0E" stop-opacity="0"/><stop offset="50%" stop-color="#0E0F0E" stop-opacity="0"/><stop offset="74%" stop-color="#0E0F0E" stop-opacity=".40"/><stop offset="100%" stop-color="#0E0F0E" stop-opacity=".94"/></radialGradient>
 <radialGradient id="mgSpec" cx=".5" cy=".5" r=".5"><stop offset="0%" stop-color="#F3F2EE" stop-opacity=".55"/><stop offset="60%" stop-color="#F3F2EE" stop-opacity=".1"/><stop offset="100%" stop-color="#F3F2EE" stop-opacity="0"/></radialGradient>
 <linearGradient id="mgFace" x1="12" y1="27" x2="42" y2="27" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#8A4214"/><stop offset="100%" stop-color="#2A1A0E"/></linearGradient>
 </defs>
@@ -422,7 +422,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-19-o";
+const APPV="2026-12-19-p";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -770,7 +770,7 @@ function vHome(){
    Innehav / Förslag N / Risk / Logg. Allt här läser calc(), autoPlan-resultatet (p.plan) och loggen – ingen beräkning av rader. */
 const PFCOLS=`<span class="col hd">UTV</span><span class="col hd">%</span><span class="col hd">CAGR</span>`;
 function pfBlock(p,c,x,big){const col=(v,cl)=>`<span class="col ${cl||""}">${v}</span>`;
-  return`<div class="pfr" style="align-items:baseline"><span class="nm" style="font-size:${big?26:22}px;font-weight:700;letter-spacing:-.6px;color:var(--tx);letter-spacing:-.6px;text-transform:none;white-space:nowrap">${kr(x.v)} kr</span>${PFCOLS}</div>
+  return`<div class="pfr" style="align-items:baseline"><span class="nm" style="font-size:${big?24:20}px;font-weight:700;letter-spacing:-.8px;color:var(--tx);text-transform:none;white-space:nowrap;overflow:visible;text-overflow:clip;flex:1 0 auto">${kr(x.v)} kr</span>${PFCOLS}</div>
   <div class="pfr"><span class="nm lab">Idag</span>${col((x.day>=0?"+":"−")+kr(Math.abs(x.day)),cls(x.day))}${col(sg(x.dayPct,1).replace("%"," %"),cls(x.dayPct))}${col("–","mu")}</div>
   <div class="pfr"><span class="nm lab">Start</span>${col((x.pnl>=0?"+":"−")+kr(Math.abs(x.pnl)),cls(x.pnl))}${col(sg(x.ret,1).replace("%"," %"),cls(x.ret))}${col(x.cagr==null?"–":sg(x.cagr,1).replace("%"," %"),x.cagr==null?"mu":cls(x.cagr))}</div>`}
 function vPortOverview(){
@@ -3161,7 +3161,14 @@ function demoOrders(p,items,src){
   p.demo.pend=(items||[]).filter(it=>it.q>0&&["KÖP","SÄLJ","ÖKA","MINSKA"].includes(it.a))
     .map(it=>({t:it.t,a:it.a,q:it.q,sig:(S[it.t]&&S[it.t].lt)||scanISO(),px0:it.px,why:it.why||it.note||"",src}))}
 function demoExec(p){
-  const d=p.demo,done=[];if(!d.pend.length||!closeScan())return false;
+  const d=p.demo,done=[];if(!closeScan())return false;
+  // 2026-12-19: innehav som förlorat sin kurs (avnoterat, uppköpt, handelsstopp > 7 dagar, eller utanför universumet) säljs till sista kända kurs
+  // – som backtestet gör (SPEC § 16). Ägaren kan inte registrera något i demoportföljen, så varningen skulle annars stå kvar för evigt.
+  let gone=false;(p.h||[]).slice().forEach(h=>{const hl=health(h);if(!hl)return;const s=S[h.t],px=s&&s.px>0?s.px:h.c,ccy=s?s.ccy:(h.ccy||"SEK"),F=fx(ccy),amt=h.q*px*F,fee=tradeCost(amt,h.t,"sell").tot,q=h.q;
+    _sellHolding(p,h.t,q,+px.toFixed(4),scanISO());d.cash+=amt-fee;gone=true;
+    d.log.unshift({d:scanISO(),t:h.t,a:"SÄLJ",q,px:+px.toFixed(2),ccy,amt:Math.round(amt),fee:Math.round(fee),why:hl.short+" – såld till sista kända kurs"+(s&&s.lt?" ("+s.lt+")":""),src:"avnotering"});
+    d.pend=d.pend.filter(o=>o.t!==h.t)});
+  if(!d.pend.length)return gone;
   const isSell=o=>o.a==="SÄLJ"||o.a==="MINSKA";
   const ord=d.pend.slice().sort((a,b)=>(isSell(a)?0:1)-(isSell(b)?0:1));   // försäljningar först – de finansierar köpen
   for(const o of ord){const s=S[o.t];

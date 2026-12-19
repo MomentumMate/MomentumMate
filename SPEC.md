@@ -223,7 +223,7 @@ andel i strategin och vad en −50 %-nedgång i strategin betyder för hela kapi
 - **Felaktiga kurser lagas, kastas inte:** en dagsrörelse över +300 %/under −80 % som är tillbaka inom fem handelsdagar ersätts med föregående stängning,
   i både backtest (`repair_glitches`) och skanner (`repair_closes`). Bara aktier där felet består tas bort. *(Före 2026-11-05 kastade backtestet 20 aktier helt, bland dem tolv nordiska
   med korrupta EODHD-rader 2019-06-10 och 2019-08-05, medan skannern behöll dem. Nu lagas 10, 10 kastas.)*
-- Avnoterade innehav: backtestet säljer till sista kända kurs; appen visar innehavet med varning tills ägaren registrerar försäljningen.
+- Avnoterade innehav: backtestet säljer till sista kända kurs; appen visar innehavet med varning tills ägaren registrerar försäljningen. Demoportföljen (som ägaren inte kan handla i) säljer själv till sista kända kurs på första stängningsskanning efter att kursen gått förlorad *(2026-12-19, app `2026-12-19-p`)*.
 - **Stängningskurs, inte efterhandel** *(2026-11-23, paritet)*: skanningen hämtar 5-minutersstaplar med för- och efterhandel för USA-aktier. Efter börsens stängning
   togs tidigare senaste stapeln – efterhandelns kurs – som dagens kurs (avvek > 0,25 % från stängningen i 387 av ~1 600 USA-aktier 20 nov, t.ex. ZS +16 %, CRWD −8 %).
   Nu används den officiella dagsstängningen när den finns, annars sista stapeln i ordinarie handel. Backtestet har alltid räknat på stängningen.
