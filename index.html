@@ -281,12 +281,12 @@ nav a{min-width:0}nav a svg{width:22px;height:22px}
 </nav>
 <div id="mb"><span class="x" data-act="mclose" aria-label="Stäng">×</span><div id="mbt"></div><span class="more" id="mbm" data-act="mgo">Visa ›</span></div>
 <button id="mate" data-act="mopen" aria-label="Mate – din assistent"><svg width="44" height="44" viewBox="0 0 54 54"><defs>
-<radialGradient id="mgBody" cx=".30" cy=".24" r=".95" fx=".26" fy=".18"><stop offset="0%" stop-color="#B8AF9E"/><stop offset="10%" stop-color="#8E8576"/><stop offset="24%" stop-color="#4E4840"/><stop offset="42%" stop-color="#262421"/><stop offset="62%" stop-color="#161615"/><stop offset="100%" stop-color="#0A0B0A"/></radialGradient>
-<radialGradient id="mgRim" cx=".30" cy=".24" r=".78"><stop offset="0%" stop-color="#A89F8E" stop-opacity="0"/><stop offset="70%" stop-color="#A89F8E" stop-opacity="0"/><stop offset="100%" stop-color="#A89F8E" stop-opacity=".55"/></radialGradient>
+<radialGradient id="mgBody" cx=".30" cy=".24" r=".95" fx=".26" fy=".18"><stop offset="0%" stop-color="#F0A060"/><stop offset="12%" stop-color="#D9742E"/><stop offset="35%" stop-color="#B2541A"/><stop offset="60%" stop-color="#7A3A12"/><stop offset="100%" stop-color="#3A1C0A"/></radialGradient>
+<radialGradient id="mgRim" cx=".30" cy=".24" r=".78"><stop offset="0%" stop-color="#F0A060" stop-opacity="0"/><stop offset="70%" stop-color="#F0A060" stop-opacity="0"/><stop offset="100%" stop-color="#F0A060" stop-opacity=".5"/></radialGradient>
 <linearGradient id="mgRimMask" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="45%" stop-color="#fff"/><stop offset="80%" stop-color="#000"/></linearGradient>
 <mask id="mgM"><rect width="54" height="54" fill="url(#mgRimMask)"/></mask>
 <radialGradient id="mgSpec" cx=".5" cy=".5" r=".5"><stop offset="0%" stop-color="#F3F2EE" stop-opacity=".55"/><stop offset="60%" stop-color="#F3F2EE" stop-opacity=".1"/><stop offset="100%" stop-color="#F3F2EE" stop-opacity="0"/></radialGradient>
-<linearGradient id="mgFace" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop offset="0%" stop-color="#F3F2EE" stop-opacity=".95"/><stop offset="45%" stop-color="#D9D2C4" stop-opacity=".85"/><stop offset="100%" stop-color="#8E8576" stop-opacity=".6"/></linearGradient>
+<linearGradient id="mgFace" x1="12" y1="27" x2="42" y2="27" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFF4E8" stop-opacity=".95"/><stop offset="50%" stop-color="#F3E6D6" stop-opacity=".85"/><stop offset="100%" stop-color="#E0D0BC" stop-opacity=".65"/></linearGradient>
 <filter id="mgSoft" filterUnits="userSpaceOnUse" x="0" y="0" width="54" height="54"><feGaussianBlur stdDeviation=".45"/></filter>
 <filter id="mgGlow" filterUnits="userSpaceOnUse" x="0" y="0" width="54" height="54"><feGaussianBlur stdDeviation="1.4"/></filter></defs>
 <g><animateTransform id="mw" attributeName="transform" type="rotate" values="0 27 27;-16 27 27;16 27 27;-9 27 27;0 27 27" dur=".7s" begin="indefinite"/>
@@ -427,7 +427,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-19-f";
+const APPV="2026-12-19-g";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -505,7 +505,7 @@ function svTag(n){
 function feed(scope){
   const mom=new Set(),port=new Set();
   D.markets.forEach(m=>{const r=D.rank[m.k];if(r)r.mom.slice(0,10).forEach(t=>mom.add(t))});
-  P.ps.forEach(p=>p.h.forEach(h=>port.add(h.t)));
+  P.ps.filter(p=>!p.demo).forEach(p=>(p.h||[]).forEach(h=>port.add(h.t)));
   const src=[],add=(set,tag)=>set.forEach(t=>(D.news[t]||[]).forEach(n=>src.push(Object.assign({},n,{t,tag}))));
   if(scope==="mom"||scope==="all"||scope==="home")add(mom,"mom");
   if(scope==="port"||scope==="all"||scope==="home")add(port,"port");
@@ -752,10 +752,12 @@ function homeRadarHTML(){
   const tag=e=>own.has(e.t)?"ÄGS":(rankOf(e.t)&&rankOf(e.t)<=20)?"TOPP 20":e.src==="13DG"&&/13D/.test(e.form||"")?"AKTIVIST":"";
   const rows=ev.slice(0,3);if(!rows.length)return"";
   return`<div class="mod" data-go="#/radar">${MH(`RADAR${nNew?` · <span class="or">${nNew} NYA HÄNDELSE${nNew===1?"":"R"}</span>`:""}`,true)}<div class="hrows">${rows.map(e=>`<div class="hrow" data-go="#/stock/${enc(e.t)}"><span class="tkr">${esc(S[e.t].d)}</span><span class="co">${txt(e)}</span>${tag(e)?`<span class="tg">${tag(e)}</span>`:""}<span class="age">${daysAgo(e.date)} d</span></div>`).join("")}</div></div>`}
+/* Tidsstämpel i nyhetslistor: klockslag för dagens nyheter, annars datum ("18 dec"). */
+const newsWhen=ts=>{if(!ts)return"";const d=new Date(ts*1000),iso=d.toISOString().slice(0,10);return iso===todayISO()?hhmm(d.toISOString()):d.toLocaleDateString("sv-SE",{day:"numeric",month:"short"}).replace(".","")};
 function homeNewsHTML(){
   /* Hem · NYHETER: rullande fält som i 2.0 (åtta nyheter, dubblerade för sömlös rullning), ticker i vitt, rubrik i grått, klockslag till höger. Tryck öppnar nyheten. */
-  const items=feed("home").slice(0,8);
-  const row=n=>`<div class="tl" data-go="#/news/${nid(n)}"><span class="tx">${n.t&&S[n.t]?`<b class="tkr">${esc(S[n.t].d)}</b> `:""}${esc(n.h)}</span><span class="age">${n.ts?hhmm(new Date(n.ts*1000).toISOString()):""}</span></div>`;
+  const items=feed("home").slice(0,40);
+  const row=n=>`<div class="tl" data-go="#/news/${nid(n)}"><span class="tx">${n.t&&S[n.t]?`<b class="tkr">${esc(S[n.t].d)}</b> `:""}${esc(n.h)}</span><span class="age">${newsWhen(n.ts)}</span></div>`;
   return`<div class="mod" data-go="#/news">${MH("NYHETER",true)}${items.length?`<div class="tk"><div class="in" id="tkin">${(items.length>2?[0,1]:[0]).map(()=>items.map(row).join("")).join("")}</div></div>`:`<div class="mu" style="font-size:12px">Inga nyheter om innehaven senaste dygnet.${D.newsAt?" Senast hämtat "+hhmm(D.newsAt)+".":""}</div>`}</div>`}
 let tkRaf=null;function stopTicker(){if(tkRaf)cancelAnimationFrame(tkRaf);tkRaf=null}
 function startTicker(){stopTicker();const el=$("#tkin");if(!el)return;const h=el.scrollHeight/2;if(h<20||el.children.length<6)return;let y=0,last=0;const step=ts=>{if(last)y+=(ts-last)*0.018;last=ts;if(y>=h)y-=h;el.style.transform=`translateY(${-y}px)`;tkRaf=requestAnimationFrame(step)};tkRaf=requestAnimationFrame(step)}
@@ -987,14 +989,14 @@ function vNews(arg){
   /* Nyheter 3.0 (DESIGN § 7): rullista Alla nyheter / Svenska källor, "Hämtat HH:MM" till höger, flikarna Alla / Innehav / Kandidater / Marknad,
      listan grupperad per dag, varje nyhet som kort: ticker + signalord · klockslag · pil, rubrik, källa. Tryck öppnar källan. */
   if(arg)Ui.news="all";if(!["all","port","mom","mkt"].includes(Ui.news))Ui.news="all";const sc=Ui.news,sv=!!Ui.nsv;
-  let items=feed(sc);if(sv)items=items.filter(n=>SV_SRC.test(n.src||""));items=items.slice(0,80);
+  let items=feed(sc);if(sv)items=items.filter(n=>SV_SRC.test(n.src||""));const total=items.length,lim=80*(Ui.nmore||1);items=items.slice(0,lim);
   const dayKey=n=>n.ts?new Date(n.ts*1000).toISOString().slice(0,10):"",today=todayISO(),yest=new Date(Date.now()-864e5).toISOString().slice(0,10);
   const dayLab=k=>k===today?"I dag":k===yest?"I går":k?new Date(k+"T12:00:00Z").toLocaleDateString("sv-SE",{weekday:"short",day:"numeric",month:"short"}).replace(".","").replace(/^./,c=>c.toUpperCase()):"Okänt datum";
   const groups=[];items.forEach(n=>{const k=dayKey(n);let g=groups[groups.length-1];if(!g||g.k!==k){g={k,items:[]};groups.push(g)}g.items.push(n)});
-  const item=n=>`<a class="c nc" id="n-${nid(n)}" ${n.u?`href="${esc(n.u)}" target="_blank" rel="noopener"`:""}><div class="l1">${n.t&&S[n.t]?`<span class="tkr">${esc(S[n.t].d)}</span>${sigWord(S[n.t])}`:`<span class="sw sigw NA">${n.tag==="mkt"||n.tag==="sv"?"MARKNAD":""}</span>`}<span class="tm">${n.ts?hhmm(new Date(n.ts*1000).toISOString()):""}</span><span class="chev">${IC.r}</span></div><div class="nh">${esc(n.h)}</div><div class="ns1">${esc(n.src||"")}</div></a>`;
+  const item=n=>`<a class="c nc" id="n-${nid(n)}" ${n.u?`href="${esc(n.u)}" target="_blank" rel="noopener"`:""}><div class="l1">${n.tag==="mkt"||n.tag==="sv"?`<span class="sw sigw NA">MARKNAD</span>${n.t&&S[n.t]?`<span class="tkr" style="color:var(--mu)">${esc(S[n.t].d)}</span>`:""}`:n.t&&S[n.t]?`<span class="tkr">${esc(S[n.t].d)}</span>${sigWord(S[n.t])}`:""}<span class="tm">${newsWhen(n.ts)}</span><span class="chev">${IC.r}</span></div><div class="nh">${esc(n.h)}</div><div class="ns1">${esc(n.src||"")}</div></a>`;
   view(`${topbar(null)}${dropdown("ddnw",sv?"Svenska källor":"Alla nyheter",[{html:"Alla nyheter",on:!sv,attrs:`data-act="nsv" data-v="0"`},{html:"Svenska källor",on:sv,attrs:`data-act="nsv" data-v="1"`}],{icon:"news",right:`<span class="tm" style="color:var(--mu);font-size:12px">${D.newsAt?"Hämtat "+hhmm(D.newsAt):""}</span>`})}
   <div class="tabs">${[["all","Alla"],["port","Innehav"],["mom","Kandidater"],["mkt","Marknad"]].map(x=>`<button class="${sc===x[0]?"on":""}" data-act="news" data-v="${x[0]}">${x[1]}</button>`).join("")}<span class="ii" data-act="newsinfo" aria-label="Info">${IC.info}</span></div>
-  ${groups.length?groups.map(g=>`<div class="lh" style="margin:10px 2px 8px">${dayLab(g.k)}</div>${g.items.map(item).join("")}`).join(""):`<div class="mod"><div class="k mu">${sc==="port"?"Inga nyheter om innehaven.":sv?"Inga nyheter från svenska källor just nu.":newsDiag()}</div></div>`}`);
+  ${groups.length?groups.map(g=>`<div class="lh" style="margin:10px 2px 8px">${dayLab(g.k)}</div>${g.items.map(item).join("")}`).join("")+(total>lim?`<div class="more" data-act="nmore">Visa fler (${total-lim}) ${IC.d}</div>`:""):`<div class="mod"><div class="k mu">${sc==="port"?"Inga nyheter om innehaven.":sv?"Inga nyheter från svenska källor just nu.":newsDiag()}</div></div>`}`);
   if(arg)setTimeout(()=>{const el=document.getElementById("n-"+arg);if(el){el.scrollIntoView({block:"center"});el.classList.add("hl")}},90)
 }
 /* Sök 3.0 (DESIGN § 7): sökfält med rensa-knapp, träffar som aktiekort (plats i stället för nummer), "Inte i universumet?" med Slå upp, senaste sökningar som chips. */
@@ -1139,9 +1141,10 @@ function act(a,d,e){
     case"psel":P.cur=d.id;save();location.hash="#/portfolio/"+d.id;break;
     case"tab":Ui.mtab=d.v;route(true);break;
     case"more":Ui.shown[d.k]=(Ui.shown[d.k]||40)+40;route(true);break;
-    case"nsv":Ui.nsv=d.v==="1";route(true);break;
+    case"nsv":Ui.nsv=d.v==="1";Ui.nmore=0;route(true);break;
+    case"nmore":Ui.nmore=(Ui.nmore||1)+1;{const y=window.scrollY;route(true);window.scrollTo(0,y)}break;
     case"newsinfo":infoSheet("nyheter");break;
-    case"news":Ui.news=d.v;if(/^#\/news\/./.test(location.hash)){history.replaceState(null,"","#/news")}route(true);break;   // 2026-12-01: kom man in via en enskild nyhet (#/news/<id>) nollställdes filtret till Alla vid varje val
+    case"news":Ui.news=d.v;Ui.nmore=0;if(/^#\/news\/./.test(location.hash)){history.replaceState(null,"","#/news")}route(true);break;   // 2026-12-01: kom man in via en enskild nyhet (#/news/<id>) nollställdes filtret till Alla vid varje val
     case"dpick":{const on=dayPick()===d.t;setPick(on?null:d.t);toast(on?"Borttagen":"★ Vald som din aktie idag");route(true);break}
     case"mopen":$("#mb").classList.remove("on");mateSheet();break;
     case"matetab":Ui.mateTab=d.v;closeSheet();setTimeout(mateSheet,260);break;
