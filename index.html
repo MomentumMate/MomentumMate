@@ -281,21 +281,24 @@ nav a{min-width:0}nav a svg{width:22px;height:22px}
 </nav>
 <div id="mb"><span class="x" data-act="mclose" aria-label="Stäng">×</span><div id="mbt"></div><span class="more" id="mbm" data-act="mgo">Visa ›</span></div>
 <button id="mate" data-act="mopen" aria-label="Mate – din assistent"><svg width="44" height="44" viewBox="0 0 54 54"><defs>
-<radialGradient id="mgBody" cx=".5" cy=".5" r=".5"><stop offset="0%" stop-color="#111211"/><stop offset="50%" stop-color="#161615"/><stop offset="74%" stop-color="#2A2823"/><stop offset="88%" stop-color="#5C564B"/><stop offset="96%" stop-color="#8E8576"/><stop offset="100%" stop-color="#A89F8E"/></radialGradient>
-<radialGradient id="mgLight" cx=".34" cy=".28" r=".55" fx=".30" fy=".22"><stop offset="0%" stop-color="#A89F8E" stop-opacity=".55"/><stop offset="45%" stop-color="#A89F8E" stop-opacity=".12"/><stop offset="100%" stop-color="#A89F8E" stop-opacity="0"/></radialGradient>
-<radialGradient id="mgSpec" cx=".5" cy=".5" r=".5"><stop offset="0%" stop-color="#F3F2EE" stop-opacity=".5"/><stop offset="60%" stop-color="#F3F2EE" stop-opacity=".1"/><stop offset="100%" stop-color="#F3F2EE" stop-opacity="0"/></radialGradient>
+<radialGradient id="mgBody" cx=".30" cy=".24" r=".95" fx=".26" fy=".18"><stop offset="0%" stop-color="#B8AF9E"/><stop offset="10%" stop-color="#8E8576"/><stop offset="24%" stop-color="#4E4840"/><stop offset="42%" stop-color="#262421"/><stop offset="62%" stop-color="#161615"/><stop offset="100%" stop-color="#0A0B0A"/></radialGradient>
+<radialGradient id="mgRim" cx=".30" cy=".24" r=".78"><stop offset="0%" stop-color="#A89F8E" stop-opacity="0"/><stop offset="70%" stop-color="#A89F8E" stop-opacity="0"/><stop offset="100%" stop-color="#A89F8E" stop-opacity=".55"/></radialGradient>
+<linearGradient id="mgRimMask" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="45%" stop-color="#fff"/><stop offset="80%" stop-color="#000"/></linearGradient>
+<mask id="mgM"><rect width="54" height="54" fill="url(#mgRimMask)"/></mask>
+<radialGradient id="mgSpec" cx=".5" cy=".5" r=".5"><stop offset="0%" stop-color="#F3F2EE" stop-opacity=".55"/><stop offset="60%" stop-color="#F3F2EE" stop-opacity=".1"/><stop offset="100%" stop-color="#F3F2EE" stop-opacity="0"/></radialGradient>
+<linearGradient id="mgFace" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop offset="0%" stop-color="#F3F2EE" stop-opacity=".95"/><stop offset="45%" stop-color="#D9D2C4" stop-opacity=".85"/><stop offset="100%" stop-color="#8E8576" stop-opacity=".6"/></linearGradient>
 <filter id="mgSoft" filterUnits="userSpaceOnUse" x="0" y="0" width="54" height="54"><feGaussianBlur stdDeviation=".45"/></filter>
 <filter id="mgGlow" filterUnits="userSpaceOnUse" x="0" y="0" width="54" height="54"><feGaussianBlur stdDeviation="1.4"/></filter></defs>
 <g><animateTransform id="mw" attributeName="transform" type="rotate" values="0 27 27;-16 27 27;16 27 27;-9 27 27;0 27 27" dur=".7s" begin="indefinite"/>
 <g><animateTransform attributeName="transform" type="translate" values="0 0;0 2.2;0 0" dur="2.2s" repeatCount="indefinite"/>
 <circle cx="27" cy="27" r="26.5" fill="url(#mgBody)"/>
-<circle cx="27" cy="27" r="26.5" fill="url(#mgLight)"/>
-<ellipse cx="18.5" cy="14.5" rx="7.5" ry="4.6" transform="rotate(-32 18.5 14.5)" fill="url(#mgSpec)"/>
+<circle cx="27" cy="27" r="26.5" fill="url(#mgRim)" mask="url(#mgM)"/>
+<ellipse cx="16.5" cy="13" rx="7" ry="4.2" transform="rotate(-38 16.5 13)" fill="url(#mgSpec)"/>
 <g transform="rotate(18 27 27)"><path d="M12.9 21.9A15 15 0 0 1 41.1 21.9" fill="none" stroke="#EDE9E1" stroke-opacity=".10" stroke-width="7" stroke-linecap="round" filter="url(#mgSoft)"/>
-<path d="M41.1 32.1A15 15 0 0 1 12.9 32.1" fill="none" stroke="#EDE9E1" stroke-opacity=".22" stroke-width="8.5" stroke-linecap="round" filter="url(#mgGlow)"/>
-<path d="M41.1 32.1A15 15 0 0 1 12.9 32.1" fill="none" stroke="#EDE9E1" stroke-opacity=".9" stroke-width="6.5" stroke-linecap="round" filter="url(#mgSoft)"/>
-<rect x="20.5" y="17" width="4" height="8.5" rx="2" fill="#EDE9E1" fill-opacity=".9" filter="url(#mgSoft)"><animate attributeName="height" values="8.5;8.5;1;8.5" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="17;17;20.7;17" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/></rect>
-<rect x="29.5" y="17" width="4" height="8.5" rx="2" fill="#EDE9E1" fill-opacity=".9" filter="url(#mgSoft)"><animate attributeName="height" values="8.5;8.5;1;8.5" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="17;17;20.7;17" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/></rect></g></g></g></svg></button>
+<path d="M41.1 32.1A15 15 0 0 1 12.9 32.1" fill="none" stroke="#EDE9E1" stroke-opacity=".16" stroke-width="8.5" stroke-linecap="round" filter="url(#mgGlow)"/>
+<path d="M41.1 32.1A15 15 0 0 1 12.9 32.1" fill="none" stroke="url(#mgFace)" stroke-width="6.5" stroke-linecap="round" filter="url(#mgSoft)"/>
+<rect x="20.5" y="17" width="4" height="8.5" rx="2" fill="url(#mgFace)" filter="url(#mgSoft)"><animate attributeName="height" values="8.5;8.5;1;8.5" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="17;17;20.7;17" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/></rect>
+<rect x="29.5" y="17" width="4" height="8.5" rx="2" fill="url(#mgFace)" filter="url(#mgSoft)"><animate attributeName="height" values="8.5;8.5;1;8.5" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="17;17;20.7;17" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/></rect></g></g></g></svg></button>
 <div id="sh"><div class="bk"></div><div class="pn"><div class="gr"></div><div id="shb"></div></div></div>
 <div id="toast"></div>
 <script>
@@ -424,7 +427,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-19-e";
+const APPV="2026-12-19-f";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
