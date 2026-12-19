@@ -422,7 +422,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-20-e";
+const APPV="2026-12-20-f";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -2423,6 +2423,16 @@ function cvSvg(s,h,rng,lay,R,Wopt,Hopt){
   if(sw){const xn=X(n-1);if(xn<W-7)g+=`<rect x="${xn}" y="${pt}" width="${W-6-xn}" height="${Hp-pt}" fill="#ffffff" opacity=".025"/><line x1="${xn}" x2="${xn}" y1="${pt}" y2="${Hp}" stroke="#9A9B94" stroke-width="1" stroke-dasharray="3 3"/>`}
   // rutnät
   for(let k=0;k<=4;k++){const v=mn+sp*k/4,y=Y(v);g+=`<line x1="6" x2="${W-6}" y1="${y}" y2="${y}" stroke="#2A2C2A" stroke-width="1"/><text x="${W-8}" y="${y-3}" fill="#9A9B94" font-size="8.5" text-anchor="end">${v.toFixed(v<10?2:v<100?1:0)}</text>`}
+  // tidsaxel (2026-12-19): lodräta linjer med datum – 1V per dag, 1M per vecka (måndag), 3M/6M/1Y per månad, 2Y per kvartal, 5Y per år
+  if(r.t&&r.t.length===n&&n>2&&rng!=="1d"){const MON=["JAN","FEB","MAR","APR","MAJ","JUN","JUL","AUG","SEP","OKT","NOV","DEC"];
+    const tz=rng==="1w"?"Europe/Stockholm":"UTC";
+    const part=ts=>{const d=new Date(ts*1000);try{const p=new Intl.DateTimeFormat("en-US",{timeZone:tz,year:"numeric",month:"numeric",day:"numeric",weekday:"short"}).formatToParts(d),o={};p.forEach(x=>o[x.type]=x.value);return{y:+o.year,m:+o.month,d:+o.day,wd:o.weekday}}catch(e){return{y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),wd:""}}};
+    const key=rng==="1w"?p=>p.y+"-"+p.m+"-"+p.d:rng==="1m"?p=>p.wd==="Mon"?p.y+"-"+p.m+"-"+p.d:null:rng==="2y"?p=>[1,4,7,10].includes(p.m)?p.y+"-"+p.m:null:rng==="5y"?p=>p.y+"":p=>p.y+"-"+p.m;
+    const lbl=rng==="1w"||rng==="1m"?p=>String(p.d):rng==="5y"?p=>String(p.y):rng==="2y"?p=>p.m===1?String(p.y):MON[p.m-1]:p=>MON[p.m-1];
+    let prev=null,lastX=-99;const yb=Hp+Hv,ty=H-5;
+    for(let i=0;i<n;i++){const p=part(r.t[i]),k=key(p);if(k==null)continue;
+      if(i===0||(prev===null&&rng!=="1m")){prev=k;continue}if(k===prev)continue;prev=k;const x=X(i);if(x-lastX<22||x>W-16)continue;lastX=x;
+      g+=`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${pt}" y2="${yb}" stroke="#2A2C2A" stroke-width="1"/><text x="${x.toFixed(1)}" y="${ty}" fill="#9A9B94" font-size="8" text-anchor="middle">${lbl(p)}</text>`}}
   // stöd/motstånd-zoner
   lv.forEach(z=>{if(z.lvl<mn||z.lvl>mx)return;const y1=Y(Math.min(mx,z.hi)),y2=Y(Math.max(mn,z.lo)),col=z.role==="stöd"?"#237A45":"#A82A33";
     g+=`<rect x="6" y="${y1}" width="${W-12}" height="${Math.max(3,y2-y1)}" fill="${col}" opacity="${Math.min(.5,.12+z.str*.09)}"/><line x1="6" x2="${W-6}" y1="${Y(z.lvl)}" y2="${Y(z.lvl)}" stroke="${col}" stroke-width="1.2" stroke-dasharray="2 3" opacity=".9"/><text x="9" y="${Y(z.lvl)-3}" fill="${col}" font-size="8.5" font-weight="600">${z.role==="stöd"?"S":"M"} ${z.lvl}${z.n>=2?` ×${z.n}`:""}</text>`});
