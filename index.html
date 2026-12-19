@@ -282,7 +282,7 @@ nav a{min-width:0}nav a svg{width:22px;height:22px}
 <div id="mb"><span class="x" data-act="mclose" aria-label="Stäng">×</span><div id="mbt"></div><span class="more" id="mbm" data-act="mgo">Visa ›</span></div>
 <button id="mate" data-act="mopen" aria-label="Mate – din assistent"><svg width="44" height="44" viewBox="0 0 54 54"><defs>
 <radialGradient id="mgBody" cx=".30" cy=".24" r="1.05" fx=".24" fy=".16"><stop offset="0%" stop-color="#EE9050"/><stop offset="22%" stop-color="#C4601C"/><stop offset="50%" stop-color="#9A4A16"/><stop offset="74%" stop-color="#4A2A14"/><stop offset="100%" stop-color="#1A1410"/></radialGradient>
-<radialGradient id="mgShade" cx=".82" cy=".84" r=".75"><stop offset="0%" stop-color="#0E0F0E" stop-opacity=".85"/><stop offset="35%" stop-color="#0E0F0E" stop-opacity=".5"/><stop offset="70%" stop-color="#0E0F0E" stop-opacity="0"/></radialGradient>
+<radialGradient id="mgShade" cx=".40" cy=".36" r=".78" fx=".36" fy=".30"><stop offset="0%" stop-color="#0E0F0E" stop-opacity="0"/><stop offset="64%" stop-color="#0E0F0E" stop-opacity="0"/><stop offset="82%" stop-color="#0E0F0E" stop-opacity=".45"/><stop offset="100%" stop-color="#0E0F0E" stop-opacity=".92"/></radialGradient>
 <radialGradient id="mgSpec" cx=".5" cy=".5" r=".5"><stop offset="0%" stop-color="#F3F2EE" stop-opacity=".55"/><stop offset="60%" stop-color="#F3F2EE" stop-opacity=".1"/><stop offset="100%" stop-color="#F3F2EE" stop-opacity="0"/></radialGradient>
 <linearGradient id="mgFace" x1="12" y1="27" x2="42" y2="27" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#8A4214"/><stop offset="100%" stop-color="#2A1A0E"/></linearGradient>
 </defs>
@@ -422,7 +422,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-19-n";
+const APPV="2026-12-19-o";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
