@@ -62,7 +62,7 @@ a{color:inherit}
 /* 2026-11-24: topp 3 utan guldrutor (ägarens önskemål) */
 .c.hc .al2{padding-left:14px}
 .m{flex:1;min-width:0}.m b{font-size:15px}.m>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar{height:4px;background:var(--trk)}.bar i{display:block;height:100%;background:var(--up)}
+.bar{height:4px;background:var(--trk)}.bar i{display:block;height:100%;background:var(--or)}
 .tag{color:var(--ac);font-size:10px;font-weight:700;letter-spacing:.5px;margin-left:6px}
 .d{display:none;padding:0 14px 14px;border-top:1px solid var(--bd)}.c.o .d{display:block}
 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
@@ -422,7 +422,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-19-z";
+const APPV="2026-12-20-a";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -1307,7 +1307,7 @@ function dcard(s,i,near){
   return`<div class="c${open.has("d:"+s.t)?" o":""}${i<=3&&!near?" t3":""}" data-t="d:${esc(s.t)}"><div class="r">
   <div class="l1"><span class="n">${i}</span><span class="tkr">${esc(s.d)}</span><span class="mc">${mkCode(s.t)}</span><span class="rt"><b>${f(s.px)}</b><i class="${cls(s.chg)}">${sg(s.chg,1)}</i></span><span class="chev">${IC.d}</span></div>
   <div class="l2"><span class="n"></span><span class="co">${coName(s)}</span><span class="mu" style="font-size:12px;white-space:nowrap">Rel.vol ${s.vx!=null?s.vx+"×":"–"}</span><span class="chev"></span></div>
-  <div class="l3"><span class="n"></span>${n5}<span class="sw sigw ${stCls}">${stTxt}</span>${repChip(s)}<span class="mb" style="margin-left:auto;display:flex;align-items:center;gap:8px;width:auto;background:none;height:auto;overflow:visible"><span class="mu" style="font-size:11px;white-space:nowrap">${s.dtq!=null?"Mått "+f(s.dtq,0):""}</span><span style="width:100px;height:4px;background:var(--trk);border-radius:2px;overflow:hidden;display:block"><i style="display:block;height:4px;background:var(--up);width:${Math.min(100,s.dtq!=null?s.dtq:(SC(s)||0))}%"></i></span></span><span class="chev"></span></div></div>
+  <div class="l3"><span class="n"></span>${n5}<span class="sw sigw ${stCls}">${stTxt}</span>${repChip(s)}<span class="mb" style="margin-left:auto;display:flex;align-items:center;gap:8px;width:auto;background:none;height:auto;overflow:visible"><span class="mu" style="font-size:11px;white-space:nowrap">${s.dtq!=null?"Mått "+f(s.dtq,0):""}</span><span style="width:100px;height:4px;background:var(--trk);border-radius:2px;overflow:hidden;display:block"><i style="display:block;height:4px;background:var(--or);width:${Math.min(100,s.dtq!=null?s.dtq:(SC(s)||0))}%"></i></span></span><span class="chev"></span></div></div>
   ${detail(s,s.m[0],"",{html:`<div class="al2">${flagChips(s)}${shortChip(s)}${newChip(s)}</div><h4>Daghandel</h4>${s.dtq!=null?`<div class="k" style="font-size:12px;margin-bottom:4px">${dtqTxt(s)}</div>`:""}<div class="k mu" style="font-size:12px">${m.flag} ${esc(m.n)} · PM-vol ${fmtV(s.pmv)} · rel.vol ${s.vx}× · ${s.dtn}/5 kriterier${x?` · struktur: ${STL[x.st.k]}`:""}</div>${need.length?`<div class="k mu" style="font-size:12px">Saknar: ${need.map(esc).join(", ")}</div>`:""}${wait.length?`<div class="k mu" style="font-size:12px">Ej bedömbart: ${wait.map(esc).join(", ")}</div>`:""}<div class="bar" style="margin:6px 0 0"><i style="width:${Math.min(100,s.dts||0)}%"></i></div>`})}</div>`
 }
 /* Daghandel 3.0 (DESIGN § 7): sidrubrik Daghandel · staplarnas tid och källa; flikarna Kandidater / Bredare / Utfall (logg);
@@ -3415,7 +3415,7 @@ function rcard(x,i,mode){const s=S[x.t],key="r:"+x.t,age=daysAgo(x.last),own=own
   return`<div class="c${open.has(key)?" o":""}" data-t="${esc(key)}"><div class="r">
   <div class="l1"><span class="n">${i+1}</span><span class="tkr">${esc(s.d)}</span><span class="mc">${mkCode(s.t)}</span><span class="rt"><b>${f(s.px)}</b><i class="${cls(s.chg)}">${sg(s.chg,1)}</i></span><span class="chev">${IC.d}</span></div>
   <div class="l2"><span class="n"></span><span class="co">${coName(s)}</span><span class="rt" style="font-size:12px;gap:8px">${mv}${age!=null?`<span class="mu">${age} d</span>`:""}</span><span class="chev"></span></div>
-  <div class="l3"><span class="n"></span>${sigWord(s)}<span class="sw" style="color:var(--ac);overflow:hidden;text-overflow:ellipsis">${p.slice(0,3).join(" · ")||"inga rörelser"}</span><span class="mb" title="Institutionellt stöd 0–100"><i style="width:${bar}%;background:${mode==="salj"?"var(--dn)":"var(--or)"}"></i></span><span class="chev"></span></div></div>
+  <div class="l3"><span class="n"></span>${sigWord(s)}<span class="sw" style="color:var(--ac);overflow:hidden;text-overflow:ellipsis">${p.slice(0,3).join(" · ")||"inga rörelser"}</span><span class="mb" title="Institutionellt stöd 0–100"><i style="width:${bar}%;background:var(--or)"></i></span><span class="chev"></span></div></div>
   <div class="d" style="padding-top:10px"><div class="mu" style="font-size:11px;margin-bottom:4px">${p.join(" · ")} · ${mode==="salj"?`Flöde <b>${f(x.fl-25,1)}</b> (25 = neutralt)`:`Stöd <b>${f(x.sc,0)}</b>/100 · bredd ${f(x.br,0)}/30 · flöde ${f(x.fl,0)}/50 · färska ${f(x.fr,0)}/20`}${x.prk?` · plats för en vecka sedan ${x.prk}`:""}${tags.length?" · "+tags.join(" · "):""}</div>${rDetail(Object.assign({},x,{hold:rInvestors().filter(m=>!m.stale&&(m.holdings||[]).some(h=>rCanon(h.t)===x.t)).map(m=>({inv:m.n,id:m.id,w:(m.holdings||[]).filter(h=>rCanon(h.t)===x.t).reduce((a,h)=>a+(h.w||0),0)}))}))}
   <div class="acts" style="margin-top:8px"><button class="btn sm ghost" data-act="gostock" data-t="${esc(x.t)}">Aktiekortet</button><button class="btn sm ghost" data-go="#/radar/t:${enc(x.t)}">Radar för aktien</button></div></div></div>`}
 const qLabel=p=>{if(!p)return"";const m=+p.slice(5,7),q=m<=3?1:m<=6?2:m<=9?3:4;return`Q${q} ${p.slice(0,4)}`};
