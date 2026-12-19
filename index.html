@@ -17,7 +17,7 @@ a{color:inherit}
 /* topbar */
 .top{display:flex;align-items:baseline;gap:10px;padding:16px 0 8px}
 .top .ttl{flex:1;font-weight:700;font-size:20px;letter-spacing:-.3px;-webkit-user-select:none;user-select:none}
-.brand b{color:var(--ac);font-weight:700}
+.brand b{color:var(--or);font-weight:700}
 .top .tm{font-size:12px;color:var(--mu);white-space:nowrap}
 .top .gear{color:var(--ac);display:flex;align-items:center;padding:6px;margin:-6px -6px -6px 0;cursor:pointer;align-self:center}.top .gear svg{width:20px;height:20px}
 .ptitle{display:flex;align-items:center;gap:8px;margin:2px 0 12px;min-height:30px}.ptitle .back{color:var(--ac);display:flex;align-items:center;padding:4px;margin-left:-6px;cursor:pointer}.ptitle .back svg{width:22px;height:22px}.ptitle .ttl{flex:1;min-width:0;font-size:17px;font-weight:600;letter-spacing:-.2px;color:var(--or);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ptitle .ttl .fg{display:none}
@@ -422,7 +422,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-19-x";
+const APPV="2026-12-19-y";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
