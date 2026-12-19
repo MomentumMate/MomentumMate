@@ -104,7 +104,7 @@ def use_cache_or_fallback(key, fallback, why=""):
     c = _CACHE.get(key)
     if c and c.get("t"):
         LISTS_META[key] = {"src": f"senast lyckade hämtning ({c['src']})", "ts": c["ts"], "n": len(c["t"]), "fb": True}
-        LIST_WARN[key] = f"live-källor misslyckades – använder lista från {c['ts']}. {why}"[:160]
+        LIST_WARN[key] = f"live-källor misslyckades – använder lista från {c['ts']}. {why}"[:600]
         return list(c["t"])
     LISTS_META[key] = {"src": "inbyggd reservlista", "ts": "okänd", "n": len(fallback), "fb": True}
     LIST_WARN[key] = f"live-källor misslyckades och ingen sparad lista finns – inbyggd reservlista. {why}"[:160]
@@ -208,6 +208,24 @@ def _wikitext_tickers(page, minimum):
     if len(best) >= minimum: return [t.replace(".", "-") for t in best]
     raise ValueError(f"wikitext gav {len(best)} tickers")
 
+def _qqq_csv(minimum):
+    """Reserv: Invesco QQQ:s innehavsfil (CSV) – fonden följer Nasdaq-100 exakt. Kolumnen "Holding Ticker"."""
+    import csv, io
+    url = "https://www.invesco.com/us/financial-products/etfs/holdings/main/holdings/0?audienceType=Investor&action=download&ticker=QQQ"
+    r = requests.get(url, headers=UA, timeout=30); r.raise_for_status()
+    rows = list(csv.reader(io.StringIO(r.text)))
+    hdr = next((i for i, row in enumerate(rows) if any("Holding Ticker" in c for c in row)), None)
+    if hdr is None: raise ValueError("ingen rubrik Holding Ticker")
+    col = next(i for i, c in enumerate(rows[hdr]) if "Holding Ticker" in c)
+    out = []
+    for row in rows[hdr + 1:]:
+        if len(row) <= col: continue
+        t = row[col].strip().replace(".", "-")
+        if re.fullmatch(r"[A-Z][A-Z0-9\-]{0,7}", t): out.append(t)
+    out = list(dict.fromkeys(out))
+    if len(out) >= minimum: return out
+    raise ValueError(f"QQQ-filen gav {len(out)} tickers")
+
 def _html_ticker_table(url, minimum, head=("Ticker", "Symbol")):
     """Reserv när pandas inte känner igen tabellen: läser första kolumnen ur den HTML-tabell vars rubrik börjar med Ticker/Symbol."""
     r = requests.get(url, headers=WIKI_UA if "wikipedia" in url else UA, timeout=25); r.raise_for_status()
@@ -223,10 +241,11 @@ def _html_ticker_table(url, minimum, head=("Ticker", "Symbol")):
     raise ValueError("ingen tabell med Ticker/Symbol-rubrik")
 
 def nasdaq100():
-    """Nasdaq-100 i turordning: Nasdaq API → Wikipedia (pandas) → Wikipedia (HTML-tabell) → slickcharts → stockanalysis → senast lyckade lista → inbyggd."""
+    """Nasdaq-100 i turordning: Nasdaq API → Invesco QQQ (CSV) → Wikipedia (pandas) → Wikipedia (HTML-tabell) → slickcharts → stockanalysis → senast lyckade lista → inbyggd."""
     api = nasdaq_api()
     if register_list("NASDAQ", api, "Nasdaq API"): print("  Nasdaq-100 hämtad från Nasdaq API"); return list(dict.fromkeys(api + NASDAQ_ALWAYS))
     sources = [
+        ("Invesco QQQ", lambda: _qqq_csv(80)),
         ("Wikipedia", lambda: _wiki("https://en.wikipedia.org/wiki/Nasdaq-100", ["ticker", "symbol"], [], 80)),
         ("Wikipedia (HTML)", lambda: _html_ticker_table("https://en.wikipedia.org/wiki/Nasdaq-100", 80)),
         ("Wikipedia (wikitext)", lambda: _wikitext_tickers("Nasdaq-100", 80)),
@@ -241,6 +260,7 @@ def nasdaq100():
             errs.append(f"{name}: {len(got)} tickers")
         except Exception as e:
             errs.append(f"{name}: {type(e).__name__} {str(e)[:90]}")
+    print("  Varning: Nasdaq-100 – alla live-källor föll: " + " | ".join(errs))
     got = use_cache_or_fallback("NASDAQ", NASDAQ_FALLBACK, "; ".join(errs)[:400])
     return list(dict.fromkeys(got + NASDAQ_ALWAYS))
 
