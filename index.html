@@ -49,7 +49,7 @@ a{color:inherit}
 .nt{display:inline-block;font-size:12px;font-weight:600;color:var(--tx);margin-right:8px}
 .nw{display:block;text-decoration:none;color:var(--tx);background:var(--mod);border:0;border-radius:12px;padding:12px 14px;margin-bottom:8px}
 .nh{font-weight:600;font-size:15px;line-height:1.3}
-.nc{display:block;text-decoration:none;color:var(--tx);padding:11px 14px;cursor:pointer}.nc .l1{display:flex;align-items:center;gap:10px;margin-bottom:5px}.nc .tkr{font-size:15px;font-weight:600}.nc .tm{margin-left:auto;font-size:12px;color:var(--mu)}.nc .chev{width:14px;height:14px;color:var(--ac)}.nc .chev svg{width:14px;height:14px;display:block}.nc .nh{font-size:14px;font-weight:500}.nc .ns1{color:var(--mu);font-size:12px;margin-top:4px}.nc.hl{box-shadow:inset 0 0 0 1px var(--or)}
+.nc{display:block;text-decoration:none;color:var(--tx);padding:11px 14px;cursor:pointer}.nc .l1{display:flex;align-items:center;gap:10px;margin-bottom:5px}.nc .tkr{font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--tx)}.nc .sigw{font-size:11px}.nc .tm{margin-left:auto;font-size:12px;color:var(--mu)}.nc .chev{width:14px;height:14px;color:var(--ac)}.nc .chev svg{width:14px;height:14px;display:block}.nc .nh{font-size:14px;font-weight:500}.nc .ns1{color:var(--mu);font-size:12px;margin-top:4px}.nc.hl{box-shadow:inset 0 0 0 1px var(--or)}
 .ns{color:var(--mu);font-size:13px;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .nm{color:var(--mu);font-size:11.5px;margin-top:6px}
 /* kort */
@@ -424,7 +424,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-19-c";
+const APPV="2026-12-19-d";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
