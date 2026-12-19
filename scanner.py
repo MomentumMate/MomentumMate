@@ -201,7 +201,7 @@ def _wikitext_tickers(page, minimum):
     txt = r.json()["parse"]["wikitext"]
     best = []
     for tbl in re.findall(r"\{\|.*?\|\}", txt, flags=re.S):
-        if not re.search(r"!\s*(Ticker|Symbol)", tbl, re.I): continue
+        if not re.search(r"^!.*?(Ticker|Symbol)", tbl, re.I | re.M): continue
         rows = re.findall(r"^\|\s*(?:\[\[[^\]|]*\|)?([A-Z][A-Z0-9.\-]{0,7})(?:\]\])?\s*(?:\|\||\n)", tbl, flags=re.M)
         rows = list(dict.fromkeys(rows))
         if len(rows) > len(best): best = rows
@@ -240,8 +240,8 @@ def nasdaq100():
             if register_list("NASDAQ", got, name): print(f"  Nasdaq-100 hämtad från {name} ({len(got)})"); return list(dict.fromkeys(got + NASDAQ_ALWAYS))
             errs.append(f"{name}: {len(got)} tickers")
         except Exception as e:
-            errs.append(f"{name}: {str(e)[:60]}")
-    got = use_cache_or_fallback("NASDAQ", NASDAQ_FALLBACK, "; ".join(errs)[:100])
+            errs.append(f"{name}: {type(e).__name__} {str(e)[:90]}")
+    got = use_cache_or_fallback("NASDAQ", NASDAQ_FALLBACK, "; ".join(errs)[:400])
     return list(dict.fromkeys(got + NASDAQ_ALWAYS))
 
 def dow30():    return _wiki("https://en.wikipedia.org/wiki/List_of_Dow_Jones_Industrial_Average_companies", ["symbol", "ticker"], DOW_FALLBACK, 25, key="DOW")
