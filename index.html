@@ -284,7 +284,7 @@ nav a{min-width:0}nav a svg{width:22px;height:22px}
 <radialGradient id="mgBody" cx=".30" cy=".24" r="1.05" fx=".24" fy=".16"><stop offset="0%" stop-color="#EE9050"/><stop offset="22%" stop-color="#C4601C"/><stop offset="50%" stop-color="#9A4A16"/><stop offset="74%" stop-color="#4A2A14"/><stop offset="100%" stop-color="#1A1410"/></radialGradient>
 <radialGradient id="mgShade" cx=".42" cy=".40" r=".74" fx=".36" fy=".32"><stop offset="0%" stop-color="#0E0F0E" stop-opacity="0"/><stop offset="50%" stop-color="#0E0F0E" stop-opacity="0"/><stop offset="74%" stop-color="#0E0F0E" stop-opacity=".40"/><stop offset="100%" stop-color="#0E0F0E" stop-opacity=".94"/></radialGradient>
 <radialGradient id="mgSpec" cx=".5" cy=".5" r=".5"><stop offset="0%" stop-color="#F3F2EE" stop-opacity=".55"/><stop offset="60%" stop-color="#F3F2EE" stop-opacity=".1"/><stop offset="100%" stop-color="#F3F2EE" stop-opacity="0"/></radialGradient>
-<linearGradient id="mgFace" x1="12" y1="27" x2="42" y2="27" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#8A4214"/><stop offset="100%" stop-color="#2A1A0E"/></linearGradient>
+<linearGradient id="mgFace" x1="12" y1="27" x2="42" y2="27" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2A1A0E"/><stop offset="100%" stop-color="#8A4214"/></linearGradient>
 </defs>
 <g><animateTransform id="mw" attributeName="transform" type="rotate" values="0 27 27;-16 27 27;16 27 27;-9 27 27;0 27 27" dur=".7s" begin="indefinite"/>
 <g><animateTransform attributeName="transform" type="translate" values="0 0;0 2.2;0 0" dur="2.2s" repeatCount="indefinite"/>
@@ -422,7 +422,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-19-r";
+const APPV="2026-12-19-s";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
