@@ -422,7 +422,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-20-c";
+const APPV="2026-12-20-d";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -770,7 +770,7 @@ function vHome(){
    Innehav / Förslag N / Risk / Logg. Allt här läser calc(), autoPlan-resultatet (p.plan) och loggen – ingen beräkning av rader. */
 const PFCOLS=`<span class="col hd">UTV</span><span class="col hd">%</span><span class="col hd">CAGR</span>`;
 function pfBlock(p,c,x,big){const col=(v,cl)=>`<span class="col ${cl||""}">${v}</span>`;
-  return`<div class="pfr" style="align-items:baseline;gap:6px"><span class="nm" style="font-size:${big?26:24}px;font-weight:700;letter-spacing:-.9px;color:var(--tx);text-transform:none;white-space:nowrap;overflow:visible;text-overflow:clip;flex:1 0 auto">${kr(x.v)} <span style="font-size:${big?13:12}px;font-weight:600;letter-spacing:0;color:var(--mu)">SEK</span></span>${PFCOLS}</div>
+  return`<div class="pfr" style="align-items:baseline;gap:6px"><span class="nm" style="font-size:${big?29:27}px;font-weight:700;letter-spacing:-1px;color:var(--tx);text-transform:none;white-space:nowrap;overflow:visible;text-overflow:clip;flex:1 0 auto">${kr(x.v)} <span style="font-size:${big?13:12}px;font-weight:600;letter-spacing:0;color:var(--mu)">SEK</span></span>${PFCOLS}</div>
   <div class="pfr"><span class="nm lab">Idag</span>${col((x.day>=0?"+":"−")+kr(Math.abs(x.day)),cls(x.day))}${col(sg(x.dayPct,1).replace("%"," %"),cls(x.dayPct))}${col("–","mu")}</div>
   <div class="pfr"><span class="nm lab">Start</span>${col((x.pnl>=0?"+":"−")+kr(Math.abs(x.pnl)),cls(x.pnl))}${col(sg(x.ret,1).replace("%"," %"),cls(x.ret))}${col(x.cagr==null?"–":sg(x.cagr,1).replace("%"," %"),x.cagr==null?"mu":cls(x.cagr))}</div>`}
 function vPortOverview(){
