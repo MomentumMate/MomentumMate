@@ -200,7 +200,7 @@ nav a.on{color:var(--or)}
 #intro{position:fixed;inset:0;z-index:100;background:var(--bg);transition:opacity .55s;overflow:hidden}
 #intro svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 18px rgba(243,242,238,.18))}
 #intro .word{position:absolute;right:26px;bottom:calc(36px + env(safe-area-inset-bottom,0px));font-size:26px;font-weight:700;letter-spacing:-.4px;opacity:0;transition:opacity .6s}
-#intro .word b{color:var(--ac)}#intro .word.on{opacity:1}
+#intro .word b{color:var(--or)}#intro .word.on{opacity:1}
 #intro.gone{opacity:0;pointer-events:none}
 .about{background:none;border:1px solid var(--bd);border-radius:8px;padding:9px 11px;margin:10px 0 4px}
 .about .fc{font-size:11.5px;line-height:1.35}.about .abt{font-size:13px;line-height:1.4;margin-top:4px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
@@ -256,12 +256,12 @@ nav a{min-width:0}nav a svg{width:22px;height:22px}
 </style></head><body>
 
 <div id="intro" aria-hidden="true"><svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
-<defs><linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="0" y1="844" x2="390" y2="0"><stop offset="0" stop-color="#5E5850"/><stop offset=".5" stop-color="#A89F8E"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs>
+<defs><linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="0" y1="844" x2="390" y2="0"><stop offset="0" stop-color="#5E5850"/><stop offset=".5" stop-color="#A89F8E"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="ig2" gradientUnits="userSpaceOnUse" x1="175" y1="196" x2="435" y2="196"><stop offset="0" stop-color="#7A3A12"/><stop offset=".55" stop-color="#C4601C"/><stop offset="1" stop-color="#EE9050"/></linearGradient></defs>
 <g><animateTransform attributeName="transform" type="translate" values="80 -80;0 0" dur=".9s" begin="0s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1"/><animate attributeName="opacity" values="0;1" dur=".6s" begin="0s" fill="freeze"/>
 <g><animateTransform attributeName="transform" type="translate" values="0 0;0 10;0 0" dur="1.8s" begin=".9s" repeatCount="indefinite"/>
 <g transform="rotate(18 305 150)">
 <path d="M174.9 104A138 138 0 0 1 435.1 104" fill="none" stroke="#A89F8E" stroke-opacity=".17" stroke-width="57" stroke-linecap="round"/>
-<path d="M435.1 196A138 138 0 0 1 174.9 196" fill="none" stroke="url(#ig)" stroke-width="57" stroke-linecap="round"/>
+<path d="M435.1 196A138 138 0 0 1 174.9 196" fill="none" stroke="url(#ig2)" stroke-width="57" stroke-linecap="round"/>
 <rect x="262.5" y="101.4" width="27" height="54" rx="13.5" fill="#F3F2EE"><animate attributeName="height" values="54;54;6;54" keyTimes="0;.72;.8;1" dur="2.4s" begin=".9s" repeatCount="indefinite"/><animate attributeName="y" values="101.4;101.4;125.4;101.4" keyTimes="0;.72;.8;1" dur="2.4s" begin=".9s" repeatCount="indefinite"/></rect>
 <rect x="320.5" y="101.4" width="27" height="54" rx="13.5" fill="#F3F2EE"><animate attributeName="height" values="54;54;6;54" keyTimes="0;.72;.8;1" dur="2.4s" begin=".9s" repeatCount="indefinite"/><animate attributeName="y" values="101.4;101.4;125.4;101.4" keyTimes="0;.72;.8;1" dur="2.4s" begin=".9s" repeatCount="indefinite"/></rect>
 </g></g></g>
@@ -422,7 +422,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-19-u";
+const APPV="2026-12-19-v";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
