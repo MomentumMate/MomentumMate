@@ -281,7 +281,7 @@ nav a{min-width:0}nav a svg{width:22px;height:22px}
 </nav>
 <div id="mb"><span class="x" data-act="mclose" aria-label="Stäng">×</span><div id="mbt"></div><span class="more" id="mbm" data-act="mgo">Visa ›</span></div>
 <button id="mate" data-act="mopen" aria-label="Mate – din assistent"><svg width="44" height="44" viewBox="0 0 54 54"><defs>
-<radialGradient id="mgBody" cx=".30" cy=".24" r=".95" fx=".26" fy=".18"><stop offset="0%" stop-color="#E88A4A"/><stop offset="14%" stop-color="#C4601C"/><stop offset="36%" stop-color="#8A4214"/><stop offset="62%" stop-color="#4A2A14"/><stop offset="100%" stop-color="#1A1410"/></radialGradient>
+<radialGradient id="mgBody" cx=".30" cy=".24" r="1.05" fx=".24" fy=".16"><stop offset="0%" stop-color="#EE9050"/><stop offset="22%" stop-color="#C4601C"/><stop offset="50%" stop-color="#9A4A16"/><stop offset="74%" stop-color="#4A2A14"/><stop offset="100%" stop-color="#1A1410"/></radialGradient>
 <radialGradient id="mgRim" cx=".30" cy=".24" r=".78"><stop offset="0%" stop-color="#C4601C" stop-opacity="0"/><stop offset="70%" stop-color="#C4601C" stop-opacity="0"/><stop offset="100%" stop-color="#C4601C" stop-opacity=".35"/></radialGradient>
 <linearGradient id="mgRimMask" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="45%" stop-color="#fff"/><stop offset="80%" stop-color="#000"/></linearGradient>
 <mask id="mgM"><rect width="54" height="54" fill="url(#mgRimMask)"/></mask>
@@ -293,7 +293,7 @@ nav a{min-width:0}nav a svg{width:22px;height:22px}
 <g><animateTransform attributeName="transform" type="translate" values="0 0;0 2.2;0 0" dur="2.2s" repeatCount="indefinite"/>
 <circle cx="27" cy="27" r="26.5" fill="url(#mgBody)"/>
 <circle cx="27" cy="27" r="26.5" fill="url(#mgRim)" mask="url(#mgM)"/>
-<ellipse cx="16.5" cy="13" rx="7" ry="4.2" transform="rotate(-38 16.5 13)" fill="url(#mgSpec)"/>
+<ellipse cx="17" cy="13.5" rx="8.5" ry="5" transform="rotate(-40 17 13.5)" fill="url(#mgSpec)"/>
 <g transform="rotate(18 27 27)"><path d="M41.1 32.1A15 15 0 0 1 12.9 32.1" fill="none" stroke="#0E0F0E" stroke-opacity=".35" stroke-width="8.5" stroke-linecap="round" filter="url(#mgGlow)"/>
 <path d="M41.1 32.1A15 15 0 0 1 12.9 32.1" fill="none" stroke="url(#mgFace)" stroke-width="6.5" stroke-linecap="round"/>
 <rect x="20.5" y="17" width="4" height="8.5" rx="2" fill="#0E0F0E"><animate attributeName="height" values="8.5;8.5;1;8.5" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="17;17;20.7;17" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/></rect>
@@ -426,7 +426,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-19-k";
+const APPV="2026-12-19-l";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
