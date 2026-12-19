@@ -264,7 +264,7 @@ MSCI World i SEK (ETF:en URTH × USD/SEK), serier i `data.json` (`idx`). Modellp
 | Målantal | `n` fast per körning | Räknas ur kapitalet (§ 4) vid varje förslag; låst `targetN` per portfölj borttaget 2026-12-16 |
 | Lika Clenow-värde | Kolumnordning (alfabetisk ticker) | Alfabetisk ticker, A först – samma sedan 2026-11-11 |
 | Felkurser | Lagar dagen (`repair_glitches`), kastar bara om felet består | Lagar dagen (`repair_closes`) – samma regel sedan 2026-11-05 |
-| Avnotering | Säljs till sista kända kurs | Varning (§ 16) |
+| Avnotering | Säljs till sista kända kurs | Varning (§ 16); demoportföljen säljer själv till sista kända kurs – samma sedan 2026-12-19 |
 | Dagens kurs efter stängning | Dagsstängning | Dagsstängning (tidigare efterhandelns sista stapel) – samma sedan 2026-11-23 |
 | Aktie utan ny kurs | Saknar kurs → kan inte köpas | Poäng 0 efter 7 dagar utan ny stängning – samma sedan 2026-11-23 |
 | Avknoppning/split | Yahoo `auto_adjust`; EODHD justerad stängning | Samma datakällor – ska verifieras |
