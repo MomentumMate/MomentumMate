@@ -118,7 +118,7 @@ def save_cache():
 def _wiki(url, cols, fallback, minimum, key=None):
     """Hämtar tickers från en Wikipedia-tabell. Letar i alla tabeller efter en kolumn vars namn innehåller något i `cols`."""
     try:
-        r = requests.get(url, headers=UA, timeout=20); r.raise_for_status()
+        r = requests.get(url, headers=WIKI_UA if "wikipedia" in url else UA, timeout=20); r.raise_for_status()
         best, seen = [], []
         cands = []                                          # alla tabeller som ser ut som tickerlistor
         for t in pd.read_html(io.StringIO(r.text), flavor="lxml"):
@@ -193,9 +193,24 @@ def nasdaq_api():
             print(f"Varning: Nasdaq API misslyckades (försök {i+1}):", str(e)[:120])
     return []
 
+WIKI_UA = {"User-Agent": "MomentumMate/3.0 (https://github.com/MomentumMate/MomentumMate; aktiescanner) python-requests"}   # Wikipedia vill ha en beskrivande User-Agent
+
+def _wikitext_tickers(page, minimum):
+    """Reserv: läser wikitexten via Wikipedias API och plockar första kolumnen ur tabellrader ("| ADBE || [[Adobe Inc.]] …")."""
+    r = requests.get("https://en.wikipedia.org/w/api.php", params={"action": "parse", "page": page, "prop": "wikitext", "format": "json", "formatversion": 2}, headers=WIKI_UA, timeout=25); r.raise_for_status()
+    txt = r.json()["parse"]["wikitext"]
+    best = []
+    for tbl in re.findall(r"\{\|.*?\|\}", txt, flags=re.S):
+        if not re.search(r"!\s*(Ticker|Symbol)", tbl, re.I): continue
+        rows = re.findall(r"^\|\s*(?:\[\[[^\]|]*\|)?([A-Z][A-Z0-9.\-]{0,7})(?:\]\])?\s*(?:\|\||\n)", tbl, flags=re.M)
+        rows = list(dict.fromkeys(rows))
+        if len(rows) > len(best): best = rows
+    if len(best) >= minimum: return [t.replace(".", "-") for t in best]
+    raise ValueError(f"wikitext gav {len(best)} tickers")
+
 def _html_ticker_table(url, minimum, head=("Ticker", "Symbol")):
     """Reserv när pandas inte känner igen tabellen: läser första kolumnen ur den HTML-tabell vars rubrik börjar med Ticker/Symbol."""
-    r = requests.get(url, headers=UA, timeout=25); r.raise_for_status()
+    r = requests.get(url, headers=WIKI_UA if "wikipedia" in url else UA, timeout=25); r.raise_for_status()
     pat = "|".join(head)
     for tbl in re.findall(r"<table.*?</table>", r.text, flags=re.S):
         if not re.search(rf"<th[^>]*>\s*(?:<a[^>]*>)?\s*({pat})\b", tbl, re.I): continue
@@ -214,6 +229,7 @@ def nasdaq100():
     sources = [
         ("Wikipedia", lambda: _wiki("https://en.wikipedia.org/wiki/Nasdaq-100", ["ticker", "symbol"], [], 80)),
         ("Wikipedia (HTML)", lambda: _html_ticker_table("https://en.wikipedia.org/wiki/Nasdaq-100", 80)),
+        ("Wikipedia (wikitext)", lambda: _wikitext_tickers("Nasdaq-100", 80)),
         ("slickcharts", lambda: _html_ticker_table("https://www.slickcharts.com/nasdaq100", 80)),
         ("stockanalysis", lambda: _html_ticker_table("https://stockanalysis.com/list/nasdaq-100-stocks/", 80)),
     ]

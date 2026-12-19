@@ -425,7 +425,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-19-h";
+const APPV="2026-12-19-i";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -3417,7 +3417,7 @@ function rcard(x,i,mode){const s=S[x.t],key="r:"+x.t,age=daysAgo(x.last),own=own
   return`<div class="c${open.has(key)?" o":""}" data-t="${esc(key)}"><div class="r">
   <div class="l1"><span class="n">${i+1}</span><span class="tkr">${esc(s.d)}</span><span class="mc">${mkCode(s.t)}</span><span class="rt"><b>${f(s.px)}</b><i class="${cls(s.chg)}">${sg(s.chg,1)}</i></span><span class="chev">${IC.d}</span></div>
   <div class="l2"><span class="n"></span><span class="co">${coName(s)}</span><span class="rt" style="font-size:12px;gap:8px">${mv}${age!=null?`<span class="mu">${age} d</span>`:""}</span><span class="chev"></span></div>
-  <div class="l3"><span class="n"></span>${sigWord(s)}<span class="sw" style="color:var(--ac);overflow:hidden;text-overflow:ellipsis">${p.slice(0,3).join(" · ")||"inga rörelser"}</span><span class="mb"><i style="width:${bar}%;background:${mode==="salj"?"var(--dn)":"var(--up)"}"></i></span><span class="chev"></span></div></div>
+  <div class="l3"><span class="n"></span>${sigWord(s)}<span class="sw" style="color:var(--ac);overflow:hidden;text-overflow:ellipsis">${p.slice(0,3).join(" · ")||"inga rörelser"}</span><span class="mb" title="Institutionellt stöd 0–100"><i style="width:${bar}%;background:${mode==="salj"?"var(--dn)":"var(--ac)"}"></i></span><span class="chev"></span></div></div>
   <div class="d" style="padding-top:10px"><div class="mu" style="font-size:11px;margin-bottom:4px">${p.join(" · ")} · ${mode==="salj"?`Flöde <b>${f(x.fl-25,1)}</b> (25 = neutralt)`:`Stöd <b>${f(x.sc,0)}</b>/100 · bredd ${f(x.br,0)}/30 · flöde ${f(x.fl,0)}/50 · färska ${f(x.fr,0)}/20`}${x.prk?` · plats för en vecka sedan ${x.prk}`:""}${tags.length?" · "+tags.join(" · "):""}</div>${rDetail(Object.assign({},x,{hold:rInvestors().filter(m=>!m.stale&&(m.holdings||[]).some(h=>rCanon(h.t)===x.t)).map(m=>({inv:m.n,id:m.id,w:(m.holdings||[]).filter(h=>rCanon(h.t)===x.t).reduce((a,h)=>a+(h.w||0),0)}))}))}
   <div class="acts" style="margin-top:8px"><button class="btn sm ghost" data-act="gostock" data-t="${esc(x.t)}">Aktiekortet</button><button class="btn sm ghost" data-go="#/radar/t:${enc(x.t)}">Radar för aktien</button></div></div></div>`}
 const qLabel=p=>{if(!p)return"";const m=+p.slice(5,7),q=m<=3?1:m<=6?2:m<=9?3:4;return`Q${q} ${p.slice(0,4)}`};
