@@ -236,7 +236,7 @@ details.nwd summary::-webkit-details-marker{display:none}details.nwd summary:aft
 .fl em{font-style:normal;font-weight:700;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-size:11px;flex:none}
 .fl em.B{color:var(--up);border:1px solid var(--bd)}.fl em.S{color:var(--dn);border:1px solid var(--bd)}
 /* mate */
-#mate{position:fixed;right:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:transparent;border:0;z-index:30;display:block;cursor:pointer;padding:0;overflow:visible;filter:drop-shadow(0 5px 14px rgba(0,0,0,.6))}
+#mate{position:fixed;right:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:transparent;border:0;z-index:30;display:block;cursor:pointer;padding:0;overflow:visible;filter:drop-shadow(0 6px 14px rgba(0,0,0,.7)) drop-shadow(0 0 1px rgba(168,159,142,.35))}
 #mate svg{display:block;width:100%;height:100%;overflow:visible}
 #mb{position:fixed;right:12px;bottom:calc(144px + env(safe-area-inset-bottom,0px));max-width:min(310px,calc(100vw - 24px));background:var(--raised);border:0;border-radius:12px 12px 4px 12px;padding:11px 13px;font-size:13px;line-height:1.38;z-index:30;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 8px 30px rgba(0,0,0,.7);opacity:0;transform:translateY(10px) scale(.96);transition:.25s;pointer-events:none}
 #mb.on{opacity:1;transform:none;pointer-events:auto}
@@ -278,14 +278,22 @@ nav a{min-width:0}nav a svg{width:22px;height:22px}
  <a data-go="#/search" data-n="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Sök</a>
 </nav>
 <div id="mb"><span class="x" data-act="mclose" aria-label="Stäng">×</span><div id="mbt"></div><span class="more" id="mbm" data-act="mgo">Visa ›</span></div>
-<button id="mate" data-act="mopen" aria-label="Mate – din assistent"><svg width="44" height="44" viewBox="0 0 54 54"><defs><radialGradient id="mgGold" cx=".38" cy=".32" r=".65" fx=".35" fy=".28"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="22%" stop-color="#EDE9E1"/><stop offset="48%" stop-color="#C9C1B2"/><stop offset="72%" stop-color="#A89F8E"/><stop offset="90%" stop-color="#7E7668"/><stop offset="100%" stop-color="#5E5850"/></radialGradient><radialGradient id="mgEdge" cx=".5" cy=".5" r=".5"><stop offset="0%" stop-color="#0E0F0E" stop-opacity="0"/><stop offset="86%" stop-color="#0E0F0E" stop-opacity="0"/><stop offset="95%" stop-color="#0E0F0E" stop-opacity=".2"/><stop offset="100%" stop-color="#0E0F0E" stop-opacity=".45"/></radialGradient></defs>
+<button id="mate" data-act="mopen" aria-label="Mate – din assistent"><svg width="44" height="44" viewBox="0 0 54 54"><defs>
+<radialGradient id="mgBody" cx=".36" cy=".30" r=".78" fx=".30" fy=".22"><stop offset="0%" stop-color="#A89F8E"/><stop offset="14%" stop-color="#6B6456"/><stop offset="36%" stop-color="#332F29"/><stop offset="65%" stop-color="#171716"/><stop offset="100%" stop-color="#0E0F0E"/></radialGradient>
+<radialGradient id="mgRim" cx=".5" cy=".5" r=".5"><stop offset="0%" stop-color="#A89F8E" stop-opacity="0"/><stop offset="80%" stop-color="#A89F8E" stop-opacity="0"/><stop offset="93%" stop-color="#A89F8E" stop-opacity=".28"/><stop offset="100%" stop-color="#C9C1B2" stop-opacity=".7"/></radialGradient>
+<radialGradient id="mgSpec" cx=".5" cy=".5" r=".5"><stop offset="0%" stop-color="#F3F2EE" stop-opacity=".55"/><stop offset="60%" stop-color="#F3F2EE" stop-opacity=".12"/><stop offset="100%" stop-color="#F3F2EE" stop-opacity="0"/></radialGradient>
+<linearGradient id="mgRimDir" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#A89F8E" stop-opacity="0"/><stop offset="55%" stop-color="#A89F8E" stop-opacity="0"/><stop offset="100%" stop-color="#A89F8E" stop-opacity="1"/></linearGradient>
+<mask id="mgRimMask"><rect width="54" height="54" fill="url(#mgRimDir)"/></mask></defs>
 <g><animateTransform id="mw" attributeName="transform" type="rotate" values="0 27 27;-16 27 27;16 27 27;-9 27 27;0 27 27" dur=".7s" begin="indefinite"/>
 <g><animateTransform attributeName="transform" type="translate" values="0 0;0 2.2;0 0" dur="2.2s" repeatCount="indefinite"/>
-<circle cx="27" cy="27" r="26.5" fill="url(#mgGold)"/><circle cx="27" cy="27" r="26.5" fill="url(#mgEdge)"/>
-<g transform="rotate(18 27 27)"><path d="M12.9 21.9A15 15 0 0 1 41.1 21.9" fill="none" stroke="#2A2C2A" stroke-opacity=".18" stroke-width="7" stroke-linecap="round"/>
-<path d="M41.1 32.1A15 15 0 0 1 12.9 32.1" fill="none" stroke="#2A2C2A" stroke-width="7" stroke-linecap="round"/>
-<rect x="20.5" y="17" width="4" height="8.5" rx="2" fill="#2A2C2A"><animate attributeName="height" values="8.5;8.5;1;8.5" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="17;17;20.7;17" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/></rect>
-<rect x="29.5" y="17" width="4" height="8.5" rx="2" fill="#2A2C2A"><animate attributeName="height" values="8.5;8.5;1;8.5" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="17;17;20.7;17" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/></rect></g></g></g></svg></button>
+<circle cx="27" cy="27" r="26.5" fill="url(#mgBody)"/>
+<circle cx="27" cy="27" r="26.5" fill="url(#mgRim)" mask="url(#mgRimMask)"/>
+<circle cx="27" cy="27" r="26" fill="none" stroke="#A89F8E" stroke-opacity=".35" stroke-width=".8"/>
+<ellipse cx="18.5" cy="14.5" rx="7.5" ry="4.6" transform="rotate(-32 18.5 14.5)" fill="url(#mgSpec)"/>
+<g transform="rotate(18 27 27)"><path d="M12.9 21.9A15 15 0 0 1 41.1 21.9" fill="none" stroke="#EDE9E1" stroke-opacity=".14" stroke-width="7" stroke-linecap="round"/>
+<path d="M41.1 32.1A15 15 0 0 1 12.9 32.1" fill="none" stroke="#EDE9E1" stroke-width="7" stroke-linecap="round"/>
+<rect x="20.5" y="17" width="4" height="8.5" rx="2" fill="#EDE9E1"><animate attributeName="height" values="8.5;8.5;1;8.5" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="17;17;20.7;17" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/></rect>
+<rect x="29.5" y="17" width="4" height="8.5" rx="2" fill="#EDE9E1"><animate attributeName="height" values="8.5;8.5;1;8.5" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="17;17;20.7;17" keyTimes="0;.86;.93;1" dur="3s" repeatCount="indefinite"/></rect></g></g></g></svg></button>
 <div id="sh"><div class="bk"></div><div class="pn"><div class="gr"></div><div id="shb"></div></div></div>
 <div id="toast"></div>
 <script>
@@ -414,7 +422,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-16-i";
+const APPV="2026-12-19-a";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
