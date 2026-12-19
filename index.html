@@ -167,7 +167,7 @@ textarea{min-height:110px;font-size:12px}
 .wrow{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--or);margin:-2px 2px 12px;cursor:pointer}.wrow b{font-weight:600}.wrow span{color:var(--ac)}.wrow svg{width:12px;height:12px;color:var(--ac)}
 .or{color:var(--or)}.b{font-weight:600}.mh h2.or{color:var(--or)}.mh h2.dn{color:var(--dn)}
 .pfrows{display:flex;flex-direction:column;gap:1px;margin-top:6px}.pfr{display:flex;align-items:baseline;gap:6px;font-size:14px;line-height:1.25;cursor:pointer}.pfr .nm{flex:1;min-width:0;font-size:11px;font-weight:600;letter-spacing:1px;color:var(--or);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfr .col{width:50px;flex:none;text-align:right;font-size:12px;font-weight:600;white-space:nowrap}.pfr.hd .col{font-size:10px;letter-spacing:1px;color:var(--mu)}.pfr .col.mu{color:var(--mu)}
-.tk{height:132px;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}.tk .in{will-change:transform}
+.ntk{height:132px;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}.ntk .in{will-change:transform}
 .tl{display:flex;align-items:flex-start;gap:10px;padding:6px 0;font-size:13px;line-height:1.35;color:var(--mu);cursor:pointer;border-bottom:1px solid var(--bd)}.tl .tx{flex:1;min-width:0}.tl .tkr{color:var(--tx);font-weight:600}.tl .age{flex:none;font-size:11px;color:var(--mu);padding-top:1px}
 .hrows{display:flex;flex-direction:column;gap:8px}.hrow{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer;min-width:0}.hrow .n{width:16px;min-width:16px}.hrow .tkr{font-weight:600;white-space:nowrap}.hrow .co{flex:1;min-width:0;color:var(--mu);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hrow .mb{width:100px;height:4px;background:var(--trk);border-radius:2px;overflow:hidden;flex:none}.hrow .mb i{display:block;height:4px;background:var(--or)}.hrow .tg{color:var(--ac);font-weight:600;letter-spacing:.5px;font-size:11px;white-space:nowrap}.hrow .age{color:var(--mu);font-size:12px;white-space:nowrap}.hrow.nw2{align-items:flex-start}.hrow.nw2 .age{line-height:20px}
 /* Portfölj 3.0 */
@@ -422,7 +422,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-20-d";
+const APPV="2026-12-20-e";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -753,7 +753,7 @@ function homeNewsHTML(){
   /* Hem · NYHETER: rullande fält som i 2.0 (åtta nyheter, dubblerade för sömlös rullning), ticker i vitt, rubrik i grått, klockslag till höger. Tryck öppnar nyheten. */
   const items=feed("home").slice(0,40);
   const row=n=>`<div class="tl" data-go="#/news/${nid(n)}"><span class="tx">${n.t&&S[n.t]?`<b class="tkr">${esc(S[n.t].d)}</b> `:""}${esc(n.h)}</span><span class="age">${newsWhen(n.ts)}</span></div>`;
-  return`<div class="mod" data-go="#/news">${MH("NYHETER",true)}${items.length?`<div class="tk"><div class="in" id="tkin">${(items.length>2?[0,1]:[0]).map(()=>items.map(row).join("")).join("")}</div></div>`:`<div class="mu" style="font-size:12px">Inga nyheter om innehaven senaste dygnet.${D.newsAt?" Senast hämtat "+hhmm(D.newsAt)+".":""}</div>`}</div>`}
+  return`<div class="mod" data-go="#/news">${MH("NYHETER",true)}${items.length?`<div class="ntk"><div class="in" id="tkin">${(items.length>2?[0,1]:[0]).map(()=>items.map(row).join("")).join("")}</div></div>`:`<div class="mu" style="font-size:12px">Inga nyheter om innehaven senaste dygnet.${D.newsAt?" Senast hämtat "+hhmm(D.newsAt)+".":""}</div>`}</div>`}
 let tkRaf=null;function stopTicker(){if(tkRaf)cancelAnimationFrame(tkRaf);tkRaf=null}
 function startTicker(){stopTicker();const el=$("#tkin");if(!el)return;const h=el.scrollHeight/2;if(h<20||el.children.length<6)return;let y=0,last=0;const step=ts=>{if(last)y+=(ts-last)*0.018;last=ts;if(y>=h)y-=h;el.style.transform=`translateY(${-y}px)`;tkRaf=requestAnimationFrame(step)};tkRaf=requestAnimationFrame(step)}
 
@@ -2391,10 +2391,10 @@ function chartView(t,rng){
   drawCV();
 }
 /* Ritar handelsgrafen som SVG-sträng. Används både av helsidesvyn och inline i varje aktiekort. */
-function cvSvg(s,h,rng,lay,R,Wopt){
+function cvSvg(s,h,rng,lay,R,Wopt,Hopt){
   const r=histSlice(h,s,rng);if(!r)return null;
   lay=lay||CV.lay;
-  const n=r.p.length,W=Wopt||360,Hp=270,Hv=lay.vol?46:0,pt=12,pb=22,H=Hp+Hv+pb;
+  const n=r.p.length,W=Wopt||360,Hv=lay.vol?46:0,pt=12,pb=22,Hp=Hopt?Math.max(120,Hopt-Hv-pb):270,H=Hp+Hv+pb;
   // OHLC för samma fönster, om den finns (bara för dagsintervall)
   const full=h&&h["2y"]&&h.o&&h.o.length===h["2y"].p.length;
   const daily=["1m","3m","6m","1y","2y"].includes(rng)&&full;
@@ -2480,8 +2480,10 @@ function chgLabel(s,h,r,rng,n){const a=r.p[0],b=r.p[n-1],intra=rng==="1d"||rng==
 function nearestI(X,n,x){let b=0,bd=1e9;for(let i=0;i<n;i++){const d=Math.abs(X(i)-x);if(d<bd){bd=d;b=i}}return b}
 async function drawCV(){
   const t=CV.t,s=S[t];let h=await loadHist(t);if(CV.rng==="1d"||CV.rng==="1w")h=await mergeIntra(t,h);if(CV.t!==t||!$("#cvbody"))return;
-  const el=$("#cvbody"),Hs=270+(CV.lay.vol?46:0)+22;CV.W=Math.max(360,Math.min(1000,Math.round(Hs*el.offsetWidth/Math.max(120,el.offsetHeight-30))));
-  const out=cvSvg(s,h,CV.rng,CV.lay,null,CV.W);
+  // 2026-12-19: ritytan följer skärmens proportioner – bredden låses (360–1000 enheter) och höjden räknas ur elementets form,
+  // så att grafen fyller hela ytan i stället för att brevlådas (fast 270 px hög rityta gav en liten ruta mitt i skärmen i liggande läge).
+  const el=$("#cvbody"),bw=Math.max(200,el.offsetWidth),bh=Math.max(120,el.offsetHeight-30);CV.W=Math.max(360,Math.min(1000,Math.round(bw)));CV.H=Math.round(CV.W*bh/bw);
+  const out=cvSvg(s,h,CV.rng,CV.lay,null,CV.W,CV.H);
   if(!out){$("#cvbody").innerHTML='<div class="empty">Ingen kurshistorik för det här intervallet än.</div>';return}
   const{r,n,X,Y,O,HI,LO,candle,tp,daily}=out;
   $("#cvbody").innerHTML=out.svg.replace("<svg ",'<svg id="cvsvg" ');
