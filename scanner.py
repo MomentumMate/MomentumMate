@@ -183,17 +183,49 @@ def sp500():    return _idx("SP500", lambda: _wiki("https://en.wikipedia.org/wik
 NASDAQ_ALWAYS = ["SPCX", "NBIS", "CRWV", "ALAB", "RKLB", "TER"]   # bekräftade medlemmar 2026 (SPCX: snabbinträde efter börsnoteringen 12 juni; övriga: Nasdaq-100 omviktning 22 juni)
 
 def nasdaq_api():
-    """Nasdaq-100 direkt från Nasdaqs egen lista (reserv om Wikipedia inte går att läsa)."""
-    try:
-        r = requests.get("https://api.nasdaq.com/api/quote/list-type/nasdaq100", headers=dict(UA, Accept="application/json"), timeout=20); r.raise_for_status()
-        return [x["symbol"].replace(".", "-") for x in r.json()["data"]["data"]["rows"] if x.get("symbol")]
-    except Exception as e:
-        print("Varning: Nasdaq API misslyckades:", e); return []
+    """Nasdaq-100 direkt från Nasdaqs egen lista. Två försök med längre tidsgräns – API:et är ofta långsamt från GitHubs löpare."""
+    hdr = dict(UA, Accept="application/json", **{"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"})
+    for i in range(2):
+        try:
+            r = requests.get("https://api.nasdaq.com/api/quote/list-type/nasdaq100", headers=hdr, timeout=45); r.raise_for_status()
+            return [x["symbol"].replace(".", "-") for x in r.json()["data"]["data"]["rows"] if x.get("symbol")]
+        except Exception as e:
+            print(f"Varning: Nasdaq API misslyckades (försök {i+1}):", str(e)[:120])
+    return []
+
+def _html_ticker_table(url, minimum, head=("Ticker", "Symbol")):
+    """Reserv när pandas inte känner igen tabellen: läser första kolumnen ur den HTML-tabell vars rubrik börjar med Ticker/Symbol."""
+    r = requests.get(url, headers=UA, timeout=25); r.raise_for_status()
+    pat = "|".join(head)
+    for tbl in re.findall(r"<table.*?</table>", r.text, flags=re.S):
+        if not re.search(rf"<th[^>]*>\s*(?:<a[^>]*>)?\s*({pat})\b", tbl, re.I): continue
+        out = []
+        for row in re.findall(r"<tr.*?</tr>", tbl, flags=re.S):
+            m = re.search(r"<td[^>]*>\s*(?:<a[^>]*>)?\s*([A-Z][A-Z0-9.\-]{0,7})\s*(?:</a>)?\s*</td>", row)
+            if m: out.append(m.group(1).replace(".", "-"))
+        out = list(dict.fromkeys(out))
+        if len(out) >= minimum: return out
+    raise ValueError("ingen tabell med Ticker/Symbol-rubrik")
 
 def nasdaq100():
+    """Nasdaq-100 i turordning: Nasdaq API → Wikipedia (pandas) → Wikipedia (HTML-tabell) → slickcharts → stockanalysis → senast lyckade lista → inbyggd."""
     api = nasdaq_api()
-    if register_list("NASDAQ", api, "Nasdaq API"): got = api; print("  Nasdaq-100 hämtad från Nasdaq API")
-    else: got = _wiki("https://en.wikipedia.org/wiki/Nasdaq-100", ["ticker", "symbol"], NASDAQ_FALLBACK, 80, key="NASDAQ")
+    if register_list("NASDAQ", api, "Nasdaq API"): print("  Nasdaq-100 hämtad från Nasdaq API"); return list(dict.fromkeys(api + NASDAQ_ALWAYS))
+    sources = [
+        ("Wikipedia", lambda: _wiki("https://en.wikipedia.org/wiki/Nasdaq-100", ["ticker", "symbol"], [], 80)),
+        ("Wikipedia (HTML)", lambda: _html_ticker_table("https://en.wikipedia.org/wiki/Nasdaq-100", 80)),
+        ("slickcharts", lambda: _html_ticker_table("https://www.slickcharts.com/nasdaq100", 80)),
+        ("stockanalysis", lambda: _html_ticker_table("https://stockanalysis.com/list/nasdaq-100-stocks/", 80)),
+    ]
+    errs = []
+    for name, fn in sources:
+        try:
+            got = fn()
+            if register_list("NASDAQ", got, name): print(f"  Nasdaq-100 hämtad från {name} ({len(got)})"); return list(dict.fromkeys(got + NASDAQ_ALWAYS))
+            errs.append(f"{name}: {len(got)} tickers")
+        except Exception as e:
+            errs.append(f"{name}: {str(e)[:60]}")
+    got = use_cache_or_fallback("NASDAQ", NASDAQ_FALLBACK, "; ".join(errs)[:100])
     return list(dict.fromkeys(got + NASDAQ_ALWAYS))
 
 def dow30():    return _wiki("https://en.wikipedia.org/wiki/List_of_Dow_Jones_Industrial_Average_companies", ["symbol", "ticker"], DOW_FALLBACK, 25, key="DOW")
