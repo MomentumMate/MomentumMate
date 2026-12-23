@@ -1,31 +1,38 @@
 {
-"updated": "2026-12-22T07:14:16Z",
+"updated": "2026-12-23T10:46:26Z",
 "status": "warn",
 "red": [],
 "markets": {
 "Norden": {
 "antal": 201,
-"senaste": "2026-12-21",
+"senaste": "2026-12-22",
 "tysta": 0,
 "flaggade": 0
 },
 "USA": {
 "antal": 1597,
-"senaste": "2026-12-21",
-"tysta": 8,
-"flaggade": 11
+"senaste": "2026-12-22",
+"tysta": 6,
+"flaggade": 9
 },
 "Europa": {
 "antal": 497,
-"senaste": "2026-12-21",
+"senaste": "2026-12-22",
 "tysta": 2,
-"flaggade": 4
+"flaggade": 3
 }
 },
 "n": 2295,
-"silent": 10,
-"flagged": 15,
-"gone": [],
+"silent": 8,
+"flagged": 12,
+"gone": [
+"ABR",
+"ARE",
+"INDV",
+"LXP",
+"MOS",
+"RAMP"
+],
 "own_flagged": [],
 "issues": {
 "1COV.DE": [
@@ -37,26 +44,17 @@
 "HZO": [
 "tyst sedan 2026-11-30"
 ],
-"INDV": [
-"tyst sedan 2026-11-02"
-],
-"IP.MI": [
-"ingen kursdata (tom serie)"
+"IRDM": [
+"tyst sedan 2026-12-17"
 ],
 "ITGR": [
 "tyst sedan 2026-11-16"
-],
-"LXP": [
-"tyst sedan 2026-10-30"
 ],
 "OGN": [
 "tyst sedan 2026-12-10"
 ],
 "PCRX": [
 "tyst sedan 2026-11-16"
-],
-"RAMP": [
-"tyst sedan 2026-10-30"
 ],
 "REC.MI": [
 "tyst sedan 2026-11-24"
@@ -80,20 +78,20 @@
 "Norden": {
 "har": 201,
 "antal": 203,
-"kalla": "2026-12-21",
-"skanning": "2026-12-21T22:29Z"
+"kalla": "2026-12-22",
+"skanning": "2026-12-23T01:49Z"
 },
 "USA": {
-"har": 1588,
+"har": 1591,
 "antal": 1600,
-"kalla": "2026-12-21",
-"skanning": "2026-12-21T22:29Z"
+"kalla": "2026-12-22",
+"skanning": "2026-12-23T01:49Z"
 },
 "Europa": {
-"har": 493,
-"antal": 496,
-"kalla": "2026-12-21",
-"skanning": "2026-12-21T22:29Z"
+"har": 452,
+"antal": 497,
+"kalla": "2026-12-22",
+"skanning": "2026-12-23T01:49Z"
 }
 },
 "sources": {
@@ -145,7 +143,6 @@
 "ABM",
 "ABN.AS",
 "ABNB",
-"ABR",
 "ABT",
 "ABVX.PA",
 "AC.PA",
@@ -299,7 +296,6 @@
 "AR",
 "ARCAD.AS",
 "ARCB",
-"ARE",
 "ARES",
 "ARGX.BR",
 "ARLO",
@@ -338,6 +334,7 @@
 "AVGO",
 "AVNT",
 "AVOL.SW",
+"AVPT",
 "AVT",
 "AVTR",
 "AVY",
@@ -1127,6 +1124,7 @@
 "HUBS",
 "HUH1V.HE",
 "HUM",
+"HURN",
 "HUSQ-B.ST",
 "HWC",
 "HWDN.L",
@@ -1171,7 +1169,6 @@
 "INDB",
 "INDT.ST",
 "INDU-C.ST",
-"INDV",
 "INF.L",
 "INFY",
 "ING",
@@ -1343,9 +1340,11 @@
 "LMP.L",
 "LMT",
 "LNC",
+"LNG",
 "LNN",
 "LNT",
 "LNTH",
+"LOAR",
 "LOGN.SW",
 "LONN.SW",
 "LOOMIS.ST",
@@ -1373,7 +1372,6 @@
 "LUV",
 "LVS",
 "LW",
-"LXP",
 "LYB",
 "LYFT",
 "LYG",
@@ -1426,6 +1424,7 @@
 "MFP",
 "MGEE",
 "MGM",
+"MGRC",
 "MGY",
 "MHK",
 "MHO",
@@ -1457,7 +1456,6 @@
 "MOH",
 "MONC.MI",
 "MORN",
-"MOS",
 "MOWI.OL",
 "MP",
 "MPC",
@@ -1479,6 +1477,7 @@
 "MSEX",
 "MSFT",
 "MSGK",
+"MSGR",
 "MSI",
 "MSM",
 "MSTR",
@@ -1792,7 +1791,6 @@
 "RAA.DE",
 "RACE.MI",
 "RAL",
-"RAMP",
 "RAND.AS",
 "RAY-B.ST",
 "RBA",
