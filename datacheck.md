@@ -1,13 +1,11 @@
-# Datakontroll 2026-12-23T10:46:26Z – WARN
+# Datakontroll 2026-12-24T08:22:19Z – WARN
 
 
 | Marknad | Aktier | Senaste stängning | Tysta | Flaggade |
 |---|---|---|---|---|
-| Norden | 201 | 2026-12-22 | 0 | 0 |
-| USA | 1597 | 2026-12-22 | 6 | 9 |
-| Europa | 497 | 2026-12-22 | 2 | 3 |
-
-**Borta sedan i går (6):** ABR, ARE, INDV, LXP, MOS, RAMP
+| Norden | 201 | 2026-12-23 | 0 | 0 |
+| USA | 1597 | 2026-12-23 | 6 | 9 |
+| Europa | 497 | 2026-12-23 | 2 | 3 |
 
 **Flaggade aktier (12):**
 - 1COV.DE: tyst sedan 2026-11-11

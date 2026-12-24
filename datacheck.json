@@ -1,23 +1,23 @@
 {
-"updated": "2026-12-23T10:46:26Z",
+"updated": "2026-12-24T08:22:19Z",
 "status": "warn",
 "red": [],
 "markets": {
 "Norden": {
 "antal": 201,
-"senaste": "2026-12-22",
+"senaste": "2026-12-23",
 "tysta": 0,
 "flaggade": 0
 },
 "USA": {
 "antal": 1597,
-"senaste": "2026-12-22",
+"senaste": "2026-12-23",
 "tysta": 6,
 "flaggade": 9
 },
 "Europa": {
 "antal": 497,
-"senaste": "2026-12-22",
+"senaste": "2026-12-23",
 "tysta": 2,
 "flaggade": 3
 }
@@ -25,14 +25,7 @@
 "n": 2295,
 "silent": 8,
 "flagged": 12,
-"gone": [
-"ABR",
-"ARE",
-"INDV",
-"LXP",
-"MOS",
-"RAMP"
-],
+"gone": [],
 "own_flagged": [],
 "issues": {
 "1COV.DE": [
@@ -78,20 +71,20 @@
 "Norden": {
 "har": 201,
 "antal": 203,
-"kalla": "2026-12-22",
-"skanning": "2026-12-23T01:49Z"
+"kalla": "2026-12-23",
+"skanning": "2026-12-24T01:58Z"
 },
 "USA": {
-"har": 1591,
-"antal": 1600,
-"kalla": "2026-12-22",
-"skanning": "2026-12-23T01:49Z"
+"har": 1590,
+"antal": 1599,
+"kalla": "2026-12-23",
+"skanning": "2026-12-24T01:58Z"
 },
 "Europa": {
 "har": 452,
 "antal": 497,
-"kalla": "2026-12-22",
-"skanning": "2026-12-23T01:49Z"
+"kalla": "2026-12-23",
+"skanning": "2026-12-24T01:58Z"
 }
 },
 "sources": {
