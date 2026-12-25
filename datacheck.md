@@ -1,4 +1,4 @@
-# Datakontroll 2026-12-25T11:03:05Z – RED
+# Datakontroll 2026-12-25T11:43:29Z – RED
 
 - **RÖTT:** skanningen saknar senaste stängningen: Europa 294/497 har 2026-12-24
 
@@ -6,13 +6,10 @@
 |---|---|---|---|---|
 | Norden | 201 | 2026-12-23 | 0 | 0 |
 | USA | 1596 | 2026-12-24 | 5 | 8 |
-| Europa | 497 | 2026-12-24 | 2 | 4 |
+| Europa | 497 | 2026-12-24 | 2 | 3 |
 
-**Borta sedan i går (2):** PCRX, WHR
-
-**Flaggade aktier (12):**
+**Flaggade aktier (11):**
 - 1COV.DE: tyst sedan 2026-11-11
-- BC.MI: ingen kursdata (tom serie)
 - DV: tyst sedan 2026-11-27
 - HZO: tyst sedan 2026-11-30
 - IRDM: tyst sedan 2026-12-17

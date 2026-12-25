@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-25T11:03:05Z",
+"updated": "2026-12-25T11:43:29Z",
 "status": "red",
 "red": [
 "skanningen saknar senaste stängningen: Europa 294/497 har 2026-12-24"
@@ -21,23 +21,17 @@
 "antal": 497,
 "senaste": "2026-12-24",
 "tysta": 2,
-"flaggade": 4
+"flaggade": 3
 }
 },
 "n": 2294,
 "silent": 7,
-"flagged": 12,
-"gone": [
-"PCRX",
-"WHR"
-],
+"flagged": 11,
+"gone": [],
 "own_flagged": [],
 "issues": {
 "1COV.DE": [
 "tyst sedan 2026-11-11"
-],
-"BC.MI": [
-"ingen kursdata (tom serie)"
 ],
 "DV": [
 "tyst sedan 2026-11-27"
@@ -77,19 +71,19 @@
 "har": 203,
 "antal": 203,
 "kalla": "2026-12-23",
-"skanning": "2026-12-25T09:41Z"
+"skanning": "2026-12-25T11:36Z"
 },
 "USA": {
 "har": 1590,
 "antal": 1598,
 "kalla": "2026-12-24",
-"skanning": "2026-12-25T09:41Z"
+"skanning": "2026-12-25T11:36Z"
 },
 "Europa": {
 "har": 294,
 "antal": 497,
 "kalla": "2026-12-24",
-"skanning": "2026-12-25T09:41Z"
+"skanning": "2026-12-25T11:36Z"
 }
 },
 "sources": {
