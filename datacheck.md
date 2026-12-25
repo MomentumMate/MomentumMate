@@ -1,4 +1,4 @@
-# Datakontroll 2026-12-25T12:50:45Z – RED
+# Datakontroll 2026-12-25T19:14:00Z – RED
 
 - **RÖTT:** skanningen saknar senaste stängningen: Europa 294/496 har 2026-12-24
 
@@ -15,7 +15,7 @@
 - IRDM: tyst sedan 2026-12-17
 - ITGR: tyst sedan 2026-11-16
 - OGN: tyst sedan 2026-12-10
-- REC.MI: tyst sedan 2026-11-24
+- REC.MI: tyst sedan 2026-11-19
 - SDR.L: ingen kursdata (tom serie)
 - SSNLF: nollvolym 5 dagar; stillastående 10 dagar
 - TOELY: ingen kursdata (tom serie)
