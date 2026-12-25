@@ -1,7 +1,9 @@
 {
-"updated": "2026-12-24T08:22:19Z",
-"status": "warn",
-"red": [],
+"updated": "2026-12-25T11:03:05Z",
+"status": "red",
+"red": [
+"skanningen saknar senaste stängningen: Europa 294/497 har 2026-12-24"
+],
 "markets": {
 "Norden": {
 "antal": 201,
@@ -10,26 +12,32 @@
 "flaggade": 0
 },
 "USA": {
-"antal": 1597,
-"senaste": "2026-12-23",
-"tysta": 6,
-"flaggade": 9
+"antal": 1596,
+"senaste": "2026-12-24",
+"tysta": 5,
+"flaggade": 8
 },
 "Europa": {
 "antal": 497,
-"senaste": "2026-12-23",
+"senaste": "2026-12-24",
 "tysta": 2,
-"flaggade": 3
+"flaggade": 4
 }
 },
-"n": 2295,
-"silent": 8,
+"n": 2294,
+"silent": 7,
 "flagged": 12,
-"gone": [],
+"gone": [
+"PCRX",
+"WHR"
+],
 "own_flagged": [],
 "issues": {
 "1COV.DE": [
 "tyst sedan 2026-11-11"
+],
+"BC.MI": [
+"ingen kursdata (tom serie)"
 ],
 "DV": [
 "tyst sedan 2026-11-27"
@@ -45,9 +53,6 @@
 ],
 "OGN": [
 "tyst sedan 2026-12-10"
-],
-"PCRX": [
-"tyst sedan 2026-11-16"
 ],
 "REC.MI": [
 "tyst sedan 2026-11-24"
@@ -69,22 +74,22 @@
 "xcheck": [],
 "scan": {
 "Norden": {
-"har": 201,
+"har": 203,
 "antal": 203,
 "kalla": "2026-12-23",
-"skanning": "2026-12-24T01:58Z"
+"skanning": "2026-12-25T09:41Z"
 },
 "USA": {
 "har": 1590,
-"antal": 1599,
-"kalla": "2026-12-23",
-"skanning": "2026-12-24T01:58Z"
+"antal": 1598,
+"kalla": "2026-12-24",
+"skanning": "2026-12-25T09:41Z"
 },
 "Europa": {
-"har": 452,
+"har": 294,
 "antal": 497,
-"kalla": "2026-12-23",
-"skanning": "2026-12-24T01:58Z"
+"kalla": "2026-12-24",
+"skanning": "2026-12-25T09:41Z"
 }
 },
 "sources": {
@@ -1167,6 +1172,7 @@
 "ING",
 "ING.WA",
 "INGA.AS",
+"INGM",
 "INGR",
 "INSP",
 "INSTAL.ST",
@@ -1664,7 +1670,6 @@
 "PBR",
 "PCAR",
 "PCG",
-"PCRX",
 "PCTY",
 "PDD",
 "PDFS",
@@ -2333,7 +2338,6 @@
 "WGO",
 "WH",
 "WHD",
-"WHR",
 "WINA",
 "WING",
 "WISE.L",
