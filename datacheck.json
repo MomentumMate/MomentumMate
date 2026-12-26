@@ -1,8 +1,8 @@
 {
-"updated": "2026-12-25T19:14:00Z",
+"updated": "2026-12-26T01:55:40Z",
 "status": "red",
 "red": [
-"skanningen saknar senaste stängningen: Europa 294/496 har 2026-12-24"
+"skanningen saknar senaste stängningen: Europa 294/495 har 2026-12-24"
 ],
 "markets": {
 "Norden": {
@@ -71,19 +71,19 @@
 "har": 203,
 "antal": 203,
 "kalla": "2026-12-23",
-"skanning": "2026-12-25T19:06Z"
+"skanning": "2026-12-26T01:49Z"
 },
 "USA": {
 "har": 1591,
 "antal": 1598,
 "kalla": "2026-12-24",
-"skanning": "2026-12-25T19:06Z"
+"skanning": "2026-12-26T01:49Z"
 },
 "Europa": {
 "har": 294,
-"antal": 496,
+"antal": 495,
 "kalla": "2026-12-24",
-"skanning": "2026-12-25T19:06Z"
+"skanning": "2026-12-26T01:49Z"
 }
 },
 "sources": {

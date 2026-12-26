@@ -1,6 +1,6 @@
-# Datakontroll 2026-12-25T19:14:00Z – RED
+# Datakontroll 2026-12-26T01:55:40Z – RED
 
-- **RÖTT:** skanningen saknar senaste stängningen: Europa 294/496 har 2026-12-24
+- **RÖTT:** skanningen saknar senaste stängningen: Europa 294/495 har 2026-12-24
 
 | Marknad | Aktier | Senaste stängning | Tysta | Flaggade |
 |---|---|---|---|---|
