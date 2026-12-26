@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-26T07:36:34Z",
+"updated": "2026-12-26T09:22:52Z",
 "status": "red",
 "red": [
 "skanningen saknar senaste stängningen: Europa 294/496 har 2026-12-24"
@@ -71,19 +71,19 @@
 "har": 203,
 "antal": 203,
 "kalla": "2026-12-23",
-"skanning": "2026-12-26T07:30Z"
+"skanning": "2026-12-26T09:16Z"
 },
 "USA": {
 "har": 1591,
 "antal": 1598,
 "kalla": "2026-12-24",
-"skanning": "2026-12-26T07:30Z"
+"skanning": "2026-12-26T09:16Z"
 },
 "Europa": {
 "har": 294,
 "antal": 496,
 "kalla": "2026-12-24",
-"skanning": "2026-12-26T07:30Z"
+"skanning": "2026-12-26T09:16Z"
 }
 },
 "sources": {

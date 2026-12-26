@@ -1,4 +1,4 @@
-# Datakontroll 2026-12-26T07:36:34Z – RED
+# Datakontroll 2026-12-26T09:22:52Z – RED
 
 - **RÖTT:** skanningen saknar senaste stängningen: Europa 294/496 har 2026-12-24
 
