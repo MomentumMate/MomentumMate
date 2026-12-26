@@ -1,12 +1,12 @@
 {
-"updated": "2026-12-26T09:22:52Z",
+"updated": "2026-12-26T11:11:26Z",
 "status": "red",
 "red": [
 "skanningen saknar senaste stängningen: Europa 294/496 har 2026-12-24"
 ],
 "markets": {
 "Norden": {
-"antal": 201,
+"antal": 203,
 "senaste": "2026-12-23",
 "tysta": 0,
 "flaggade": 0
@@ -24,10 +24,16 @@
 "flaggade": 3
 }
 },
-"n": 2294,
+"n": 2296,
 "silent": 7,
 "flagged": 11,
-"gone": [],
+"gone": [
+"CSG.AS",
+"DHER.DE",
+"HOC.L",
+"IVG.MI",
+"ZAB.WA"
+],
 "own_flagged": [],
 "issues": {
 "1COV.DE": [
@@ -68,22 +74,22 @@
 "xcheck": [],
 "scan": {
 "Norden": {
-"har": 203,
-"antal": 203,
+"har": 205,
+"antal": 205,
 "kalla": "2026-12-23",
-"skanning": "2026-12-26T09:16Z"
+"skanning": "2026-12-26T11:04Z"
 },
 "USA": {
 "har": 1591,
 "antal": 1598,
 "kalla": "2026-12-24",
-"skanning": "2026-12-26T09:16Z"
+"skanning": "2026-12-26T11:04Z"
 },
 "Europa": {
 "har": 294,
 "antal": 496,
 "kalla": "2026-12-24",
-"skanning": "2026-12-26T09:16Z"
+"skanning": "2026-12-26T11:04Z"
 }
 },
 "sources": {
@@ -103,7 +109,7 @@
 "MIB": 20,
 "SP400": 400,
 "SP600": 602,
-"STOXX600": 590,
+"STOXX600": 589,
 "ADR": 84,
 "SMSN": 2
 },
@@ -453,6 +459,7 @@
 "BPE.MI",
 "BPT.L",
 "BR",
+"BRAV.ST",
 "BRBY.L",
 "BRC",
 "BRK-B",
@@ -494,6 +501,7 @@
 "CALM",
 "CALX",
 "CALY",
+"CAMX.ST",
 "CAP.PA",
 "CAR",
 "CARG",
@@ -632,7 +640,6 @@
 "CRWV",
 "CS.PA",
 "CSCO",
-"CSG.AS",
 "CSGP",
 "CSL",
 "CSR",
@@ -700,7 +707,6 @@
 "DGE.L",
 "DGII",
 "DGX",
-"DHER.DE",
 "DHI",
 "DHL.DE",
 "DHR",
@@ -1040,6 +1046,7 @@
 "HAYW",
 "HBAN",
 "HBAN.SW",
+"HBR.L",
 "HCA",
 "HCC",
 "HCI",
@@ -1078,7 +1085,6 @@
 "HNI",
 "HNR1.DE",
 "HO.PA",
-"HOC.L",
 "HOFI.ST",
 "HOG",
 "HOLM-B.ST",
@@ -1110,6 +1116,7 @@
 "HTLD",
 "HTO",
 "HTRO.ST",
+"HTWS.L",
 "HUBB",
 "HUBG",
 "HUBN.SW",
@@ -1201,7 +1208,6 @@
 "ITV.L",
 "ITW",
 "ITX.MC",
-"IVG.MI",
 "IVSO.ST",
 "IVT",
 "IVZ",
@@ -1684,6 +1690,7 @@
 "PFGC",
 "PFS",
 "PG",
+"PGE.WA",
 "PGHN.SW",
 "PGNY",
 "PGR",
@@ -2052,6 +2059,7 @@
 "STMN.SW",
 "STMPA.PA",
 "STOR-B.ST",
+"STR.VI",
 "STRA",
 "STRL",
 "STT",
@@ -2096,6 +2104,7 @@
 "TDW",
 "TDY",
 "TE.PA",
+"TECN.SW",
 "TEF.MC",
 "TEG.DE",
 "TEL",
@@ -2390,7 +2399,6 @@
 "YOU",
 "YUM",
 "YUMC",
-"ZAB.WA",
 "ZAL.DE",
 "ZBH",
 "ZBRA",
