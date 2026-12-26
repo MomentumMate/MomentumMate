@@ -1,8 +1,8 @@
 {
-"updated": "2026-12-26T01:55:40Z",
+"updated": "2026-12-26T03:37:53Z",
 "status": "red",
 "red": [
-"skanningen saknar senaste stängningen: Europa 294/495 har 2026-12-24"
+"skanningen saknar senaste stängningen: Europa 294/496 har 2026-12-24"
 ],
 "markets": {
 "Norden": {
@@ -21,17 +21,20 @@
 "antal": 497,
 "senaste": "2026-12-24",
 "tysta": 2,
-"flaggade": 3
+"flaggade": 4
 }
 },
 "n": 2294,
 "silent": 7,
-"flagged": 11,
+"flagged": 12,
 "gone": [],
 "own_flagged": [],
 "issues": {
 "1COV.DE": [
 "tyst sedan 2026-11-11"
+],
+"BGN.MI": [
+"ingen kursdata (tom serie)"
 ],
 "DV": [
 "tyst sedan 2026-11-27"
@@ -71,19 +74,19 @@
 "har": 203,
 "antal": 203,
 "kalla": "2026-12-23",
-"skanning": "2026-12-26T01:49Z"
+"skanning": "2026-12-26T03:31Z"
 },
 "USA": {
 "har": 1591,
 "antal": 1598,
 "kalla": "2026-12-24",
-"skanning": "2026-12-26T01:49Z"
+"skanning": "2026-12-26T03:31Z"
 },
 "Europa": {
 "har": 294,
-"antal": 495,
+"antal": 496,
 "kalla": "2026-12-24",
-"skanning": "2026-12-26T01:49Z"
+"skanning": "2026-12-26T03:31Z"
 }
 },
 "sources": {
