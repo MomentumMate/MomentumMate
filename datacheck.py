@@ -143,13 +143,20 @@ def main():
     # aktier stod kvar på 9 nov fast skanningen "lyckades". Därför jämförs skanningens senaste stängning per marknad med källans.
     scan_state = {}
     try:
+        # 2026-12-29: per börs (suffix), inte per region – 28 dec var helgdag i London (Boxing Day-ersättning) medan övriga Europa handlade,
+        # och regionen Europa föll under 80 % (355/496) fast ingen aktie saknades. Väntad dag = källans 90:e percentil för samma börs.
         dj = json.load(open("data.json", encoding="utf-8"))
         DS = dj.get("stocks") or {}
-        for mk, ml in mkt_last.items():
-            lts = [x.get("lt") for t, x in DS.items() if isinstance(x, dict) and x.get("lt") and market_of(t) == mk]
+        exch = lambda t: t.rsplit(".", 1)[1] if "." in t else "US"
+        by_ex = {}
+        for t in last: by_ex.setdefault(exch(t), []).append(last[t])
+        for ex, ds in by_ex.items():
+            if len(ds) < 20: continue
+            ml = pd.Timestamp(np.quantile(np.array(sorted(ds), dtype="datetime64[ns]").astype("int64"), 0.9).astype("datetime64[ns]")).normalize()
+            lts = [x.get("lt") for t, x in DS.items() if isinstance(x, dict) and x.get("lt") and exch(t) == ex]
             if len(lts) < 20: continue
             ok = sum(1 for x in lts if x >= ml.strftime("%Y-%m-%d"))
-            scan_state[mk] = {"har": ok, "antal": len(lts), "kalla": ml.strftime("%Y-%m-%d"), "skanning": dj.get("updated")}
+            scan_state[f"{market_of(('X.' + ex) if ex != 'US' else 'X')} .{ex}" if ex != "US" else "USA"] = {"har": ok, "antal": len(lts), "kalla": ml.strftime("%Y-%m-%d"), "skanning": dj.get("updated")}
     except Exception as ex:
         print(f"  data.json kunde inte läsas: {str(ex)[:60]}")
     scan_behind = {mk: v for mk, v in scan_state.items() if v["har"] < 0.8 * v["antal"]}

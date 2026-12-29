@@ -158,7 +158,9 @@ h4[data-i]{cursor:pointer}
 .empty{text-align:center;color:var(--mu);padding:30px 10px}
 /* formulär */
 .fld{display:block;margin:0 0 10px}.fld>span{display:block;font-size:12px;color:var(--mu);margin-bottom:4px}
-input,select,textarea{width:100%;background:#171716;border:1px solid var(--bd);border-radius:10px;padding:12px;color:var(--tx);font-size:16px;font-family:inherit}
+input,select,textarea{width:100%;box-sizing:border-box;min-width:0;background:#171716;border:1px solid var(--bd);border-radius:10px;padding:12px;color:var(--tx);font-size:16px;font-family:inherit}
+input[type=date]{-webkit-appearance:none;appearance:none;min-height:48px;line-height:22px;text-align:left;display:block}input::-webkit-date-and-time-value{text-align:left}
+.row2>*{min-width:0}.row2 input,.row2 select{height:50px}
 textarea{min-height:110px;font-size:12px}
 .srch input{border:0;background:none;padding:13px 0}
 .banner{background:var(--mod);color:var(--or);padding:9px 12px;border-radius:10px;font-size:12px;margin:0 0 12px}
@@ -196,7 +198,7 @@ nav a.on{color:var(--or)}
 .shh{display:flex;align-items:flex-start;gap:10px;margin:0 0 10px}.shh h3{margin:0 0 2px}.shh .sub{font-size:13px;color:var(--mu)}.shh .x{margin-left:auto;color:var(--tx);cursor:pointer;padding:2px}.shh .x svg{width:18px;height:18px}
 .shrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:13px}.shrow .lab{font-size:11px;font-weight:600;letter-spacing:1px;color:var(--mu)}.shrow .lab b{color:var(--tx);font-weight:600;letter-spacing:0;font-size:13px;margin-left:6px}
 .segs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}.segs .btn{text-align:center;color:var(--mu)}.segs .btn.on.buy{color:var(--up)}.segs .btn.on.sell{color:var(--dn)}.segs .btn.dis{opacity:.4;pointer-events:none}
-.shbox{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:8px 12px;margin:2px 0 12px}.shbox .kvr{padding:4px 0}
+.shbox{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:8px 12px;margin:2px 0 12px}.shbox .kvr{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:4px 0;justify-content:start}.shbox .kvr>b{text-align:left}.shbox .kvr>span{color:var(--mu)}
 .acts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acts2 .btn{width:100%}
 .fld .unit{position:relative}.fld .unit input{padding-right:46px}.fld .unit i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:var(--mu)}
 #sh textarea{width:100%;min-height:150px;background:var(--bg);border:1px solid var(--bd);border-radius:12px;color:var(--tx);font:inherit;font-size:15px;padding:12px;resize:vertical;box-sizing:border-box}
@@ -420,10 +422,12 @@ function scanGate(){
   if(DEMO||!D.updated)return null;
   // Per marknad (2026-11-11): EODHD publicerar Norden/Europa sent, så en skanning kan "lyckas" med gårdagens nordiska kurser.
   // En marknad räknas som efter när färre än 80 % av dess aktier har den väntade stängningen (ett fåtal eftersläntrare räcker inte).
-  const need=lastCloseDate(),mk=t=>/\.(ST|CO|OL|HE)$/.test(t)?"Norden":t.includes(".")?"Europa":"USA",M={};
-  for(const t in S){const x=S[t];if(!x||!x.lt)continue;const m=M[mk(t)]=M[mk(t)]||{n:0,ok:0,max:""};m.n++;if(x.lt>=need)m.ok++;if(x.lt>m.max)m.max=x.lt}
-  const behind=Object.entries(M).filter(([k,m])=>m.n>=20&&m.ok<0.8*m.n);
-  return behind.length?`Skanningen (${hhmm(D.updated)}) saknar senaste stängningen ${need} för ${behind.map(([k,m])=>`${k} (${m.ok} av ${m.n} aktier)`).join(", ")}. Förslaget skulle räknas på gamla kurser.`:null}
+  // 2026-12-29: per börs (suffix), inte per region. En börs där ≥ 90 % av aktierna delar samma (äldre) senaste dag räknas som stängd den dagen
+  // (helgdag – 28 dec var Boxing Day-ersättning i London medan övriga Europa handlade), inte som efter; datakontrollen jämför mot källan per börs.
+  const need=lastCloseDate(),ex=t=>t.includes(".")?t.slice(t.lastIndexOf(".")+1):"US",NAME={US:"USA",ST:"Stockholm",CO:"Köpenhamn",OL:"Oslo",HE:"Helsingfors",L:"London",PA:"Paris",DE:"Frankfurt",SW:"Zürich",MI:"Milano",AS:"Amsterdam",MC:"Madrid",BR:"Bryssel",WA:"Warszawa",VI:"Wien",LS:"Lissabon",IR:"Dublin"},M={};
+  for(const t in S){const x=S[t];if(!x||!x.lt)continue;const e=ex(t),m=M[e]=M[e]||{n:0,ok:0,d:{}};m.n++;if(x.lt>=need)m.ok++;m.d[x.lt]=(m.d[x.lt]||0)+1}
+  const behind=Object.entries(M).filter(([k,m])=>{if(m.n<20||m.ok>=0.8*m.n)return false;const top=Math.max(...Object.values(m.d));return top<0.9*m.n});
+  return behind.length?`Skanningen (${hhmm(D.updated)}) saknar senaste stängningen ${need} för ${behind.map(([k,m])=>`${NAME[k]||k} (${m.ok} av ${m.n} aktier)`).join(", ")}. Förslaget skulle räknas på gamla kurser.`:null}
 function dataGate(){
   const sg_=scanGate();if(sg_)return sg_;
   if(!DC)return null;
@@ -432,7 +436,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-20-g";
+const APPV="2026-12-29-a";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -1090,7 +1094,7 @@ function orderSheet(a){
       const fee=parseFloat($fee.value)||0,pp=curP();let wTxt='<span class="mu">–</span>';
       if(pp){const c=calc(pp),hh=pp.h.find(x=>x.t===t),cur=hh?hh.q*(S[t]&&S[t].px>0?S[t].px:hh.c)*F:0,nv=Math.max(0,cur+(side==="buy"?sek:-sek)),tot=Math.max(1,c.tot+(side==="buy"?sek:-sek)),w=nv/tot*100,n=(profileFor(allTotals().tot)||{}).n||20,tg=100/n;
         const inB=w>=tg*.75&&w<=tg*1.25;wTxt=`<span class="${nv<=0?"mu":inB?"up":"or"}">${nv<=0?"0 % · säljs ut":f(w,1)+" % · "+(inB?"inom bandet":w<tg*.75?"under bandet":"över bandet")}</span>`}
-      $("#o_sum").innerHTML=`${KV("Belopp",sek>0?`${f(amt,2)} ${esc(ccy)} · ${kr(sek)} kr`:"–")}${KV(`Växling ${f(feeCfg().fx,3)} %`,tc.fx>0?kr(tc.fx)+" kr":"–")}${tc.stamp>0?KV("Stämpelskatt",kr(tc.stamp)+" kr"):""}${KV("Courtage",fee>0?kr(fee)+" kr":"–")}${KV("Ny vikt",wTxt)}`};
+      $("#o_sum").innerHTML=`${KV("Belopp",sek>0?`${amt.toLocaleString("sv-SE",{minimumFractionDigits:2,maximumFractionDigits:2})} ${esc(ccy)} · ${kr(sek)} kr`:"–")}${KV(`Växling ${f(feeCfg().fx,3)} %`,tc.fx>0?kr(tc.fx)+" kr":"–")}${tc.stamp>0?KV("Stämpelskatt",kr(tc.stamp)+" kr"):""}${KV("Courtage",fee>0?kr(fee)+" kr":"–")}${KV("Ny vikt",wTxt)}`};
     $$("#shb .segs .btn").forEach(b=>b.onclick=()=>{if(b.classList.contains("dis"))return;side=b.dataset.side;$$("#shb .segs .btn").forEach(x=>x.classList.toggle("on",x===b));const pp=curP(),hh=pp&&pp.h.find(x=>x.t===t);if(side==="sell"&&hh&&!(parseFloat($q.value)>0))$q.value=hh.q;calcSum()});
     [$q,$px].forEach(x=>x.oninput=calcSum);$fee.oninput=()=>{feeTouched=true;calcSum()};if($("#o_p"))$("#o_p").onchange=e2=>{$("#o_nw").style.display=e2.target.value==="_new"?"block":"none";calcSum()};
     calcSum();

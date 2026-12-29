@@ -220,6 +220,7 @@ andel i strategin och vad en −50 %-nedgång i strategin betyder för hela kapi
 - **Spärr i appen:** om kontrollen är röd, eller inte har körts natten efter senaste handelsdag, eller skanningen saknar senaste stängningen för en marknad (samma 80 %-regel,
   räknad i appen), visas "FÖRSLAG EJ VALIDERAT – DATAPROBLEM" i stället för ett förslag.
   Spärren är det enda i § 15–18 som hindrar ett förslag; den ändrar aldrig en rads innehåll.
+  *(Byggnot 2026-12-29: 80 %-regeln räknas per börs (suffix), inte per region – 28 dec 2026 var helgdag i London medan övriga Europa handlade, och regionen Europa föll till 355/496 utan att en enda kurs saknades; datakontrollen jämför varje börs mot källans egen senaste dag, och appen räknar en börs där ≥ 90 % av aktierna delar samma äldre dag som stängd, inte som efter.)*
 - **Felaktiga kurser lagas, kastas inte:** en dagsrörelse över +300 %/under −80 % som är tillbaka inom fem handelsdagar ersätts med föregående stängning,
   i både backtest (`repair_glitches`) och skanner (`repair_closes`). Bara aktier där felet består tas bort. *(Före 2026-11-05 kastade backtestet 20 aktier helt, bland dem tolv nordiska
   med korrupta EODHD-rader 2019-06-10 och 2019-08-05, medan skannern behöll dem. Nu lagas 10, 10 kastas.)*
