@@ -241,9 +241,14 @@ def _html_ticker_table(url, minimum, head=("Ticker", "Symbol")):
     raise ValueError("ingen tabell med Ticker/Symbol-rubrik")
 
 def nasdaq100():
-    """Nasdaq-100 i turordning: Nasdaq API → Invesco QQQ (CSV) → Wikipedia (pandas) → Wikipedia (HTML-tabell) → slickcharts → stockanalysis → senast lyckade lista → inbyggd."""
+    """Nasdaq-100 i turordning: Nasdaq API → egen listfil nasdaq100.txt → Invesco QQQ (CSV) → Wikipedia (pandas) → Wikipedia (HTML-tabell) → slickcharts → stockanalysis → senast lyckade lista → inbyggd."""
     api = nasdaq_api()
     if register_list("NASDAQ", api, "Nasdaq API"): print("  Nasdaq-100 hämtad från Nasdaq API"); return list(dict.fromkeys(api + NASDAQ_ALWAYS))
+    # Egen listfil (2026-12-29): ägaren/projektledaren håller nasdaq100.txt uppdaterad; räknas som godkänd källa, ingen varning i appen.
+    try:
+        own = [l.strip().upper() for l in open("nasdaq100.txt", encoding="utf-8") if l.strip() and not l.startswith("#")]
+        if register_list("NASDAQ", own, "egen listfil nasdaq100.txt"): print(f"  Nasdaq-100 från egen listfil ({len(own)})"); return list(dict.fromkeys(own + NASDAQ_ALWAYS))
+    except FileNotFoundError: pass
     sources = [
         ("Invesco QQQ", lambda: _qqq_csv(80)),
         ("Wikipedia", lambda: _wiki("https://en.wikipedia.org/wiki/Nasdaq-100", ["ticker", "symbol"], [], 80)),
