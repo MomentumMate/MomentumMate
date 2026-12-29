@@ -443,7 +443,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-29-q";
+const APPV="2026-12-29-r";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -1310,7 +1310,7 @@ function pmenuSheet(pid){
     $("#cxp").onclick=()=>{const t=chatExport(pid);$("#io").innerHTML=`<p class="mu">Texten är kopierad. Fyll i “Mina uppgifter” och klistra in den i chatten med Claude. Den innehåller dina innehav, deras signaler och starka kandidater.</p><textarea id="ex" readonly style="min-height:240px">${esc(t)}</textarea>`;const e=$("#ex");e.focus();e.select();try{navigator.clipboard.writeText(t).then(()=>toast("Kopierat"),()=>{})}catch(x){}};
     $("#dlp").onclick=()=>{$("#io").innerHTML=`<p>Ta bort “${esc(p.name)}” och alla innehav i den?</p><button class="btn dn wide" id="dly">Ja, ta bort</button>`;$("#dly").onclick=()=>{P.ps=P.ps.filter(x=>x!==p);if(P.cur===p.id)P.cur=P.ps[0]?P.ps[0].id:null;save();closeSheet();location.hash="#/portfolio";route()}};
     $("#exg").onclick=()=>{markBackup();$("#io").innerHTML=`<p class="mu">Kopiera texten och spara den som säkerhetskopia (eller för att flytta portföljerna till en annan enhet).</p><textarea id="ex" readonly>${esc(JSON.stringify(P))}</textarea>`;const t=$("#ex");t.focus();t.select();try{navigator.clipboard.writeText(t.value);toast("Kopierad")}catch(e){}};
-    $("#img").onclick=()=>{$("#io").innerHTML=`<p class="mu">Klistra in text. Ett <b>förslag</b> (mm_plan) läggs in i den portfölj det gäller. En <b>enskild portfölj</b> (som jag skickat) läggs till som ny och påverkar inga andra. En <b>exporterad backup</b> ersätter dina nuvarande portföljer.</p><textarea id="im"></textarea><button class="btn wide" id="img2" style="margin-top:8px">Importera</button>`;$("#img2").onclick=()=>{try{const j=JSON.parse($("#im").value);
+    $("#img").onclick=()=>{$("#io").innerHTML=`<p class="mu">Klistra in text. Ett <b>förslag</b> (mm_plan) läggs in i den portfölj det gäller. En <b>enskild portfölj</b> (som jag skickat) läggs till som ny och påverkar inga andra. En <b>exporterad backup</b> ersätter dina nuvarande portföljer.</p><input type="file" id="imf" accept=".json,application/json,text/plain" style="margin-bottom:8px"><textarea id="im" placeholder="…eller klistra in innehållet här"></textarea><button class="btn wide" id="img2" style="margin-top:8px">Importera</button>`;$("#imf").onchange=()=>{const f=$("#imf").files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("#im").value=r.result;toast("Filen är inläst – tryck Importera")};r.readAsText(f,"utf-8")};$("#img2").onclick=()=>{try{const raw=$("#im").value.trim();if(!raw){toast("Välj filen eller klistra in innehållet");return}const j=JSON.parse(raw);
       if(j&&j.mm_rules){const names=[].concat(j.pf||[]).map(x=>String(x).toLowerCase()),hit=P.ps.filter(x=>names.includes(x.name.toLowerCase()));if(!hit.length)throw 0;
         hit.forEach(x=>{x.rules=Object.assign({},RULE_DEF,j.rules||{})});if(j.twin&&hit.length===2){hit[0].twin=hit[1].id;hit[1].twin=hit[0].id}
         save();closeSheet();location.hash="#/portfolio";route(true);toast("Reglerna är inlagda i "+hit.map(x=>x.name).join(" och "));return}
