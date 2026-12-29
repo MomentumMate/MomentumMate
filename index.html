@@ -447,7 +447,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-29-ab";
+const APPV="2026-12-29-ac";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};

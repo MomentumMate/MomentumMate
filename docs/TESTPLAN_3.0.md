@@ -306,4 +306,4 @@ UTV 5 950 kr, % 4,64, CAGR visas inte vid 30 dagar, kassa 24 950 kr, värde 155 
 
 ### T16b utfall (lokalt, `pw/perf_test.js`, 2026-12-29 20.20)
 
-XIRR 3,998 % vid 2028-01-01 (facit 4,00), null vid 30 dagar – facit träffat. T16 oförändrat (5 950 kr, 4,64 %). Paritetstestet grönt oförändrat. Byggt i app `2026-12-29-y`: raden "Din avkastning (XIRR)" i Logg-fliken, "efter 12 mån" under första året.
+XIRR 3,998 % vid 2028-01-01 (facit 4,00), null vid 30 dagar – facit träffat. T16 oförändrat (5 950 kr, 4,64 %). Paritetstestet grönt oförändrat. Byggt i app `2026-12-29-ac` (XIRR-koden gick in i 29-ab utan bump – rättat): raden "Din avkastning (XIRR)" i Logg-fliken, "efter 12 mån" under första året.
