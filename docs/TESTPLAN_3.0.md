@@ -295,3 +295,11 @@ så T8 talar snarast **emot** en reaficka – men avgör inget. Analytikerfiltre
 ### T16 utfall (lokalt, `pw/perf_test.js`, 2026-12-29)
 
 UTV 5 950 kr, % 4,64, CAGR visas inte vid 30 dagar, kassa 24 950 kr, värde 155 950 kr – facit träffat. Med samma serie förlängd till 365 dagar ges CAGR 4,64 %. Paritetstestet grönt oförändrat.
+
+### T16b XIRR som komplement (ägarbeslut 2026-12-29 20.09, regel skriven före bygget)
+
+**Fråga:** räknar appen den pengaviktade avkastningen (XIRR, internränta) rätt över startpunkt, insättningar/uttag och slutvärde? Visas bara i Logg-fliken som "Din avkastning (XIRR)"; TWR är kvar som huvudmått i kolumnerna (jämförbart med demo och index). Information – styr ingen rad.
+
+**Facit (oberoende räknat i Python, bisektion):** samma exempel som T16 fört till 2028-01-01 med oförändrat slutvärde 155 950: flöden −120 000 (2027-01-01), −30 000 (2027-01-15), +155 950 (2028-01-01) → **XIRR 4,00 %** (3,998). Till jämförelse TWR 4,64 %: insättningen kom in när portföljen redan stigit och förräntades sämre, därför lägre pengaviktad avkastning. Under 365 dagar visas ingen årstakt (samma praxis som CAGR).
+
+**Beslutsregel:** appens `pfXirr` ger 4,00 % (±0,02) för exemplet vid 2028-01-01 och null vid 2027-01-31 (30 dagar), i `pw/perf_test.js`. T16:s värden oförändrade. Paritetstestet grönt oförändrat.
