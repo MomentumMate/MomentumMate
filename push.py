@@ -15,7 +15,7 @@ Ingen e-postadress skickas: VAPID-subjektet är appens adress."""
 import os, sys, json, datetime as dt, calendar, urllib.request
 
 VAPID_PUBLIC = "BIQ8hTDHAw4t96DjMnd8ZPQj0cI44Yd1el9C7_KOYAh1uN_NmaSQGf9bhYheeDV9RsG_KXAqGPdLhV31FwvHgyw"
-SUBJECT = "https://momentummate.github.io/MomentumMate/"
+SUBJECT = "https://momentummate.github.io"  # VAPID-kontakt: bara värdnamn (py_vapid tillåter ingen sökväg); ingen e-post
 TYPES = ("drift", "provning", "pl", "news", "test")
 
 def _subs():
