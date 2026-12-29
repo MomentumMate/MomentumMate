@@ -447,7 +447,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-29-z";
+const APPV="2026-12-29-aa";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -1664,7 +1664,11 @@ const dispatchWf=(wf,inputs)=>ghReq("/actions/workflows/"+wf+"/dispatches",{meth
 /* Starta ett jobb från appen (2026-11-11, korrigering 4): GitHub kör schemalagda jobb timmar sent, så skanning och live-kurser
    kan startas för hand med samma GitHub-token som uppslaget använder. Bara en knapp – jobbets grind avgör om det behövs. */
 const WFL={"scan.yml":"skanningen","daytrade.yml":"live-kurserna","datacheck.yml":"datakontrollen","radar.yml":"radarn"};
-const runLink=(wf,txt)=>ghReady()&&!DEMO?` <span class="lnk" data-act="runwf" data-wf="${wf}">${txt}</span>`:"";
+/* 2026-12-29 (#1): när ett jobb startats från appen visas "startad hh.mm · pågår" i stället för länken tills resultatet kommit (datacheck.json/data.json nyare än starten)
+   eller 20 minuter gått – ägaren tryckte tio gånger på Starta kontrollen 22 dec utan att se att den startat (körningarna avbröt varandra). */
+const WFRUN="mm_wfrun:";
+function wfStarted(wf){try{const t=+localStorage.getItem(WFRUN+wf)||0;if(!t||Date.now()-t>20*6e4)return 0;const u=wf==="datacheck.yml"?(DC&&DC.updated):wf==="scan.yml"?D.updated:null;if(u&&Date.parse(u)>t)return 0;return t}catch(e){return 0}}
+const runLink=(wf,txt)=>{if(!ghReady()||DEMO)return"";const t=wfStarted(wf);return t?` <span class="mu">Startad ${hhmm(new Date(t).toISOString())} · pågår, klar om några minuter</span>`:` <span class="lnk" data-act="runwf" data-wf="${wf}">${txt}</span>`};
 /* Portföljinnehaven till jobben (2026-11-24, säkerhet): skrivs till Actions-variabeln LIVE_WATCH (syns inte publikt) i stället för
    den publika filen live_watch.json, som tas bort ur repot första gången variabeln skrivits. Tokenen behöver rättigheten
    Variables = Read and write. Skrivs bara när listan ändrats (eller en gång per dygn). */
@@ -1687,7 +1691,7 @@ async function autoCheck(now){try{const t=new Date(now),wd=t.getUTCDay();if(wd<2
   const due=new Date(t);due.setUTCHours(4,20,0,0);if(now<due.getTime())return;
   if(!DC||!DC.updated)return;const last=DC.updated.slice(0,10);if(last>=t.toISOString().slice(0,10))return;
   const k="mm_autocheck",prev=+(localStorage.getItem(k)||0);if(now-prev<90*60000)return;
-  localStorage.setItem(k,String(now));await dispatchWf("datacheck.yml");toast("Nattens datakontroll hade inte körts – startad automatiskt.")}catch(e){}}
+  localStorage.setItem(k,String(now));await dispatchWf("datacheck.yml");try{localStorage.setItem(WFRUN+"datacheck.yml",String(Date.now()))}catch(e){}toast("Nattens datakontroll hade inte körts – startad automatiskt.");route(true)}catch(e){}}
 async function autoScan(){try{if(DEMO||!ghReady()||!D||!D.updated)return;syncLiveWatch().catch(()=>{});
   const now=Date.now(),slots=[[21,30],[14,15],[12,30]];let last=null;
   for(let back=0;back<5&&!last;back++){const d=new Date();d.setUTCDate(d.getUTCDate()-back);const wd=d.getUTCDay();if(wd===0||wd===6)continue;
@@ -1697,7 +1701,7 @@ async function autoScan(){try{if(DEMO||!ghReady()||!D||!D.updated)return;syncLiv
   const k="mm_autoscan",prev=+(localStorage.getItem(k)||0);if(now-prev<90*60000)return;
   localStorage.setItem(k,String(now));await dispatchWf("scan.yml");
   toast("Skanningen hade inte körts efter passet "+hhmm(last.toISOString())+" – startad automatiskt. Dra ner för att ladda om om ca 15 minuter.")}catch(e){}}
-async function runWf(wf){try{if(wf==="daytrade.yml")await syncLiveWatch().catch(()=>{});await dispatchWf(wf);toast("Startade "+(WFL[wf]||wf)+" – klart om några minuter, dra ner för att ladda om")}catch(e){toast("Kunde inte starta: "+e.message.slice(0,60))}}
+async function runWf(wf){if(wfStarted(wf)){toast((WFL[wf]||wf)+" är redan startad – klar om några minuter");return}try{if(wf==="daytrade.yml")await syncLiveWatch().catch(()=>{});await dispatchWf(wf);try{localStorage.setItem(WFRUN+wf,String(Date.now()))}catch(e){}toast("Startade "+(WFL[wf]||wf)+" – klart om några minuter");route(true)}catch(e){toast("Kunde inte starta: "+e.message.slice(0,60))}}
 async function ghGet(path){const j=await ghReq("/contents/"+path+"?ref=main&t="+Date.now());return{sha:j.sha,text:b64d(j.content)}}
 const ghPut=(path,text,sha,msg,b64)=>ghReq("/contents/"+path,{method:"PUT",body:JSON.stringify({message:msg,content:b64!=null?b64:b64e(text),sha:sha||undefined,branch:"main"})});
 const CCYM={SEK:["🇸🇪","kr"],USD:["🇺🇸","$"],EUR:["🇪🇺","€"],DKK:["🇩🇰","kr"],NOK:["🇳🇴","kr"],GBP:["🇬🇧","£"],CHF:["🇨🇭","CHF"],CAD:["🇨🇦","$"]};
@@ -3903,6 +3907,6 @@ async function loadNews(){
 (async()=>{
   const t0=performance.now();introRun(t0);setTimeout(introHide,7000);
   const r=await loadData();D=r.d;DEMO=r.demo;OLD=r.old;mergePending();indexData();regimeCheck();await Promise.all([loadLive(),loadNews(),loadRadar(),loadAnalysts()]);snapshot();demoTick();route();startMate();autoScan();
-  setInterval(async()=>{autoScan();const h=location.hash,a=await loadLive(),b=await loadNews();if((!h||/#\/(daytrade|home)/.test(h))&&a)route(true);else if((!h||/#\/(home|news)/.test(h))&&b)route(true)},120000)
+  setInterval(async()=>{autoScan();const h=location.hash,a=await loadLive(),b=await loadNews();let c=false;if(wfStarted("datacheck.yml")){const was=DC&&DC.updated;await loadDataCheck();c=!!(DC&&DC.updated!==was)}if((!h||/#\/(daytrade|home)/.test(h))&&(a||c))route(true);else if((!h||/#\/(home|news)/.test(h))&&b)route(true)},120000)
 })();
 </script></body></html>
