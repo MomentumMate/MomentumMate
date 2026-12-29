@@ -1,17 +1,15 @@
-# Datakontroll 2026-12-28T23:12:02Z – RED
+# Datakontroll 2026-12-29T04:13:39Z – RED
 
-- **RÖTT:** 50 av 2296 aktier (2.2 %) är tysta
+- **RÖTT:** 48 av 2296 aktier (2.1 %) är tysta
 - **RÖTT:** skanningen saknar senaste stängningen: Europa 316/496 har 2026-12-28
 
 | Marknad | Aktier | Senaste stängning | Tysta | Flaggade |
 |---|---|---|---|---|
-| Norden | 203 | 2026-12-28 | 1 | 1 |
+| Norden | 203 | 2026-12-28 | 0 | 0 |
 | USA | 1596 | 2026-12-28 | 6 | 9 |
-| Europa | 497 | 2026-12-28 | 43 | 44 |
+| Europa | 497 | 2026-12-28 | 42 | 44 |
 
-**Borta sedan i går (1):** KBR
-
-**Flaggade aktier (54):**
+**Flaggade aktier (53):**
 - 1COV.DE: tyst sedan 2026-11-11
 - A2A.MI: tyst sedan 2026-12-23
 - AMP.MI: tyst sedan 2026-12-23
@@ -21,7 +19,7 @@
 - BGN.MI: tyst sedan 2026-12-23
 - BMED.MI: tyst sedan 2026-12-23
 - BMPS.MI: tyst sedan 2026-12-23
-- BPE.MI: tyst sedan 2026-12-23
+- BPE.MI: ingen kursdata (tom serie)
 - BZU.MI: tyst sedan 2026-12-23
 - CPR.MI: tyst sedan 2026-12-23
 - DIA.MI: tyst sedan 2026-12-23
@@ -43,7 +41,6 @@
 - MB.MI: tyst sedan 2026-12-23
 - MKTX: tyst sedan 2026-12-22
 - MONC.MI: tyst sedan 2026-12-23
-- NETEL.ST: tyst sedan 2026-12-23
 - NEXI.MI: tyst sedan 2026-12-23
 - OGN: tyst sedan 2026-12-10
 - PIRC.MI: tyst sedan 2026-12-23

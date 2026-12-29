@@ -1,16 +1,16 @@
 {
-"updated": "2026-12-28T23:12:02Z",
+"updated": "2026-12-29T04:13:39Z",
 "status": "red",
 "red": [
-"50 av 2296 aktier (2.2 %) är tysta",
+"48 av 2296 aktier (2.1 %) är tysta",
 "skanningen saknar senaste stängningen: Europa 316/496 har 2026-12-28"
 ],
 "markets": {
 "Norden": {
 "antal": 203,
 "senaste": "2026-12-28",
-"tysta": 1,
-"flaggade": 1
+"tysta": 0,
+"flaggade": 0
 },
 "USA": {
 "antal": 1596,
@@ -21,16 +21,14 @@
 "Europa": {
 "antal": 497,
 "senaste": "2026-12-28",
-"tysta": 43,
+"tysta": 42,
 "flaggade": 44
 }
 },
 "n": 2296,
-"silent": 50,
-"flagged": 54,
-"gone": [
-"KBR"
-],
+"silent": 48,
+"flagged": 53,
+"gone": [],
 "own_flagged": [],
 "issues": {
 "1COV.DE": [
@@ -61,7 +59,7 @@
 "tyst sedan 2026-12-23"
 ],
 "BPE.MI": [
-"tyst sedan 2026-12-23"
+"ingen kursdata (tom serie)"
 ],
 "BZU.MI": [
 "tyst sedan 2026-12-23"
@@ -124,9 +122,6 @@
 "tyst sedan 2026-12-22"
 ],
 "MONC.MI": [
-"tyst sedan 2026-12-23"
-],
-"NETEL.ST": [
 "tyst sedan 2026-12-23"
 ],
 "NEXI.MI": [
@@ -200,22 +195,22 @@
 "xcheck": [],
 "scan": {
 "Norden": {
-"har": 203,
+"har": 205,
 "antal": 205,
 "kalla": "2026-12-28",
-"skanning": "2026-12-28T23:05Z"
+"skanning": "2026-12-29T04:06Z"
 },
 "USA": {
 "har": 1591,
 "antal": 1599,
 "kalla": "2026-12-28",
-"skanning": "2026-12-28T23:05Z"
+"skanning": "2026-12-29T04:06Z"
 },
 "Europa": {
 "har": 316,
 "antal": 496,
 "kalla": "2026-12-28",
-"skanning": "2026-12-28T23:05Z"
+"skanning": "2026-12-29T04:06Z"
 }
 },
 "sources": {
