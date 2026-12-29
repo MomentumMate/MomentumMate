@@ -1,7 +1,7 @@
 # MomentumMate – handbok
 
-**Version 2026-11-23. Utgångspunkt för utvecklingsarbete 3.0.**
-Läsordning inför varje nytt utvecklingssteg: `docs/HANDBOK.md` (detta dokument) → `SPEC.md` (regelverket, facit) → `STATUS.md` (läget just nu) → `TESTPLAN_2.0.md` (prövade och planerade tester).
+**Version 2026-12-29. 3.0 (DESIGN_3.0 § 11, steg 0–9) är byggd; detta dokument beskriver appen som den ser ut efter ombyggnaden.**
+Läsordning inför varje nytt utvecklingssteg: `docs/HANDBOK.md` (detta dokument) → `SPEC.md` (regelverket, facit) → `STATUS.md` (läget just nu) → `TESTPLAN_2.0.md`/`TESTPLAN_3.0.md` (prövade och planerade tester). Designen för 3.0 står i `DESIGN_3.0.md` (claude.ai-projektet); kedjan för ärenden från appen i `docs/PROJEKTLEDAREN.md`.
 Samma fyra dokument ligger i claude.ai-projektet *MomentumMate* (mappen `claude/`) och i repots rot/`docs/`. Repot är sanningen för kod; projektet är sanningen för beslut.
 
 ---
@@ -28,14 +28,18 @@ Handelsrytm: **en gång i månaden**, på månadens sista stängning räknas fö
 
 | Fil | Roll |
 |---|---|
-| `index.html` | Hela appen (HTML + CSS + JS, ~5 000 rader). Versionssträng `APPV` (t.ex. `2026-11-20-l`); appen jämför mot startsidan och erbjuder omladdning. |
+| `index.html` | Hela appen (HTML + CSS + JS, ~4 000 rader efter städningen i steg 0). Versionssträng `APPV` (t.ex. `2026-12-29-x`); appen jämför mot startsidan och visar "Ny version" i varningsraden på Hem. |
+| `sw.js` | Service worker (steg 9): nätet först, sparar senaste lyckade app och datafiler för läget utan nät; visar webbpush-notiser och öppnar appen på rätt sida. |
+| `push.py` | Webbpush från Actions (pywebpush): typerna drift / provning / pl / news / test; prenumerationer i Actions-variabeln `PUSH_SUBS`, privat VAPID-nyckel i hemligheten `VAPID_PRIVATE`, publik nyckel i appen. Kontakt (`sub`) är bara värdnamnet `https://momentummate.github.io` – ingen e-post. |
+| `nasdaq100.txt` | Egen Nasdaq-100-lista (2026-12-29): läses när Nasdaq API inte svarar från GitHub (övriga gratiskällor blockerar Actions). Uppdateras vid Nasdaqs omläggningar; en ticker per rad. |
+| `docs/PROJEKTLEDAREN.md` | Instruktionen för den schemalagda projektledaruppgiften (ärenden från appen → gren `pl/N` → kvittens → Ta i drift). |
 | `scanner.py` | Skanningen: hämtar listor och kurser, räknar poäng, bygger `data.json`, kurshistorik per aktie (gren `hist`), daghandelslista och live-kurser (gren `live`). |
 | `backtest.py` | Backtestet (10 år, EODHD, P3-basis). Strategitester via `--strat`, paritetstest mot appen via `--tie`/`--parity`. |
 | `datacheck.py` | Daglig datakontroll → `datacheck.json`/`.md`. Rött = spärr i appen. |
 | `radar.py` | Institutionell radar (13F, 13D/G, ARK, FI-insyn, SEC Form 4) → `radar.json`, `cusip_map.json`. |
 | `analysts.py` | Riktkurser och upp-/nedgraderingar (Yahoo) för hela universumet → `analysts.json`, historik i `analysts_hist.json`. |
 | `parity_test.js` | Kör appens förslagsmotor och en oberoende referens skriven från SPEC på samma data; röd körning = appen avviker från SPEC. |
-| `SPEC.md`, `TESTPLAN_2.0.md`, `STATUS.md`, `docs/HANDBOK.md` | Dokumentationen (se avsnitt 0). |
+| `SPEC.md`, `TESTPLAN_2.0.md`, `TESTPLAN_3.0.md`, `STATUS.md`, `docs/HANDBOK.md` | Dokumentationen; speglas i claude.ai-projektets mapp `claude/` (där även `DESIGN_3.0.md`). |
 | `holdings.txt` | Aktier som ska finnas i universumet även om de inte fångas av någon indexlista. |
 | `markets_extra.json` | Egna börser/bevakningslistor som ägaren lagt till i appen. |
 | `radar_watch.json` | Förvaltarna radarn skuggar (24 st), redigeras i appen. |
@@ -52,7 +56,7 @@ Handelsrytm: **en gång i månaden**, på månadens sista stängning räknas fö
 | `datacheck.json` (main) | Datakontrollens utfall per aktie och marknad. | Varje natt efter handelsdag |
 | `radar.json` (main) | Radar. | Varje morgon |
 | `analysts.json`, `analysts_hist.json` (main) | Riktkurser för hela universumet (prioriterade dagligen, resten roterande, `asof`), riktkursändring per analyshus 30 d (`pt30`); historik i `_hist`. | Varje morgon (`analysts.yml`) |
-| `news.json` (news) | Nyhetsflöde (RSS + Google News) för marknad och innehav. | Var 15:e minut |
+| `news.json` (news) | Nyhetsflöde (RSS + Google News) för marknad och innehav: `feed` = 80 marknadsartiklar där svenska källor garanteras 30 platser (2026-12-29; skanningens 120-lista garanterar 40), `news` = per aktie. | Var 15:e minut |
 
 ### 2.3 GitHub Actions (Python 3.13)
 
@@ -66,12 +70,14 @@ GitHub kör schemalagda jobb timmar sent eller inte alls. Därför har de viktig
 | `analysts.yml` | 4 körtider | En per dygn (2026-11-23). `analysts.py`: prioriterade + 600 roterande; ändring av `.github/analysts_request.txt` ger fyllnadskörning av hela universumet. |
 | `test3.yml` | vid ändring av `.github/test3_request.txt` | Strategitester 3.0 parallellt; resultat på grenarna `test3-<namn>`. |
 | `daytrade.yml` | var 5:e min 12–21 UTC (i praktiken 1–2 ggr/dag) | Startas från appen ("Hämta dagens staplar"). |
-| `news.yml` | var 15:e min | – |
+| `news.yml` | var 15:e min | Pushar nya nyheter om innehav (typen Nyheter, av som standard) genom att jämföra med föregående `news.json`. |
+| `push.yml` | vid etiketten `kvittens` på ett ärende; manuell | Kvittensnotis från projektledaren; manuell provnotis (Inställningar → Notiser → Provnotis). |
 | `backtest.yml` | manuell | Val `strat` (gap/breadth/sector/invvol/all), parametrar; timeout 300 min. Resultat i loggen (facit) och `backtest.json` på gren `backtest`. |
-| `parity.yml` | vid ändring av index.html, parity_test.js, SPEC.md, data.json | Röd = appen avviker från SPEC. |
+| `parity.yml` | vid ändring av index.html, parity_test.js, SPEC.md, data.json – på `main` och på projektledarens grenar `pl/**` | Röd = appen avviker från SPEC. |
+| `datacheck.yml` (tillägg 2026-12-29) | – | Pushar "Spärr och drift" när kontrollen blir röd och "Prövning" fem dagar före månadens sista dag. `scan.yml` pushar vid misslyckad skanning. |
 | `diagnos.yml`, `lookup.yml` | manuell / från appen | Diagnos av tickers eller 13F-filer; uppslag av ny aktie. |
 
-Appen kan starta skanning, live-jobb, datakontroll, radar och uppslag direkt (kräver GitHub-token i Inställningar). **Säkerhet (2026-11-24):** repot är publikt (krävs för gratis Pages) – koden, dokumenten och marknadsdata syns, inte portföljernas antal/belopp (bara i telefonen) eller hemligheterna. Tokenen ska vara fine-grained, bara detta repo, Contents/Actions/Variables = Read and write, slutdatum ≤ 90 dagar; appen kontrollerar den (Inställningar → Kontrollera tokenen) och varnar 14 dagar före slutdatum. Säkerhetskopia: startsidan påminner när senaste export är äldre än 7 dagar; "Spara säkerhetskopia" laddar ner en JSON-fil. Kontot ska ha tvåstegsverifiering, main skydd mot force-push/radering, och Secret scanning/Push protection ska vara på. Token används också för att skriva `holdings.txt`, `markets_extra.json`, `radar_watch.json` och `live_watch.json`.
+Appen kan starta skanning, live-jobb, datakontroll, radar och uppslag direkt (kräver GitHub-token i Inställningar). **Säkerhet (2026-11-24):** repot är publikt (krävs för gratis Pages) – koden, dokumenten och marknadsdata syns, inte portföljernas antal/belopp (bara i telefonen) eller hemligheterna. Tokenen ska vara fine-grained, bara detta repo, **Contents, Actions, Variables och Issues = Read and write** (Issues krävs för projektledarkedjan – utan den släpper GitHub etiketterna tyst och modulen på Hem kan inte visa kvittenser; upptäckt 2026-12-29), slutdatum ≤ 90 dagar; appen kontrollerar den (Inställningar → Kontrollera tokenen) och varnar 14 dagar före slutdatum. Säkerhetskopia: startsidan påminner när senaste export är äldre än 7 dagar; "Spara säkerhetskopia" (Inställningar) laddar ner en JSON-fil som läses in via *Importera backup* (portföljmenyn, eller KOM IGÅNG när appen är tom) – välj filen eller klistra in texten. **Viktigt:** hemskärmsappen har egen lagring; tas ikonen bort från hemskärmen försvinner portföljerna, token och nyckel – exportera först, importera efter, lägg in token/nyckel och slå på notiserna igen. Kontot ska ha tvåstegsverifiering, main skydd mot force-push/radering, och Secret scanning/Push protection ska vara på. Token används också för att skriva `holdings.txt`, `markets_extra.json`, `radar_watch.json` och `live_watch.json`.
 
 ### 2.4 Datakällor och deras gränser
 
@@ -126,7 +132,7 @@ SPEC.md är facit; detta är sammanfattningen. Versionstabell: 1.0 (2026-11-04, 
 ## 4. Appens logik
 
 ### 4.1 Lagring och tillstånd
-- `P.ps[]` – portföljer: innehav `h` (ticker, antal, GAV, datum), transaktioner `tx`, regler, plan (senaste förslaget), månads-/kvartalsmarkörer, kassauppgift, insättningar/uttag `flows`, demo-objekt, logg.
+- `P.ps[]` – portföljer: innehav `h` (ticker, antal, GAV, datum), transaktioner `tx` (med courtage, valutakurs och belopp i kr sedan 2026-12-29; tak 2 000 rader), regler, plan (senaste förslaget), månads-/kvartalsmarkörer, kassauppgift, insättningar/uttag `flows`, **startpunkt `start`** (datum, innehavens värde, kassa – SPEC § 17), demo-objekt, logg.
 - `P.snap` – dagliga ögonblicksbilder av värde per portfölj (grund för avkastning och riskpanel; kräver att appen öppnas regelbundet).
 - `P.alloc` – kapital utanför strategin (allokeringsvyn).
 - `Ui` – vyläge (flikar, öppna rader). Inställningar (avgifter, Finnhub-nyckel, GitHub-token, intro) i separata nycklar.
@@ -142,7 +148,7 @@ SPEC.md är facit; detta är sammanfattningen. Versionstabell: 1.0 (2026-11-04, 
 7. Två knappar: **"Räkna om hela prövningen på dagens data"** (månadsskiftet) och **"Räkna om bara likaviktning och kassa"** (kvartal/nytt kapital).
 
 ### 4.3 Transaktionsloggen
-Varje förslagsrad loggas när den räknas (status öppen) och följs till genomförd (antal, kurs, datum, courtage enligt avgiftsinställningen), delvis genomförd, avstådd (✕ + orsak) eller ersatt. Affärer utanför förslaget loggas som avvikelse. Loggen är det enda out-of-sample-underlaget. Avkastning: tidsviktad ur ögonblicksbilderna, rensad för registrerade insättningar/uttag (annars approximation med nettoköp); jämförs med OMXSPI och MSCI World i SEK och med demoportföljen. "Institutionellt stöd" fylls av radarn.
+Varje förslagsrad loggas när den räknas (status öppen) och följs till genomförd (antal, kurs, datum, courtage enligt avgiftsinställningen), delvis genomförd, avstådd (✕ + orsak) eller ersatt. Affärer utanför förslaget loggas som avvikelse. Loggen är det enda out-of-sample-underlaget. Avkastning: **med startpunkt** (SPEC § 17, 2026-12-29) räknas hela portföljen inkl. kassa från startdatumet – UTV = värde − startvärde − insatt netto, % tidsviktat med insättningar/uttag som brytpunkter, CAGR först efter 12 månader (dessförinnan visas åldern i dagar); kassan förs ur loggen. Utan startpunkt: tidsviktad ur ögonblicksbilderna, rensad för registrerade insättningar/uttag, ingen CAGR. Jämförs med OMXSPI och MSCI World i SEK och med demoportföljen. "Institutionellt stöd" fylls av radarn.
 
 ### 4.4 Demoportföljen
 Ren modellportfölj utan avsteg: startkapital, placerar kassan själv vid nästa signal, utför varje order vid första skanning efter signalen till skanningens kurs med courtage (avgiftsinställningen) och slippage (0,05 % + 2 % × √(belopp/ADV), tak 3 %). Gör månadsprövning och likaviktning automatiskt. Räknas inte in i "Alla portföljer". Den är jämförelsenormen i loggen.
@@ -154,15 +160,16 @@ Avgiftsinställning: courtageplan (Avanza-nivåer m.fl.), växlingspåslag 0,266
 
 ## 5. Funktioner i appen, vy för vy
 
-### Hem
-Modulerna: påminnelse inför månadsprövningen (de fem sista dagarna i månaden), Portfölj (summa, dagens förändring), Rapporter 14 dagar (ägda aktier med rapport inom två veckor och deras snittrörelse vid rapport), Förslag (antal rader, status), Börsdesk, Daghandel, Radar, Nyheter, datastatus (senaste skanning per marknad, datakontroll, live-jobb – med startlänkar), versionskontroll.
+### Hem (3.0, DESIGN § 5)
+Ordning: **DRIFTSTATUS** (skanning · datakontroll · live på en rad: grönt OK eller rött kryss med åtgärden på raden under; orange kryss bara när datakontrollen inte körts ännu; (i) med flikarna Skanning/Datakontroll/Live; utan nät "INGEN KONTAKT · visar senast sparade") → varningsrad i orange, en i taget (token går ut · ny version · säkerhetskopia) → **PROJEKTLEDAREN** när en kvittens väntar (Ta i drift / Visa ändringen / Avvisa) → KOM IGÅNG utan token → **NYHETER** (rullande fält med åtta nyheter: innehav först, sedan svenska källor, momentum, övrigt; ägarens beslut 2026-12-29 att lägga den direkt under driftstatus) → **PORTFÖLJ** (summa inkl. kassa när startpunkt finns; en rad per portfölj med UTV · % · CAGR eller ålder) → **FÖRSLAG** (Väntar · Fönster öppet · Räknad · Klar · spärr; långtryck ger Räkna om hela prövningen / bara likaviktning och kassa / Transaktionsloggen) → BÖRSDESK · MOMENTUM 25 (topp 5) → RADAR (tre senaste händelserna, "N nya"). Borta sedan 2.0: Daghandel, Rapporter 14 dagar, Sök-modulen, det flytande versionsfältet.
 
 ### Portfölj
 - **Rullista** över portföljer + "Alla portföljer" + "Ny demoportfölj". Översikten visar varje portfölj som kort (värde, dagens, sedan start) och längst ner **ALLOKERING**: kapital i strategin mot kapital utanför (redigerbart), andel och vad en −50 %-nedgång i strategin betyder för hela kapitalet.
-- **Portföljvy**: hero (värde, dagens, avkastning, kassa), **innehavskort** (nummer = vikt, flagga + ticker, bolagsnamn, trendpil, värde/avkastning/kurs med dagsförändring, momentumstapel; utfällt: innehav med antal/GAV, graf, analytiker, signal, hållvillkor, nivåer, handelsplan, nyheter, radar, knappar).
+- **Portföljvy** (3.0, DESIGN § 6): hero (värde, UTV · % · CAGR, rader Idag och Start), flikarna **Innehav / Förslag N / Risk / Logg** med (i). Innehavskorten enligt aktiekortets stomme (§ 3): vikt · ticker · landskod … kurs · dagens %; bolagsnamn … innehav · avkastning; signal · rapportdatum … momentumstapel (orange). Innehav med gammal kurs märks INGEN KURS 7 D / AVNOTERAD · REGISTRERA.
 - **Förslag** (månadsprövningen) med rad för rad: SÄLJ/MINSKA/ÖKA/KÖP/BEHÅLL, belopp, antal, courtage, förklaring, ✕ för att avstå med orsak, "Registrera" vid genomförd affär.
 - **RISK** (SPEC § 15): exponering per marknad/valuta/sektor, vikt mot målvikt och band, volatilitet 60 d, nedgång från topp (nu och största), värsta/bästa dag, hållvillkorens läge, koncentrationsvarningar, marknadsbredd (andel över SMA200, positivt 12-1, upp i dag, per marknad).
-- **Portföljmeny**: Köp/sälj/flytta innehav, Innehav till skannern (`holdings.txt`), Transaktionslogg, Insättningar/uttag, Sätt startpunkt (portföljresultat från ett fast datum inkl. kassa – SPEC § 17, 2026-12-29), Regler, Avgifter, Kassa, Import/export, Byt namn/ta bort.
+- **Långtrycksmenyer** (steg 8, 500 ms, haptik; appens text är omarkerbar så iOS inte visar Kopiera/Slå upp): **portföljmenyn** på sidrubriken (Spara namn, Importera från bank, Analys för chatt, Regler, Avgifter, Signalutfall, Systerportfölj, Innehav till skannern (`holdings.txt`), Transaktionslogg, Insättningar/uttag, **Sätt startpunkt** (SPEC § 17), Exportera/Importera backup, Ta bort portfölj); **INNEHAV**-rubriken i kortet (Köp · Sälj · Omfördela · Ändra innehav · Flytta till portfölj); **SIGNALER** (Regelarket · Prövningens logg); **FLAGGOR** (förklaring per rad); FÖRSLAG på Hem (se ovan). Första besöket visar hinten "Håll in rubriken eller en sektion för fler val".
+- **Ark** (steg 7, DESIGN § 8): *Registrera order* (Köp/Sälj alltid grön/röd, Antal · Kurs · Datum åå/mm/dd med kalenderikon · Courtage, sammanställning med belopp, växling, stämpelskatt, ny vikt mot bandet; Spara / Avstå med orsak), *Bekräfta omräkning* (datakontroll, senaste stängning, portföljer, kassa att placera; Räkna om är avstängd vid röd kontroll), *Till projektledaren* (långtryck på MomentumMate i sidhuvudet).
 - **Demoportfölj**: DEMO-tagg, hero inkl. kassa, rader "⏳ automatiskt"/"✓ utförd", egen logg och jämförelse.
 
 ### Börsdesk
@@ -170,7 +177,7 @@ Modulerna: påminnelse inför månadsprövningen (de fem sista dagarna i månade
 - Rad: antal aktier · andel över SMA200 · snittpoäng topp 25 · antal daghandelskandidater.
 - **Flikar Momentum / Value / Daghandel** (2026-11-23; Price target borttagen 2026-11-25) – samma på Alla marknader och per marknad. Momentum 25 = topplistan (2.0) med länk till hela rankningen. Value = alla stabila långsiktiga vinnare 3 år (25 först, Visa fler) (minst 8 %/år, största ras ≤ 40 %, 2 av 3 år upp, över SMA200; ordnade efter årstakt × R²; fält `lt3`) – inte värdering. Price target – borttagen ur Börsdesken 2026-11-25 efter T12 (störst uppsida har gått sämst); riktkursen finns kvar på aktiekortet. Tidigare: alla aktier med riktkurs, störst uppsida mot konsensusriktkurs först (≥ 5 analytiker, uppsidan räknad mot appens senaste kurs, 50 i taget med Visa fler; med revideringar 30 d). Daghandel = kandidater och nästan-kandidater ordnade efter relativ volym. Sektorstyrkan ligger i Radarn (fliken Sektorstyrka). Allt utom Momentum 25 är information.
 - **Aktiekortets sidhuvud** (2026-11-24): på tickerns rad text Rapport ÅÅMMDD (gul), NYNOTERAD och DAGHANDEL (vita); därunder signalknappar STÖD/MOTSTÅND, VOLYMBALANS (grön = köpvolymen dominerar, röd = säljvolymen), NEDTREND, N % UNDER ATH, BLANKNING N% (röd ≥ 10 %, gul 5–10 %). LÄGRE TOPPAR, VIDGANDE/SMALNANDE står bara som text i det utfällda kortet; SVAG är borttagen. Tryck på en knapp eller text visar förklaringen i en ruta nederst. Allt är information.
-- **Aktiekortet** (samma överallt): sidhuvud som i portföljen; utfällt: graf med intervall **1D / 1V / 1M / 3M / 1Y / 2Y / 5Y**, ljusstakar/linje, volym, SMA50/200, stöd/motstånd, handelsplan (entry, stopp, mål ur ATR), hårkors; 1D ritas över hela handelsdagen (öppning–stängning i marknadens tid, svenska klockslag) och fylls på när staplar kommer; grafhuvudet visar samma kurs som sidhuvudet. Därunder Rapport (nästa datum, kursreaktion på de senaste åtta rapporterna), Rekylzon (Fibonacci 61,8–78,6 % av senaste stora uppgången, ogiltig under 78,6 %; även som lager i grafen), Analytiker (konsensusriktkurs, hög/låg, antal, rekommendation, uppsida, riktkurs mot 30 dagar, upp-/nedgraderingar 60 d), signal och hållvillkor, poängdelar, nivåer, nyheter, radar, "+ Portfölj"/"Handla idag".
+- **Aktiekortet** (3.0, DESIGN § 4 – samma stomme från alla sidor, aktiesidan `#/stock/TICKER` är samma kort utfällt): sektioner med rubrik och pil – OM BOLAGET → **GRAF** → HANDELSPLAN (12 rutor, Registrera order) → INNEHAV (bara portfölj) → SIGNALER → FLAGGOR → POÄNG 2.0 → RAPPORT → ANALYTIKER → RADAR → NYHETER; raderna i två raka kolumner (etikett 128 px · värde). **Grafen** (2026-12-29): intervallen **1D / 1V / 1M / 3M / 6M / 1Y / 3Y / 5Y** med intervallets utveckling i grönt/rött under varje flik; kurs · valutakod · tidsstämpel åå/mm/dd hh.mm i huvudet; tunn orange referenslinje vid intervallets startkurs (1D: föregående stängning), linjen grön över och röd under med toning; kant till kant med infällda kursfält i högerkanten (högsta/lägsta, M/S/ATH, senaste); SMA50 greige, SMA200 blå; tidsaxel per intervall; 1D ritas i kortet över hela handelsdagen (fylls på), i fullskärm bara över det som hänt. Tryck var som helst på grafen öppnar **fullskärm** (`#/chart/TICKER`, liggande – ritas roterad i stående läge): linje som standard, lagren Ljusstakar · Volym · Handelsplan · Rekyl · SMA50 · SMA200 i bården; handelsplanens etiketter visas vid tryck nära linjen; i 1D/1V får plan och nivåer aldrig vidga skalan. Sektionernas innehåll: RAPPORT (nästa datum, kursreaktion på de senaste åtta rapporterna), ANALYTIKER (konsensusriktkurs, hög/låg, antal, rekommendation, uppsida, riktkurs mot 30 dagar, upp-/nedgraderingar 60 d), SIGNALER (status, orsak, senaste/nästa prövning), FLAGGOR (volymbalans, stöd/motstånd, under ATH, blankning, struktur, lägre toppar, daghandel, nynoterad – långtryck förklarar), POÄNG 2.0, RADAR, NYHETER; rekylzonen (Fibonacci 61,8–78,6 %) finns som lager i grafen. Flaggchips, "+ Portfölj" och "Handla idag" är borta (§ 9).
 - Ny aktie: sök → "Slå upp" (Yahoo via Actions) → "Skicka till skannern".
 
 ### Daghandel (egen sida)
@@ -184,16 +191,16 @@ Kandidater över alla marknader; knapparna **Kandidater** (alla 5 + nästan-kand
 - Radarn är information. Som avgörare inom topp 20 testas den tidigast 2027 (kräver ett års egen logg).
 
 ### Nyheter
-Marknadsnyheter och nyheter per innehav/intressanta aktier, var 15:e minut.
+Rullistan Alla nyheter / Svenska källor, flikarna **Alla / Innehav / Kandidater / Marknad**, grupperat per dag; i *Alla* varvas innehav, kandidater och marknad inom varje dag (2026-12-29) så att inget flöde fyller sidan ensamt. Varje nyhet: ticker + ÄGS/KANDIDAT eller MARKNAD · klockslag, rubrik, källa; tryck öppnar källan. Svenska källor (DI/Dagens industri, EFN, Placera, Privata Affärer, Börskollen, Realtid, SVT, DN, Nordnet, Investing.com Sverige, MarketScreener Sverige, Google News börsen) garanteras 30 av 80 platser i flödet.
 
 ### Sök
 Fritext över universumet; träff leder till aktiekortet; ej funnen → uppslag via Actions.
 
 ### Inställningar
-Avgifter, Finnhub-nyckel, GitHub-token (kopplar appen till repot), **Notiser** (webbpush: Spärr och drift / Prövning / Projektledaren / Nyheter om innehav; kräver hemskärm och token; `push.py`, variabeln `PUSH_SUBS`, hemligheten `VAPID_PRIVATE`), intro av/på, export/import, versionsinfo, startlänkar för jobben, datastatus.
+Avgifter, Finnhub-nyckel, GitHub-token (kopplar appen till repot; kontroll och utgångsvarning), **Notiser** – strömbrytare i iOS-stil (grön på / grå av; inaktiv utan token eller stöd), chips per typ (Spärr och drift / Prövning / Projektledaren / Nyheter om innehav), Uppdatera valen och Provnotis när de är på; kräver att appen ligger på hemskärmen (iOS) – webbpush via `push.py`, variabeln `PUSH_SUBS`, hemligheten `VAPID_PRIVATE`. Säkerhetskopia (export), intro av/på, versionsinfo, startlänkar för jobben, datastatus.
 
 ### Projektledaren
-Långtryck på MomentumMate i sidhuvudet → ärende i GitHub → schemalagd Claude-uppgift bygger på gren `pl/N` och kvitterar → modulen PROJEKTLEDAREN på Hem → Ta i drift. Hela kedjan i `docs/PROJEKTLEDAREN.md`.
+Långtryck på MomentumMate i sidhuvudet → arket Fel / Ändring / Önskemål med text och upp till fyra skärmdumpar → GitHub-ärende (etiketterna `projektledaren` + `bug`/`change`/`wish`; bilderna i `issues/`) → den schemalagda Claude-uppgiften *MomentumMate projektledaren* (07.23 / 11.23 / 15.23 / 19.23) bygger på gren `pl/N`, väntar på grönt paritetstest och kvitterar (etiketten `kvittens` → notis) → modulen PROJEKTLEDAREN på Hem → **Ta i drift** kopierar filen/filerna till main, eller **Avvisa**. Uppgiften tar även ärenden utan etikett som kommer från appen. Loggen över körningar på grenen `pl-log`. Hela kedjan i `docs/PROJEKTLEDAREN.md`.
 
 ### Utan nät
 `sw.js` sparar senaste lyckade app och datafiler; DRIFTSTATUS visar "INGEN KONTAKT · visar senast sparade" och förslag räknas inte förrän nätet är tillbaka.
@@ -230,6 +237,8 @@ Beslutsregel (gäller varje test): Sharpe och Calmar högre än A på hela perio
 - 2026-11-11/16: radarn i Börsdesk-stil; 24 förvaltare, inga banker/privatpersoner, Form 4 i stället; riktkurser som information.
 - 2026-11-18: fyra strategitester körda – ingen ändring; radar/revideringar som avgörare 2027; överlevnadsbias/Börsdata avvaktar.
 - 2026-11-20: högerblocket på kort: två rader när aktien inte ägs; riktkurser bara på aktiekortet.
+- 2026-11-25: efter T11–T14 – 2.0 oförändrad; REKYLZONER bort från startsidan, Price target bort ur Börsdesken.
+- 2026-12-16 → 12-29: 3.0 enligt DESIGN_3.0 (palett, Hem, portfölj, Börsdesk, radar/nyheter, aktiekort och graf, ark, långtrycksmenyer, drift). Mate-bubblan, Signalutfall och systerportföljen behålls. Grönt/rött i ljusare nyanser (#5BD692/#F0485F). Portföljresultat från startpunkt (D) med start 1 januari 2027. Hemskärmsikonen: det gamla leendet omfärgat i orange. Radarns breddtak lämnas; Nasdaq-100 som egen listfil; svenska nyheters matchning avvaktar konkret fel.
 
 **Arbetssätt**
 1. Varje regel som kan påverka köp/sälj står i SPEC med körning och datum. Allt annat är information och får aldrig ändra en rad i förslaget.
@@ -241,11 +250,13 @@ Beslutsregel (gäller varje test): Sharpe och Calmar högre än A på hela perio
 
 ---
 
-## 8. Öppet läge inför 3.0
+## 8. Öppet läge efter 3.0 (2026-12-29)
 
 **Uppföljning**
-- 30 nov: första månadsprövningen under 2.0 – förslag, förklaringar, logg, ✕-flödet, demoportföljens automatik.
-- Kontroll av Form 4- och analytikerdata efter en veckas körningar; ARK:s tre gamla fondfiler.
+- Projektledarkedjan i skarp drift (första körning 29 dec 19.23): kvittenser, Ta i drift, `pl-log`.
+- 1 januari 2027: startpunkt per portfölj efter att innehaven rättats (backup → rätta innehav → Innehav till skannern → avgifter → kassa per konto → Sätt startpunkt 27/01/01); efter månadsprövningen 31 jan: kassan enligt loggen mot banken.
+- Månadsprövningarna loggas sedan 30 nov; avvikelse mot modellen och signalutfall utvärderas när några månader finns.
+- Kontroll av Form 4- och analytikerdata; ARK:s tre gamla fondfiler.
 - Dagsserien får dagens punkt först efter kvällens skanning (grafhuvudet visar livekurs med notering).
 
 **Kända begränsningar**
@@ -253,18 +264,19 @@ Beslutsregel (gäller varje test): Sharpe och Calmar högre än A på hela perio
 - Snapshots (avkastning, risk) kräver att appen öppnas regelbundet.
 - Backtestet bygger på dagens indexmedlemmar (överlevnadsbias) – förväntan halverad av det skälet.
 
-**Kandidater för 3.0 (inget beslutat)**
+**Kandidater efter 3.0 (inget beslutat)**
 - Strategitest hösten 2027 på loggens egna data: gapsäljning 22–25 %, omvänd volatilitet, radar som avgörare inom topp 20 (analytikerrevideringar struket efter T12 2026-11-25).
 - Överlevnadsfri data (Börsdata/Norgate) och lönsamhetsfilter (TESTPLAN § 2 D) – ägarens databeslut.
 - Avknoppningar i paritetstabellen.
-- Notiser (push) vid månadsfönster, gapfall i innehav, datafel.
+- Automatisk driftsättning från projektledaren när kedjan hållit några veckor.
+- Notis vid gapfall i innehav (övriga notiser finns sedan steg 9).
 
 ---
 
 ## 9. Hur ett nytt utvecklingssteg startar
 
-1. Läs `docs/HANDBOK.md`, `SPEC.md`, `STATUS.md`, `TESTPLAN_2.0.md` (i den ordningen).
+1. Läs `docs/HANDBOK.md`, `SPEC.md`, `STATUS.md`, `TESTPLAN_2.0.md`/`TESTPLAN_3.0.md` (i den ordningen); för gränssnittet `DESIGN_3.0.md` i projektet.
 2. Klona repot med push-behörighet; kontrollera `APPV` i `index.html` och senaste körningar i Actions (`gh run list`).
 3. Skriv ner ägarens önskemål som numrerad arbetslista; varje punkt som rör strategin får en beslutsregel i TESTPLAN före test.
-4. Arbeta i små versioner: ändra, syntaxkontroll, provrendera vid behov (Playwright mot lokal server fungerar), commit med attribution, push, bumpa `APPV`.
+4. Arbeta i små versioner: ändra, syntaxkontroll, provrendera vid behov (Playwright mot lokal server fungerar), commit med attribution, push, bumpa `APPV`. Testsviten efter varje större pass: paritetstest (båda datumlägena), T16, smoke på alla sidor, långtryck, service worker, backup-import.
 5. Uppdatera STATUS (läge och återstående lista) i slutet av varje arbetspass; SPEC bara när en regel ändras eller en byggnot tillkommer; TESTPLAN när ett test körs.
