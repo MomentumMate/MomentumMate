@@ -443,7 +443,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-29-s";
+const APPV="2026-12-29-t";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -1826,7 +1826,7 @@ function matchRow(name,tick,isin){const out=[];if(tick){const t=String(tick).tri
   const toks=norm(name).split(/[^a-z0-9]+/).filter(w=>w.length>=3&&!/^(ab|publ|inc|corp|ltd|class|ser|series)$/.test(w));
   if(toks.length){SL.forEach(s=>{const k=s._k,sc=toks.filter(w=>k.includes(w)).length/toks.length;if(sc>=.5&&!out.includes(s))out.push([sc+(norm(s.n).startsWith(toks[0])?.2:0),s])});}
   const a=out.filter(x=>Array.isArray(x)).sort((x,y)=>y[0]-x[0]).map(x=>x[1]);return out.filter(x=>!Array.isArray(x)).concat(a).slice(0,4)}
-function bkImportSheet(){sheet(`<h3>Importera backup</h3><p class="mu">Klistra in text. Ett <b>förslag</b> (mm_plan) läggs in i den portfölj det gäller. En <b>enskild portfölj</b> (som jag skickat) läggs till som ny och påverkar inga andra. En <b>exporterad backup</b> ersätter dina nuvarande portföljer.</p><input type="file" id="imf" accept=".json,application/json,text/plain" style="margin-bottom:8px"><textarea id="im" placeholder="…eller klistra in innehållet här"></textarea><button class="btn wide" id="img2" style="margin-top:8px">Importera</button>`,()=>{$("#imf").onchange=()=>{const f=$("#imf").files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("#im").value=r.result;toast("Filen är inläst – tryck Importera")};r.readAsText(f,"utf-8")};$("#img2").onclick=()=>{try{const raw=$("#im").value.trim();if(!raw){toast("Välj filen eller klistra in innehållet");return}const j=JSON.parse(raw);
+function bkImportSheet(){sheet(`<h3>Importera backup</h3><p class="mu">Klistra in text. Ett <b>förslag</b> (mm_plan) läggs in i den portfölj det gäller. En <b>enskild portfölj</b> (som jag skickat) läggs till som ny och påverkar inga andra. En <b>exporterad backup</b> ersätter dina nuvarande portföljer.</p><input type="file" id="imf" accept=".json,application/json,text/plain" style="margin-bottom:8px"><textarea id="im" placeholder="…eller klistra in innehållet här"></textarea><button class="btn wide" id="img2" style="margin-top:8px">Importera</button>`,()=>{$("#imf").onchange=()=>{const f=$("#imf").files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("#im").value=r.result;toast("Filen är inläst – tryck Importera")};r.readAsText(f,"utf-8")};$("#img2").onclick=()=>{try{let raw=$("#im").value.replace(/^\uFEFF/,"").trim();if(!raw){toast("Välj filen eller klistra in innehållet");return}const a=raw.indexOf("{"),z=raw.lastIndexOf("}");if(a>0||z<raw.length-1)raw=raw.slice(a,z+1);const j=JSON.parse(raw);
       if(j&&j.mm_rules){const names=[].concat(j.pf||[]).map(x=>String(x).toLowerCase()),hit=P.ps.filter(x=>names.includes(x.name.toLowerCase()));if(!hit.length)throw 0;
         hit.forEach(x=>{x.rules=Object.assign({},RULE_DEF,j.rules||{})});if(j.twin&&hit.length===2){hit[0].twin=hit[1].id;hit[1].twin=hit[0].id}
         save();closeSheet();location.hash="#/portfolio";route(true);toast("Reglerna är inlagda i "+hit.map(x=>x.name).join(" och "));return}
@@ -1841,7 +1841,7 @@ function importSheet(pid){if(isDemoP(getP(pid))){toast("Demoportföljen handlar 
   <input type="file" id="impf" accept=".csv,.txt,.tsv,text/csv,text/plain"><label class="fld" style="margin-top:8px"><span>…eller klistra in innehållet</span><textarea id="impt" placeholder="Namn;Antal;GAV;…"></textarea></label>
   <label class="fld"><span>Filen innehåller</span><select id="impm"><option value="hold">Innehav (aktuell lista)</option><option value="tx">Transaktioner (köp/sälj)</option></select></label>
   <button class="btn wide" id="impn">Läs in</button><div id="impx"></div>`,()=>{
-    const go=txt=>{if(/^\s*\{/.test(txt)){closeSheet();bkImportSheet();setTimeout(()=>{const e=$("#im");if(e)e.value=txt},50);toast("Det här är en säkerhetskopia – läs in den här");return}const rows=parseCSV(txt);if(rows.length<2){toast("Hittade inga rader");return}
+    const go=txt=>{if(/^[\s\uFEFF]*\{/.test(txt)||/"ps"\s*:\s*\[/.test(txt)||/"mm_(plan|portfolio|rules)"/.test(txt)){closeSheet();bkImportSheet();setTimeout(()=>{const e=$("#im");if(e)e.value=txt},50);toast("Det här är en säkerhetskopia – läs in den här");return}const rows=parseCSV(txt);if(rows.length<2){toast("Hittade inga rader");return}
       let hi=0,bs=-1;rows.slice(0,15).forEach((r,i)=>{const sc=r.filter(c=>Object.values(KW).some(l=>l.some(w=>norm(c).includes(w)))).length;if(sc>bs){bs=sc;hi=i}});
       IMP={hdr:rows[hi].map(x=>x.trim()),rows:rows.slice(hi+1),map:{},pid,mode:$("#impm").value};IMP.map=guessMap(IMP.hdr);impMapUI()};
     $("#impn").onclick=()=>{const fl=$("#impf").files[0],tx=$("#impt").value;if(fl){const r=new FileReader();r.onload=()=>go(r.result);r.readAsText(fl,"utf-8")}else if(tx.trim())go(tx);else toast("Välj en fil eller klistra in text")}})
