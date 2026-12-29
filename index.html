@@ -404,12 +404,16 @@ function indexData(){
 }
 async function loadData(){
   loadDataCheck().catch(()=>{});
-  try{const r=await fetch(DATA_URL+"?t="+Date.now());if(!r.ok)throw 0;const j=await r.json();if(!j.stocks)throw "old";return{d:j,demo:false,old:false}}
+  try{const r=await fetch(DATA_URL+"?t="+Date.now());if(!r.ok)throw 0;const j=await r.json();if(!j.stocks)throw "old";
+    OFFLINE=r.headers.get("x-mm-cache")?(r.headers.get("x-mm-saved")||"1"):null;   // service workern svarade ur cachen (steg 9)
+    return{d:j,demo:false,old:false}}
   catch(e){return{d:demo(),demo:true,old:e==="old"}}
 }
 /* Datakontroll (SPEC § 16, 2026-11-05): datacheck.json skrivs av datacheck.yml varje morgon. Är den röd eller äldre än 36 timmar
    visas "FÖRSLAG EJ VALIDERAT – DATAPROBLEM" i stället för handelsförslaget. Saknas filen helt (ny installation) spärras inget. */
-let DC=null;
+let DC=null,OFFLINE=null;
+/* Service worker (steg 9): sparar senaste lyckade datafiler; vid nätfel visas de med "visar senast sparade" (DESIGN § 13.5). Bara på webben, inte lokalt/file. */
+if("serviceWorker"in navigator&&/^https?:/.test(location.protocol)){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
 async function loadDataCheck(){try{const r=await fetch("datacheck.json?t="+Date.now());if(!r.ok){DC=null;return}const j=await r.json();DC=j&&j.status?j:null}catch(e){DC=null}}
 function dcExpected(){
   // Senaste tidpunkt då datakontrollen borde ha körts: 03:30 UTC natten efter en handelsdag (tis–lör).
@@ -429,6 +433,7 @@ function scanGate(){
   const behind=Object.entries(M).filter(([k,m])=>{if(m.n<20||m.ok>=0.8*m.n)return false;const top=Math.max(...Object.values(m.d));return top<0.9*m.n});
   return behind.length?`Skanningen (${hhmm(D.updated)}) saknar senaste stängningen ${need} för ${behind.map(([k,m])=>`${NAME[k]||k} (${m.ok} av ${m.n} aktier)`).join(", ")}. Förslaget skulle räknas på gamla kurser.`:null}
 function dataGate(){
+  if(OFFLINE)return`Ingen kontakt med data – appen visar senast sparade (${OFFLINE.length>1?hhmm(OFFLINE):"okänd tid"}). Förslag räknas inte på sparade data.`;
   const sg_=scanGate();if(sg_)return sg_;
   if(!DC)return null;
   if(DC.status==="red")return`Datakontrollen ${hhmm(DC.updated)} fann allvarliga problem: ${(DC.red||[]).map(esc).join(" · ")}`;
@@ -436,7 +441,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-29-j";
+const APPV="2026-12-29-k";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -695,6 +700,7 @@ addEventListener("hashchange",()=>route());
 const MH=(h,go,cls)=>`<div class="mh"><h2${cls?` class="${cls}"`:""}>${h}</h2>${go?`<span class="go">${IC.r}</span>`:""}</div>`;
 function driftHTML(){
   if(DEMO)return`<div class="mod"><div class="mh"><h2>DRIFTSTATUS</h2></div><div class="drow"><b class="dn">–</b> Ingen kontakt med data<span class="mu"> · visar demodata</span></div><div class="mu" style="font-size:12px;margin-top:6px;line-height:1.4">Kurser, förslag och nyheter kunde inte hämtas. Inget går att registrera förrän kontakten är tillbaka.</div><div class="acts" style="margin-top:10px"><button class="btn" data-act="reload" style="flex:1">Försök igen</button></div></div>`;
+  if(OFFLINE)return`<div class="mod"><div class="mh"><h2 class="dn">DRIFTSTATUS · INGEN KONTAKT</h2></div><div class="drow"><b class="dn">–</b> Data kan inte hämtas<span class="mu"> · visar senast sparade ${OFFLINE.length>1?esc(histStamp(Math.floor(Date.parse(OFFLINE)/1000),"1d")):""}</span></div><div class="mu" style="font-size:12px;margin-top:6px;line-height:1.4">Kurser och signaler är från senaste lyckade hämtningen. Förslag räknas inte förrän kontakten är tillbaka.</div><div class="acts" style="margin-top:10px"><button class="btn" data-act="reload" style="flex:1">Försök igen</button></div></div>`;
   const g=dataGate(),dcOk=DC&&DC.status!=="red",scanT=D.updated?hhmm(D.updated):"–",dcT=DC&&DC.updated?hhmm(DC.updated):"–";
   const X='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="vertical-align:-1px"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   const missing=!DC||(g&&!scanGate()&&DC.status!=="red");
