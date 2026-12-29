@@ -303,3 +303,7 @@ UTV 5 950 kr, % 4,64, CAGR visas inte vid 30 dagar, kassa 24 950 kr, värde 155 
 **Facit (oberoende räknat i Python, bisektion):** samma exempel som T16 fört till 2028-01-01 med oförändrat slutvärde 155 950: flöden −120 000 (2027-01-01), −30 000 (2027-01-15), +155 950 (2028-01-01) → **XIRR 4,00 %** (3,998). Till jämförelse TWR 4,64 %: insättningen kom in när portföljen redan stigit och förräntades sämre, därför lägre pengaviktad avkastning. Under 365 dagar visas ingen årstakt (samma praxis som CAGR).
 
 **Beslutsregel:** appens `pfXirr` ger 4,00 % (±0,02) för exemplet vid 2028-01-01 och null vid 2027-01-31 (30 dagar), i `pw/perf_test.js`. T16:s värden oförändrade. Paritetstestet grönt oförändrat.
+
+### T16b utfall (lokalt, `pw/perf_test.js`, 2026-12-29 20.20)
+
+XIRR 3,998 % vid 2028-01-01 (facit 4,00), null vid 30 dagar – facit träffat. T16 oförändrat (5 950 kr, 4,64 %). Paritetstestet grönt oförändrat. Byggt i app `2026-12-29-y`: raden "Din avkastning (XIRR)" i Logg-fliken, "efter 12 mån" under första året.

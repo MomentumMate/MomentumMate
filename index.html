@@ -741,6 +741,12 @@ function pfPerf(p,c,today){const st=p.start;if(!st||!st.d)return null;today=toda
   const sumFl=Object.values(flows).reduce((a,b)=>a+b,0),pnl=vNow-v0-sumFl,ret=(r-1)*100,days=Math.max(0,Math.round((Date.parse(today)-Date.parse(st.d))/864e5));
   const cagr=days>=365&&ret>-100?(Math.pow(1+ret/100,365/days)-1)*100:null;
   return{v:vNow,cash:cashNow,pnl,ret,cagr,days,start:st,flows:sumFl}}
+function pfXirr(p,c,today){const st=p.start;if(!st||!st.d)return null;today=today||todayISO();c=c||calc(p);
+  const t0=Date.parse(st.d),days=Math.round((Date.parse(today)-t0)/864e5);if(days<365)return null;
+  const cf=[[0,-((+st.v||0)+(+st.cash||0))]];(p.flows||[]).forEach(f=>{if(f.d&&f.d>st.d&&f.d<=today&&+f.amt)cf.push([(Date.parse(f.d)-t0)/864e5/365,-(+f.amt)])});
+  cf.push([days/365,c.tot+cashAt(p,st,today)]);
+  const npv=r=>cf.reduce((a,[t,v])=>a+v/Math.pow(1+r,t),0);let lo=-0.99,hi=10;if(npv(lo)*npv(hi)>0)return null;
+  for(let i=0;i<200;i++){const m=(lo+hi)/2;if(npv(lo)*npv(m)<=0)hi=m;else lo=m}return (lo+hi)/2*100}
 function pfSince(p,c){const demo=p.demo;
   if(!demo&&p.start){const x=pfPerf(p,c);if(x)return{v:x.v,cash:x.cash,pnl:x.pnl,ret:x.ret,cagr:x.cagr,days:x.days,start:x.start,day:c.day,dayPct:c.dayPct}}
   const v=demo?c.tot+(demo.cash||0):c.tot;
@@ -958,7 +964,7 @@ function logTab(p){
   else if(from){ret=twr(p,from);ox=idxRet("OMXSPI",from,to);wd=idxRet("WORLD",from,to,true);if(demoP){const a=demoP.demo.ser||[],b=a.find(y=>y[0]>=from);if(b&&b[1]>0)demo=(a[a.length-1][1]/b[1]-1)*100}}
   const startISO=p.demo?p.demo.start:from,skipped=L.filter(e=>e.st==="skipped").length,manual=L.filter(e=>e.st==="manual").length;
   const retMod=`<div class="mod"><div class="mh"><h2>AVKASTNING SEDAN START${startISO?" · "+lbl(startISO).toUpperCase():""}</h2></div>
-    <div class="kvr"><span>${esc(p.name)}${p.demo?"":" (tidsviktad)"}</span>${pct(ret)}</div>${perf?`<div class="kvr"><span>Utveckling i kronor</span><b class="${cls(perf.pnl)}">${(perf.pnl>=0?"+":"−")+kr(Math.abs(perf.pnl))} kr</b></div><div class="kvr"><span>Kassa enligt loggen</span><b>${kr(perf.cash)} kr</b></div>${perf.flows?`<div class="kvr"><span>Insatt netto sedan start</span><b>${(perf.flows>=0?"+":"−")+kr(Math.abs(perf.flows))} kr</b></div>`:""}`:""}
+    <div class="kvr"><span>${esc(p.name)}${p.demo?"":" (tidsviktad)"}</span>${pct(ret)}</div>${perf?`<div class="kvr"><span>Utveckling i kronor</span><b class="${cls(perf.pnl)}">${(perf.pnl>=0?"+":"−")+kr(Math.abs(perf.pnl))} kr</b></div><div class="kvr"><span>Kassa enligt loggen</span><b>${kr(perf.cash)} kr</b></div>${perf.flows?`<div class="kvr"><span>Insatt netto sedan start</span><b>${(perf.flows>=0?"+":"−")+kr(Math.abs(perf.flows))} kr</b></div>`:""}${(()=>{const x=pfXirr(p);return`<div class="kvr"><span>Din avkastning (XIRR)</span>${x!=null?`<b class="${cls(x)}">${sg(x,1).replace("%"," %")} per år</b>`:`<b class="mu">${perf.days>=365?"–":"efter 12 mån"}</b>`}</div>`})()}`:""}
     ${p.demo?"":`<div class="kvr"><span>Demo (modellen utan avsteg)</span>${pct(demo)}</div>`}
     <div class="kvr"><span>OMXSPI</span>${pct(ox)}</div><div class="kvr"><span>MSCI World i SEK</span>${pct(wd)}</div>
     ${p.demo?"":`<div class="kvr"><span>Avvikelse mot modellen</span><b>${ret!=null&&demo!=null?`<span class="${cls(ret-demo)}">${sg(ret-demo,1).replace("%"," pe")}</span>`:"–"}${skipped||manual?` · ${skipped?skipped+" avstådd"+(skipped>1?"a":""):""}${skipped&&manual?", ":""}${manual?manual+" utanför förslag":""}`:""}</b></div>`}
