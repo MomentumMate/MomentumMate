@@ -1267,17 +1267,23 @@ def fetch_feeds():
         except Exception as e:
             FEED_STATS[name] = 0
             print("Varning: RSS-källa misslyckades:", name, e)
-    SV = {"Dagens industri", "EFN", "Placera", "Privata Affärer", "Börskollen", "Realtid",
-          "SVT Ekonomi", "DN Ekonomi", "Nordnet", "Investing.com Sverige", "Investing.com Sverige (sök)",
-          "MarketScreener Sverige", "Google News – börsen idag", "Google News – börsen"}
     seen, res = set(), []
     for x in sorted(out, key=lambda x: -x["ts"]):
         k = x["u"] or x["h"]
         if k not in seen: seen.add(k); res.append(x)
-    # svenska källor garanteras minst 40 av 120 platser; resten fylls på tidsordning
-    sv = [x for x in res if x["src"] in SV][:40]
+    return sv_quota(res, 120, 40)
+
+SV_SOURCES = {"Dagens industri", "DI", "EFN", "Placera", "Privata Affärer", "Börskollen", "Realtid",
+              "SVT Ekonomi", "DN Ekonomi", "Nordnet", "Investing.com Sverige", "Investing.com Sverige (sök)",
+              "MarketScreener Sverige", "Google News – börsen idag", "Google News – börsen"}
+
+def sv_quota(res, n, n_sv):
+    """Svenska källor garanteras n_sv av n platser; resten fylls i tidsordning (2026-12-29: användes bara i
+    skanningen – det snabba nyhetsjobbet skar sedan till de 80 nyaste och tappade de svenska på kvällen)."""
+    res = sorted(res, key=lambda x: -x["ts"])
+    sv = [x for x in res if x["src"] in SV_SOURCES][:n_sv]
     svk = {x["u"] or x["h"] for x in sv}
-    rest = [x for x in res if (x["u"] or x["h"]) not in svk][:120 - len(sv)]
+    rest = [x for x in res if (x["u"] or x["h"]) not in svk][:n - len(sv)]
     return sorted(sv + rest, key=lambda x: -x["ts"])
 
 def index_series():
@@ -2558,7 +2564,7 @@ def news_live():
     with ThreadPoolExecutor(max_workers=4) as ex_:
         for t, items in ex_.map(one, want):
             if items: news[t] = sorted(items, key=lambda x: -x["ts"])[:8]
-    out = {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "feed": feed[:80], "news": news}
+    out = {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "feed": sv_quota(feed, 80, 30), "news": news}
     with open("news.json", "w", encoding="utf-8") as f: json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     print(f"Nyheter: {len(feed)} marknadsartiklar {dict(FEED_STATS)}; aktienyheter för {len(news)} av {len(want)} aktier")
 

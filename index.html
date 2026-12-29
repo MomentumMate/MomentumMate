@@ -445,7 +445,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-29-w";
+const APPV="2026-12-29-x";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -504,7 +504,7 @@ function snapshot(){let ch=false;P.snap=P.snap||{};P.ps.forEach(p=>{if(!p.h.leng
 function allTotals(){let tot=0,day=0,n=0,sg2={SELL:0,TRIM:0,BUY:0,WATCH:0};P.ps.forEach(p=>{if(p.demo)return;const c=calc(p);tot+=c.tot;day+=c.day;n+=p.h.length;c.rows.forEach(r=>{if(sg2[r.sig.k]!=null)sg2[r.sig.k]++})});return{tot,day,n,sg:sg2,dp:(tot-day)?day/(tot-day)*100:0}}
 
 /* ---------- NYHETER ---------- */
-const SV_SRC=/Dagens industri|EFN|Placera|Privata Affärer|Börskollen|Realtid|SVT|DN Ekonomi|Nordnet|Investing\.com Sverige|MarketScreener Sverige|börsen/i;
+const SV_SRC=/Dagens industri|^DI$|EFN|Placera|Privata Affärer|Börskollen|Realtid|SVT|DN Ekonomi|Nordnet|Investing\.com Sverige|MarketScreener Sverige|börsen/i;
 /* Koppla svenska marknadsnyheter till bolag: en rubrik som nämner "Volvo" eller "Ericsson"
    får den aktiens ticker, och därmed en gul aktieruta. Enbart svenska aktier matchas. */
 let SVN=null;
