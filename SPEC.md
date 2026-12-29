@@ -246,6 +246,14 @@ MSCI World i SEK (ETF:en URTH × USD/SEK), serier i `data.json` (`idx`). Modellp
 *2026-11-18 (app az):* insättningar och uttag kan registreras per portfölj (datum, belopp, notering); finns de används de i den tidsviktade avkastningen
 (logg, riskpanel, demojämförelse) i stället för approximationen; demojämförelsen visar verkliga portföljer tidsviktat.
 
+*2026-12-29 (app 29-i, ägarens beslut): **portföljresultat från en startpunkt.*** Varje verklig portfölj kan få en startpunkt (datum, innehavens värde i kr den dagen, kassa). Från startpunkten räknas:
+- **Värde** = innehav till senaste kurs + kassa. Kassan förs ur loggen: startkassa + insättningar − uttag − köp (belopp + courtage) + försäljningar (belopp − courtage); valutakursen vid affären sparas på transaktionen.
+- **UTV (kr)** = värde i dag − startvärde − insättningar + uttag sedan starten. Pengar ägaren satt in räknas aldrig som avkastning.
+- **%** = tidsviktad avkastning: värdeserien (startpunkt, appens dagliga ögonblicksbilder + kassan den dagen, i dag) delas vid varje insättning/uttag och delperiodernas avkastning kedjas. Courtage ingår som kostnad.
+- **CAGR** = (1 + %)^(365/dagar) − 1, visas först när startpunkten är 12 månader gammal; innan dess visas åldern ("48 d"). Startdatumet flyttar sig aldrig.
+- Utan startpunkt visas som tidigare värdet av nuvarande innehav mot anskaffningsvärdet, och CAGR visas inte (annualisering av korta perioder gav orimliga tal, t.ex. 226 % efter fyra veckor). Demoportföljen räknas som förut från sitt startkapital, med samma 12-månadersregel för CAGR.
+Information – ändrar ingen rad i förslaget. Testfall i TESTPLAN_3.0 § T16.
+
 ## 18. Paritet backtest ↔ app (lästa ur koden 2026-11-05)
 
 | Punkt | Backtest | Skanner/app |

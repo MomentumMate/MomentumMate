@@ -278,3 +278,14 @@ Rekylförtur ger något högre Sharpe och grundare nedgång men lägre tillväxt
 Vid 20 % kom 5 signaler (energi 2015, 2019, 2020 ×2; teknik 2026-02): rea-köpet slog universumet i 2 av 5 på 6 mån, **slog 2.0 i 0 av 5** på både 6 och 12 mån
 (snitt 6 mån: rea +2,7 %, universum +5,9 %, 2.0 +30,4 %). Stopp −25 % gjorde det sämre. Underlaget är litet och överlevnadsbias gynnar rea-köp,
 så T8 talar snarast **emot** en reaficka – men avgör inget. Analytikerfiltret prövas 2027 på data som nu samlas för hela universumet.
+
+## T16 Portföljresultat från startpunkt (ägarbeslut 2026-12-29, regel skriven före bygget)
+
+**Fråga:** räknar appen UTV, % och CAGR rätt för hela portföljen (innehav + kassa) från en fast startpunkt, rensat för insättningar/uttag och med courtage som kostnad?
+
+**Handräknat exempel (facit):** startpunkt 2027-01-01, innehav 100 000 kr, kassa 20 000 kr → startvärde 120 000. Ögonblicksbild 2027-01-10: innehav 104 000 → värde 124 000. Insättning 2027-01-15: +30 000. Köp 2027-01-16: 25 000 kr + courtage 50 → kassa 20 000 + 30 000 − 25 050 = 24 950. Ögonblicksbild 2027-01-31: innehav 131 000 → värde 155 950.
+- UTV = 155 950 − 120 000 − 30 000 = **5 950 kr**.
+- Tidsviktat: period 1: 124 000 / 120 000 = 1,033 33; period 2: 155 950 / (124 000 + 30 000) = 1,012 66; kedjat 1,046 55 → **+4,66 %** (enkel kvot 155 950/150 000 hade gett 3,97 % – fel, för insättningen räknas som bas).
+- CAGR: 30 dagar < 365 → **visas inte** ("30 d"). Med samma % efter 365 dagar: 4,66 %.
+
+**Beslutsregel:** appens `pfPerf` ger exakt UTV 5 950, % 4,66 (±0,01) och CAGR null för exemplet, körd i Playwright mot `index.html` med syntetisk portfölj (`pw/perf_test.js`). Faller testet byggs inte vidare förrän det är grönt. Paritetstestet (beslutsmotorn) ska vara grönt oförändrat – resultatet styr inget.
