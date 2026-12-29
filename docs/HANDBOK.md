@@ -162,7 +162,7 @@ Modulerna: påminnelse inför månadsprövningen (de fem sista dagarna i månade
 - **Portföljvy**: hero (värde, dagens, avkastning, kassa), **innehavskort** (nummer = vikt, flagga + ticker, bolagsnamn, trendpil, värde/avkastning/kurs med dagsförändring, momentumstapel; utfällt: innehav med antal/GAV, graf, analytiker, signal, hållvillkor, nivåer, handelsplan, nyheter, radar, knappar).
 - **Förslag** (månadsprövningen) med rad för rad: SÄLJ/MINSKA/ÖKA/KÖP/BEHÅLL, belopp, antal, courtage, förklaring, ✕ för att avstå med orsak, "Registrera" vid genomförd affär.
 - **RISK** (SPEC § 15): exponering per marknad/valuta/sektor, vikt mot målvikt och band, volatilitet 60 d, nedgång från topp (nu och största), värsta/bästa dag, hållvillkorens läge, koncentrationsvarningar, marknadsbredd (andel över SMA200, positivt 12-1, upp i dag, per marknad).
-- **Portföljmeny**: Köp/sälj/flytta innehav, Innehav till skannern (`holdings.txt`), Transaktionslogg, Insättningar/uttag, Regler, Avgifter, Kassa, Import/export, Byt namn/ta bort.
+- **Portföljmeny**: Köp/sälj/flytta innehav, Innehav till skannern (`holdings.txt`), Transaktionslogg, Insättningar/uttag, Sätt startpunkt (portföljresultat från ett fast datum inkl. kassa – SPEC § 17, 2026-12-29), Regler, Avgifter, Kassa, Import/export, Byt namn/ta bort.
 - **Demoportfölj**: DEMO-tagg, hero inkl. kassa, rader "⏳ automatiskt"/"✓ utförd", egen logg och jämförelse.
 
 ### Börsdesk

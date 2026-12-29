@@ -285,7 +285,13 @@ så T8 talar snarast **emot** en reaficka – men avgör inget. Analytikerfiltre
 
 **Handräknat exempel (facit):** startpunkt 2027-01-01, innehav 100 000 kr, kassa 20 000 kr → startvärde 120 000. Ögonblicksbild 2027-01-10: innehav 104 000 → värde 124 000. Insättning 2027-01-15: +30 000. Köp 2027-01-16: 25 000 kr + courtage 50 → kassa 20 000 + 30 000 − 25 050 = 24 950. Ögonblicksbild 2027-01-31: innehav 131 000 → värde 155 950.
 - UTV = 155 950 − 120 000 − 30 000 = **5 950 kr**.
-- Tidsviktat: period 1: 124 000 / 120 000 = 1,033 33; period 2: 155 950 / (124 000 + 30 000) = 1,012 66; kedjat 1,046 55 → **+4,66 %** (enkel kvot 155 950/150 000 hade gett 3,97 % – fel, för insättningen räknas som bas).
-- CAGR: 30 dagar < 365 → **visas inte** ("30 d"). Med samma % efter 365 dagar: 4,66 %.
+- Tidsviktat: period 1: 124 000 / 120 000 = 1,033 33; period 2: 155 950 / (124 000 + 30 000) = 1,012 66; kedjat 1,046 42 → **+4,64 %** (enkel kvot 155 950/150 000 hade gett 3,97 % – fel, för insättningen räknas som bas).
+- CAGR: 30 dagar < 365 → **visas inte** ("30 d"). Med samma % efter 365 dagar: 4,64 %.
 
-**Beslutsregel:** appens `pfPerf` ger exakt UTV 5 950, % 4,66 (±0,01) och CAGR null för exemplet, körd i Playwright mot `index.html` med syntetisk portfölj (`pw/perf_test.js`). Faller testet byggs inte vidare förrän det är grönt. Paritetstestet (beslutsmotorn) ska vara grönt oförändrat – resultatet styr inget.
+*Rättelse före körning (2026-12-29): handräkningen angav först 4,66 % – multiplikationsfel; 1,033 33 × 1,012 66 = 1,046 42.*
+
+**Beslutsregel:** appens `pfPerf` ger exakt UTV 5 950, % 4,64 (±0,01) och CAGR null för exemplet, körd i Playwright mot `index.html` med syntetisk portfölj (`pw/perf_test.js`). Faller testet byggs inte vidare förrän det är grönt. Paritetstestet (beslutsmotorn) ska vara grönt oförändrat – resultatet styr inget.
+
+### T16 utfall (lokalt, `pw/perf_test.js`, 2026-12-29)
+
+UTV 5 950 kr, % 4,64, CAGR visas inte vid 30 dagar, kassa 24 950 kr, värde 155 950 kr – facit träffat. Med samma serie förlängd till 365 dagar ges CAGR 4,64 %. Paritetstestet grönt oförändrat.

@@ -436,7 +436,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-29-h";
+const APPV="2026-12-29-i";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -446,12 +446,14 @@ function mergeLots(){(P.ps||[]).forEach(p=>{if("targetN" in p){delete p.targetN;
   let n=0;(P.ps||[]).forEach(p=>{const by={};const out=[];(p.h||[]).forEach(h=>{const e=by[h.t];if(e){const nq=e.q+h.q;e.c=nq?(e.q*e.c+h.q*h.c)/nq:e.c;e.q=nq;if(h.d&&(!e.d||h.d<e.d))e.d=h.d;n++}else{by[h.t]=h;out.push(h)}});p.h=out});if(n)save();return n}
 const getP=id=>P.ps.find(p=>p.id===id);
 try{mergeLots()}catch(e){}
-function _addHolding(p,t,q,c,d,ex){const h=p.h.find(x=>x.t===t);if(h){const nq=h.q+q;h.c=(h.q*h.c+q*c)/nq;h.q=nq;if(d<h.d)h.d=d}else p.h.push(Object.assign({t,q,c,d},ex||{}));p.tx.unshift({k:"buy",t,q,px:c,d});p.tx=p.tx.slice(0,100)}
-function _sellHolding(p,t,q,px,d){const h=p.h.find(x=>x.t===t);if(!h)return;q=Math.min(q,h.q);const s=S[t];p.re=(p.re||0)+(px-h.c)*q*fx(s?s.ccy:(h.ccy||"SEK"));h.q-=q;if(h.q<=1e-9)p.h=p.h.filter(x=>x!==h);p.tx.unshift({k:"sell",t,q,px,d});p.tx=p.tx.slice(0,100)}let MIR=true,MIRNOTE="";
+/* Transaktionen sparar courtage (fee), valutakursen vid affären (fxr) och beloppet i kr (sek) så att kassan kan föras från startpunkten (SPEC § 17, 2026-12-29). */
+function txRec(k,t,q,px,d,fee,ccy){const F=fx(ccy||"SEK");return{k,t,q,px,d,fee:+fee||0,fxr:F,sek:Math.round(q*px*F*100)/100,ts:Date.now()}}
+function _addHolding(p,t,q,c,d,ex,fee){const h=p.h.find(x=>x.t===t);if(h){const nq=h.q+q;h.c=(h.q*h.c+q*c)/nq;h.q=nq;if(d<h.d)h.d=d}else p.h.push(Object.assign({t,q,c,d},ex||{}));const s=S[t];p.tx.unshift(txRec("buy",t,q,c,d,fee,s?s.ccy:((ex&&ex.ccy)||(h&&h.ccy)||"SEK")));p.tx=p.tx.slice(0,2000)}
+function _sellHolding(p,t,q,px,d,fee){const h=p.h.find(x=>x.t===t);if(!h)return;q=Math.min(q,h.q);const s=S[t];p.re=(p.re||0)+(px-h.c)*q*fx(s?s.ccy:(h.ccy||"SEK"));h.q-=q;if(h.q<=1e-9)p.h=p.h.filter(x=>x!==h);p.tx.unshift(txRec("sell",t,q,px,d,fee,s?s.ccy:(h.ccy||"SEK")));p.tx=p.tx.slice(0,2000)}let MIR=true,MIRNOTE="";
 const takeMir=()=>{const n=MIRNOTE;MIRNOTE="";return n};
 function mirrorOp(p,fn){if(!MIR||!p.twin)return;const tw=getP(p.twin);if(!tw)return;fn(tw);MIRNOTE=` (och i “${tw.name}”)`}
-function addHolding(p,t,q,c,d,ex){_addHolding(p,t,q,c,d,ex);try{logTrade(p,t,"buy",q,c,d)}catch(e){}mirrorOp(p,tw=>_addHolding(tw,t,q,c,d,ex))}
-function sellHolding(p,t,q,px,d){_sellHolding(p,t,q,px,d);try{logTrade(p,t,"sell",q,px,d)}catch(e){}mirrorOp(p,tw=>{if(tw.h.find(x=>x.t===t))_sellHolding(tw,t,q,px,d)})}
+function addHolding(p,t,q,c,d,ex,fee){_addHolding(p,t,q,c,d,ex,fee);try{logTrade(p,t,"buy",q,c,d)}catch(e){}mirrorOp(p,tw=>_addHolding(tw,t,q,c,d,ex,fee))}
+function sellHolding(p,t,q,px,d,fee){_sellHolding(p,t,q,px,d,fee);try{logTrade(p,t,"sell",q,px,d)}catch(e){}mirrorOp(p,tw=>{if(tw.h.find(x=>x.t===t))_sellHolding(tw,t,q,px,d,fee)})}
 
 /* Signalen bygger ENBART på rankning och regelmotorn. Den tidigare heuristiken (RSI-tak,
    SMA50/MACD, fallande vinst, BEVAKA) var aldrig validerad och orsakade motsägelser mot
@@ -710,18 +712,36 @@ function warnRowHTML(){if(DEMO)return"";
     if(dd==null||dd>=7)return`<div class="wrow" data-act="backup"><b>${dd==null?"Ingen säkerhetskopia sparad":"Säkerhetskopian är "+dd+" dagar gammal"}</b><span class="mu"> · </span><span>Exportera</span>${IC.r}</div>`}
   return""}
 /* Avkastning sedan start per portfölj: UTV i kr, % och CAGR (årstakt från första innehavsdatum/demostart; "–" under 30 dagar). */
-function pfSince(p,c){const demo=p.demo;const v=demo?c.tot+(demo.cash||0):c.tot;
+/* Portföljresultat från startpunkt (SPEC § 17, 2026-12-29). p.start = {d, v (innehav kr), cash, set (ms)}.
+   Kassan förs ur loggen; värdeserien = startpunkt + ögonblicksbilder (+ kassan den dagen) + i dag; tidsviktat med insättningar/uttag som brytpunkter. */
+function txSince(p,st){return(p.tx||[]).filter(x=>x.d&&(x.d>st.d||(x.d===st.d&&(x.ts||0)>(st.set||0))))}
+function txSek(x){return typeof x.sek==="number"?x.sek:x.q*x.px*((S[x.t]||{}).ccy?fx(S[x.t].ccy):1)}
+function cashAt(p,st,date){let c=st.cash||0;(p.flows||[]).forEach(f=>{if(f.d&&f.d>st.d&&f.d<=date)c+=+f.amt||0});
+  txSince(p,st).forEach(x=>{if(x.d>date)return;const a=txSek(x),fee=+x.fee||0;c+=x.k==="sell"?a-fee:-(a+fee)});return c}
+function pfPerf(p,c,today){const st=p.start;if(!st||!st.d)return null;today=today||todayISO();c=c||calc(p);
+  const v0=(+st.v||0)+(+st.cash||0),cashNow=cashAt(p,st,today),vNow=c.tot+cashNow;
+  const flows={};(p.flows||[]).forEach(f=>{if(f.d&&f.d>st.d&&f.d<=today)flows[f.d]=(flows[f.d]||0)+(+f.amt||0)});
+  const ser=[[st.d,v0]];((P.snap&&P.snap[p.id])||[]).forEach(x=>{if(x[0]>st.d&&x[0]<today)ser.push([x[0],x[1]+cashAt(p,st,x[0])])});
+  if(today>st.d)ser.push([today,vNow]);
+  let r=1;for(let i=1;i<ser.length;i++){const d0=ser[i-1][0],d1=ser[i][0];let fl=0;for(const d in flows)if(d>d0&&d<=d1)fl+=flows[d];const base=ser[i-1][1]+fl;if(base>0)r*=ser[i][1]/base}
+  const sumFl=Object.values(flows).reduce((a,b)=>a+b,0),pnl=vNow-v0-sumFl,ret=(r-1)*100,days=Math.max(0,Math.round((Date.parse(today)-Date.parse(st.d))/864e5));
+  const cagr=days>=365&&ret>-100?(Math.pow(1+ret/100,365/days)-1)*100:null;
+  return{v:vNow,cash:cashNow,pnl,ret,cagr,days,start:st,flows:sumFl}}
+function pfSince(p,c){const demo=p.demo;
+  if(!demo&&p.start){const x=pfPerf(p,c);if(x)return{v:x.v,cash:x.cash,pnl:x.pnl,ret:x.ret,cagr:x.cagr,days:x.days,start:x.start,day:c.day,dayPct:c.dayPct}}
+  const v=demo?c.tot+(demo.cash||0):c.tot;
   const pnl=demo?v-demo.cap:c.pnl,ret=demo?(demo.cap?(v/demo.cap-1)*100:0):c.ret;
-  let d0=demo?demo.start:null;if(!demo)(p.h||[]).forEach(h=>{if(h.d&&(!d0||h.d<d0))d0=h.d});(p.flows||[]).forEach(fl=>{if(fl.d&&(!d0||fl.d<d0))d0=fl.d});
-  const days=d0?(Date.now()-Date.parse(d0))/864e5:0,cagr=days>=30&&ret>-100?(Math.pow(1+ret/100,365/days)-1)*100:null;
-  return{v,pnl,ret,cagr,day:c.day,dayPct:c.dayPct}}
+  // Utan startpunkt: värdet av nuvarande innehav mot anskaffningsvärdet; ingen CAGR (korta perioder gav orimliga tal). Demo: från startkapitalet, CAGR efter 12 månader.
+  const d0=demo?demo.start:null,days=d0?Math.round((Date.now()-Date.parse(d0))/864e5):null,cagr=days!=null&&days>=365&&ret>-100?(Math.pow(1+ret/100,365/days)-1)*100:null;
+  return{v,pnl,ret,cagr,days,day:c.day,dayPct:c.dayPct}}
+const cagrCol=x=>x.cagr!=null?[sg(x.cagr,1).replace("%"," %"),cls(x.cagr)]:[x.days!=null&&(x.start||x.days>0)?`${x.days} d`:"–","mu"];
 function homePfHTML(){
   if(!P.ps.length)return`<div class="mod" data-go="#/portfolio">${MH("PORTFÖLJ",true)}<div class="k">Inga portföljer ännu. Lägg till det du äger, eller låt nästa prövning fylla en portfölj från kassan.</div><div class="acts" style="margin-top:10px"><button class="btn" data-act="newport" style="flex:1">Ny portfölj</button><button class="btn ghost" data-act="pimport" style="flex:1">Importera</button></div></div>`;
-  const items=P.ps.map(p=>{const c=calc(p);return{p,c,x:pfSince(p,c)}}),real=items.filter(i=>!i.p.demo),tot=real.reduce((a,i)=>a+i.c.tot,0);
+  const items=P.ps.map(p=>{const c=calc(p);return{p,c,x:pfSince(p,c)}}),real=items.filter(i=>!i.p.demo),tot=real.reduce((a,i)=>a+i.x.v,0);   // inkl. kassa för portföljer med startpunkt
   const col=(v,c)=>`<span class="col ${c||""}">${v}</span>`;
   return`<div class="mod" data-go="#/portfolio">${MH("PORTFÖLJ",true)}<div class="big" style="white-space:nowrap">${kr(tot)} kr</div>
    <div class="pfrows hm"><div class="pfr hd"><span class="nm"></span>${col("UTV")}${col("%")}${col("CAGR")}</div>
-   ${items.map(({p,x})=>`<div class="pfr" data-go="#/portfolio/${p.id}"><span class="nm">${esc(p.name).toUpperCase()}</span>${col((x.pnl>=0?"+":"−")+kr(Math.abs(x.pnl)),cls(x.pnl))}${col(sg(x.ret,1).replace("%"," %"),cls(x.ret))}${col(x.cagr==null?"–":sg(x.cagr,1).replace("%"," %"),x.cagr==null?"mu":cls(x.cagr))}</div>`).join("")}</div></div>`}
+   ${items.map(({p,x})=>`<div class="pfr" data-go="#/portfolio/${p.id}"><span class="nm">${esc(p.name).toUpperCase()}</span>${col((x.pnl>=0?"+":"−")+kr(Math.abs(x.pnl)),cls(x.pnl))}${col(sg(x.ret,1).replace("%"," %"),cls(x.ret))}${col(...cagrCol(x))}</div>`).join("")}</div></div>`}
 /* Förslag-modulens lägen (§ 5): Väntar → Fönster öppet → Räknad (rader kvar) → Klar; fönster passerat utan omräkning; spärr. Aggregerat över verkliga portföljer. */
 function homePropHTML(){
   const real=P.ps.filter(p=>!p.demo);if(!real.length)return"";
@@ -792,7 +812,7 @@ const PFCOLS=`<span class="col hd">UTV</span><span class="col hd">%</span><span 
 function pfBlock(p,c,x,big){const col=(v,cl)=>`<span class="col ${cl||""}">${v}</span>`;
   return`<div class="pfr" style="align-items:baseline;gap:6px"><span class="nm" style="font-size:${big?29:(Math.abs(x.v)>=1e7?27:31)}px;font-weight:700;letter-spacing:${big?-1:-1.3}px;color:var(--tx);text-transform:none;white-space:nowrap;overflow:visible;text-overflow:clip;flex:1 0 auto">${kr(x.v)} <span style="font-size:${big?13:12}px;font-weight:600;letter-spacing:0;color:var(--mu)">SEK</span></span>${PFCOLS}</div>
   <div class="pfr"><span class="nm lab">Idag</span>${col((x.day>=0?"+":"−")+kr(Math.abs(x.day)),cls(x.day))}${col(sg(x.dayPct,1).replace("%"," %"),cls(x.dayPct))}${col("–","mu")}</div>
-  <div class="pfr"><span class="nm lab">Start</span>${col((x.pnl>=0?"+":"−")+kr(Math.abs(x.pnl)),cls(x.pnl))}${col(sg(x.ret,1).replace("%"," %"),cls(x.ret))}${col(x.cagr==null?"–":sg(x.cagr,1).replace("%"," %"),x.cagr==null?"mu":cls(x.cagr))}</div>`}
+  <div class="pfr"><span class="nm lab">Start</span>${col((x.pnl>=0?"+":"−")+kr(Math.abs(x.pnl)),cls(x.pnl))}${col(sg(x.ret,1).replace("%"," %"),cls(x.ret))}${col(...cagrCol(x))}</div>`}
 function vPortOverview(){
   if(Ui.pfReorder){pfReorderView();return}
   const items=P.ps.map(p=>{const c=calc(p);return{p,c,x:pfSince(p,c)}}),real=items.filter(i=>!i.p.demo);
@@ -888,19 +908,20 @@ function riskTab(p,c){
   ${M("MARKNADSBREDD · UNIVERSUM",`<div class="kvr"><span>Över SMA200</span><b>${f(br.a200,0)} %</b></div><div class="kvr"><span>Positivt 12-1</span><b>${f(br.pos,0)} %</b></div><div class="kvr"><span>Upp i dag</span><b>${f(br.up,0)} %</b></div><div class="kvr"><span>Norden / USA / Europa</span><b>${["Norden","USA","Europa"].map(k=>br.by[k]?f(br.by[k].a/br.by[k].n*100,0):"–").join(" · ")} %</b></div><div class="mu" style="font-size:11px;margin-top:6px">Information – inget här ändrar en rad i förslaget (SPEC § 15). Risknivån styrs av hur stor del av kapitalet som ligger i strategin.</div>`)}`}
 /* Logg-fliken (SPEC § 17): avkastning sedan start mot Demo / OMXSPI / MSCI World, avvikelse mot modellen; transaktioner med filter. */
 function logTab(p){
-  const L=logEntries(p).slice().sort((a,b)=>(b.dD||b.pd)<(a.dD||a.pd)?-1:1),from=L.length?L.reduce((m,e)=>e.pd<m?e.pd:m,L[0].pd):null,to=scanISO();
+  const L=logEntries(p).slice().sort((a,b)=>(b.dD||b.pd)<(a.dD||a.pd)?-1:1),perf=!p.demo&&p.start?pfPerf(p):null,from=perf?p.start.d:(L.length?L.reduce((m,e)=>e.pd<m?e.pd:m,L[0].pd):null),to=scanISO();
   const MN=["jan","feb","mar","apr","maj","jun","jul","aug","sep","okt","nov","dec"],lbl=iso=>{if(!iso)return"";const d=new Date(iso+"T12:00:00Z");return d.getUTCDate()+" "+MN[d.getUTCMonth()]};
   const pct=v=>v==null?'<b class="mu">–</b>':`<b class="${cls(v)}">${sg(v,1).replace("%"," %")}</b>`;
   let ret=null,demo=null,ox=null,wd=null,demoP=P.ps.find(x=>x.demo&&x.demo.start);
   if(p.demo){const d=p.demo,a=d.ser||[];ret=a.length?(a[a.length-1][1]/d.cap-1)*100:null;ox=idxRet("OMXSPI",d.start,to);wd=idxRet("WORLD",d.start,to,true)}
+  else if(perf){ret=perf.ret;ox=idxRet("OMXSPI",from,to);wd=idxRet("WORLD",from,to,true);if(demoP){const a=demoP.demo.ser||[],b=a.find(y=>y[0]>=from);if(b&&b[1]>0)demo=(a[a.length-1][1]/b[1]-1)*100}}
   else if(from){ret=twr(p,from);ox=idxRet("OMXSPI",from,to);wd=idxRet("WORLD",from,to,true);if(demoP){const a=demoP.demo.ser||[],b=a.find(y=>y[0]>=from);if(b&&b[1]>0)demo=(a[a.length-1][1]/b[1]-1)*100}}
   const startISO=p.demo?p.demo.start:from,skipped=L.filter(e=>e.st==="skipped").length,manual=L.filter(e=>e.st==="manual").length;
   const retMod=`<div class="mod"><div class="mh"><h2>AVKASTNING SEDAN START${startISO?" · "+lbl(startISO).toUpperCase():""}</h2></div>
-    <div class="kvr"><span>${esc(p.name)}${p.demo?"":" (tidsviktad)"}</span>${pct(ret)}</div>
+    <div class="kvr"><span>${esc(p.name)}${p.demo?"":" (tidsviktad)"}</span>${pct(ret)}</div>${perf?`<div class="kvr"><span>Utveckling i kronor</span><b class="${cls(perf.pnl)}">${(perf.pnl>=0?"+":"−")+kr(Math.abs(perf.pnl))} kr</b></div><div class="kvr"><span>Kassa enligt loggen</span><b>${kr(perf.cash)} kr</b></div>${perf.flows?`<div class="kvr"><span>Insatt netto sedan start</span><b>${(perf.flows>=0?"+":"−")+kr(Math.abs(perf.flows))} kr</b></div>`:""}`:""}
     ${p.demo?"":`<div class="kvr"><span>Demo (modellen utan avsteg)</span>${pct(demo)}</div>`}
     <div class="kvr"><span>OMXSPI</span>${pct(ox)}</div><div class="kvr"><span>MSCI World i SEK</span>${pct(wd)}</div>
     ${p.demo?"":`<div class="kvr"><span>Avvikelse mot modellen</span><b>${ret!=null&&demo!=null?`<span class="${cls(ret-demo)}">${sg(ret-demo,1).replace("%"," pe")}</span>`:"–"}${skipped||manual?` · ${skipped?skipped+" avstådd"+(skipped>1?"a":""):""}${skipped&&manual?", ":""}${manual?manual+" utanför förslag":""}`:""}</b></div>`}
-    <div class="mu" style="font-size:11px;margin-top:6px">${p.demo?"Efter courtage och slippage, inkl. kassa.":`Tidsviktat ur appens dagliga ögonblicksbilder, rensat för ${flowsFor(p).src}. Kräver att appen öppnats regelbundet.`}</div></div>`;
+    <div class="mu" style="font-size:11px;margin-top:6px">${p.demo?"Efter courtage och slippage, inkl. kassa.":perf?`Hela portföljen inkl. kassa från startpunkten ${esc(p.start.d)} (${perf.days} dagar): tidsviktat med insättningar/uttag som brytpunkter, courtage som kostnad (SPEC § 17). Kassan förs ur loggen – registrera insättningar och uttag.`:`Tidsviktat ur appens dagliga ögonblicksbilder, rensat för ${flowsFor(p).src}. Kräver att appen öppnats regelbundet. Sätt en startpunkt i portföljmenyn för att räkna hela portföljen inkl. kassa.`}</div></div>`;
   const filt=Ui.lfilt||"all",F={all:"Alla",open:"Öppna",skipped:"Avstådda",dev:"Avvikelser"};
   const rows=L.filter(e=>filt==="all"||(filt==="open"&&e.st==="open")||(filt==="skipped"&&e.st==="skipped")||(filt==="dev"&&["skipped","manual","superseded"].includes(e.st)));
   const stTxt=e=>e.st==="done"?["Genomförd",`${f(e.qD,0)} st à ${f(e.pxD)}`]:e.st==="partial"?["Delvis",`${f(e.qD,0)} av ${f(e.qP,0)} st`]:e.st==="open"?["Öppen",`${f(e.qP,0)} st`]:e.st==="skipped"?["Avstådd",e.note||""]:e.st==="manual"?["Avvikelse","utanför förslag"]:["Ersatt",`${f(e.qP,0)} st`];
@@ -1112,7 +1133,7 @@ function orderSheet(a){
     $("#o_go").onclick=()=>{const q=parseFloat($q.value),px=parseFloat($px.value),d=$("#o_d").value||todayISO(),fee=parseFloat($fee.value)||0;if(!(q>0)||!(px>0)){toast("Ange antal och kurs");return}
       let pp=curP();if(!pp){if($("#o_p")&&$("#o_p").value==="_new"){pp={id:uid(),name:($("#o_pn").value||"").trim()||"Min portfölj",h:[],tx:[],re:0};P.ps.push(pp)}else{toast("Välj portfölj");return}}
       if(side==="sell"&&!pp.h.find(x=>x.t===t)){toast((s?s.d:t)+" finns inte i "+pp.name);return}
-      const one=x=>{if(side==="sell"){if(!x.h.find(y=>y.t===t))return;sellHolding(x,t,q,px,d)}else addHolding(x,t,q,px,d,s?{}:Object.assign({},it&&it.n?{n:it.n}:{},it&&it.ccy?{ccy:it.ccy}:{}));
+      const one=x=>{if(side==="sell"){if(!x.h.find(y=>y.t===t))return;sellHolding(x,t,q,px,d,fee)}else addHolding(x,t,q,px,d,s?{}:Object.assign({},it&&it.n?{n:it.n}:{},it&&it.ccy?{ccy:it.ccy}:{}),fee);
         if(it){x.archive=x.archive||[];x.archive.unshift({t,n:s?s.n:(it.n||t),a:it.a,q,px,ccy:ccyIso,why:it.why||"",given:a.plan?a.plan.date||"":"",title:a.plan?a.plan.title||"":"",done:d,amt:q*px*F,fee});
           if(x.plan&&x.plan.items){const ix=x.plan.items.findIndex(y=>y.t===it.t&&y.a===it.a);if(ix>=0)x.plan.items.splice(ix,1)}}};
       const both=tw&&$("#o_tw")&&$("#o_tw").checked;MIR=false;try{one(pp);if(both)one(tw)}finally{MIR=true}
@@ -1201,11 +1222,12 @@ function moveSheet(pid,t,pre){
 function newPortSheet(){sheet(`<h3>Ny portfölj</h3><label class="fld"><span>Namn</span><input id="np" placeholder="t.ex. Långsiktigt, Daghandel, ISK…"></label><button class="btn wide" id="npg">Skapa</button>`,()=>{$("#npg").onclick=()=>{const p={id:uid(),name:$("#np").value.trim()||"Min portfölj",h:[],tx:[],re:0};P.ps.push(p);P.cur=p.id;save();closeSheet();location.hash="#/portfolio/"+p.id;route()};setTimeout(()=>$("#np").focus(),100)})}
 function pmenuSheet(pid){
   const p=getP(pid);sheet(`<h3>${esc(p.name)}</h3><label class="fld"><span>Byt namn</span><input id="rn" value="${esc(p.name)}"></label>
-  <div class="acts" style="margin:0 0 14px"><button class="btn sm" id="rng">Spara namn</button><button class="btn sm" data-act="imp" data-pid="${pid}">Importera från bank</button><button class="btn sm" id="cxp">Analys för chatt</button><button class="btn sm" id="rls">Regler…</button><button class="btn sm ghost" id="fes">Avgifter…</button><button class="btn sm ghost" id="sgs">Signalutfall…</button>${p.twin&&getP(p.twin)?'<button class="btn sm ghost" id="tws">Systerportfölj</button>':""}<button class="btn sm ghost" id="hld">Innehav till skannern</button><button class="btn sm ghost" id="lgs">Transaktionslogg</button><button class="btn sm ghost" id="flw">Insättningar/uttag</button><button class="btn sm ghost" id="exg">Exportera backup</button><button class="btn sm ghost" id="img">Importera backup</button><button class="btn sm dn" id="dlp">Ta bort portfölj</button></div><div id="io"></div>`,()=>{
+  <div class="acts" style="margin:0 0 14px"><button class="btn sm" id="rng">Spara namn</button><button class="btn sm" data-act="imp" data-pid="${pid}">Importera från bank</button><button class="btn sm" id="cxp">Analys för chatt</button><button class="btn sm" id="rls">Regler…</button><button class="btn sm ghost" id="fes">Avgifter…</button><button class="btn sm ghost" id="sgs">Signalutfall…</button>${p.twin&&getP(p.twin)?'<button class="btn sm ghost" id="tws">Systerportfölj</button>':""}<button class="btn sm ghost" id="hld">Innehav till skannern</button><button class="btn sm ghost" id="lgs">Transaktionslogg</button><button class="btn sm ghost" id="flw">Insättningar/uttag</button>${p.demo?"":`<button class="btn sm ghost" id="stp">${p.start?"Startpunkt "+esc(p.start.d):"Sätt startpunkt"}</button>`}<button class="btn sm ghost" id="exg">Exportera backup</button><button class="btn sm ghost" id="img">Importera backup</button><button class="btn sm dn" id="dlp">Ta bort portfölj</button></div><div id="io"></div>`,()=>{
     $("#rng").onclick=()=>{p.name=$("#rn").value.trim()||p.name;save();closeSheet();route(true)};
     $("#hld").onclick=()=>{closeSheet();setTimeout(holdingsSheet,260)};
     $("#lgs").onclick=()=>{closeSheet();setTimeout(()=>logSheet(pid),260)};
     $("#flw").onclick=()=>{closeSheet();setTimeout(()=>flowSheet(pid),260)};
+    if($("#stp"))$("#stp").onclick=()=>{closeSheet();setTimeout(()=>startSheet(pid),260)};
     $("#sgs").onclick=()=>{closeSheet();setTimeout(sigSheet,260)};
     $("#fes").onclick=()=>{closeSheet();setTimeout(feeSheet,260)};
     if($("#tws"))$("#tws").onclick=()=>{closeSheet();setTimeout(()=>twinSheet(pid),260)};
@@ -1799,6 +1821,22 @@ function flowSheet(pid){const p=getP(pid);if(!p)return;p.flows=p.flows||[];
   const wire=()=>{$("#shb").querySelectorAll("[data-rmf]").forEach(b=>b.onclick=()=>{p.flows.splice(+b.dataset.rmf,1);save();$("#shb").innerHTML=render();wire()});
     $("#flgo").onclick=()=>{const amt=parseFloat($("#fla").value),d=$("#fld").value;if(!d||!(Math.abs(amt)>0)){toast("Ange datum och belopp");return}p.flows.push({d,amt:Math.round(amt),note:($("#fln").value||"").trim().slice(0,60)});save();toast("Registrerat");$("#shb").innerHTML=render();wire()}};
   sheet(render(),wire)}
+/* Startpunkt för portföljresultatet (SPEC § 17). Innehavens värde hämtas ur dagens beräkning eller ögonblicksbilden för valt datum. */
+function startSheet(pid){const p=getP(pid);if(!p||p.demo)return;const cur=p.start;
+  const valAt=d=>{const t=todayISO();if(d>=t)return Math.round(calc(p).tot);const sn=((P.snap&&P.snap[p.id])||[]).filter(x=>x[0]<=d);return sn.length?sn[sn.length-1][1]:Math.round(calc(p).tot)};
+  const d0=cur?cur.d:todayISO();
+  sheet(`${shHead(cur?"Startpunkt":"Sätt startpunkt",esc(p.name))}
+  <p class="mu" style="font-size:12px;margin:0 0 10px;line-height:1.45">Från startpunkten räknas hela portföljen – innehav plus kassa – med köp, försäljningar, courtage och registrerade insättningar/uttag ur loggen. UTV, % och CAGR mäts från detta datum och flyttar sig aldrig. Rätta innehaven först; det som ligger i portföljen vid starten räknas till startvärdet.</p>
+  <label class="fld"><span>Startdatum</span>${dateFld("sp_d",d0)}</label>
+  <div class="row2"><label class="fld"><span>Innehavens värde</span><span class="unit"><input id="sp_v" type="number" inputmode="numeric" value="${cur?cur.v:valAt(d0)}"><i>kr</i></span></label><label class="fld"><span>Kassa på kontot</span><span class="unit"><input id="sp_c" type="number" inputmode="numeric" value="${cur?cur.cash:(p.cashHint>0?Math.round(p.cashHint):0)}"><i>kr</i></span></label></div>
+  <div class="mu" id="sp_note" style="font-size:11px;margin:-4px 0 10px"></div>
+  <div class="shbox">${KV("Startvärde",`<span id="sp_sum">${kr((cur?cur.v:valAt(d0))+(cur?cur.cash:(p.cashHint>0?Math.round(p.cashHint):0)))} kr`)}${cur?KV("Satt",esc(new Date(cur.set||0).toLocaleString("sv-SE",{dateStyle:"short",timeStyle:"short"}))):""}</div>
+  <div class="acts2"><button class="btn" id="sp_go">${cur?"Spara ändring":"Sätt startpunkt"}</button>${cur?'<button class="btn ghost dn" id="sp_rm">Ta bort</button>':'<button class="btn ghost" data-act="shclose">Avbryt</button>'}</div>`,()=>{
+    const $d=$("#sp_d"),$v=$("#sp_v"),$c=$("#sp_c"),upd=()=>{const v=parseFloat($v.value)||0,c=parseFloat($c.value)||0;$("#sp_sum").textContent=kr(v+c)+" kr";const d=$d.value,t=todayISO();$("#sp_note").textContent=d<t?(((P.snap&&P.snap[p.id])||[]).some(x=>x[0]<=d)?"Värdet är hämtat ur appens ögonblicksbild för datumet – ändra om bankens värde var ett annat.":"Ingen ögonblicksbild för datumet – dagens värde förifyllt, ändra till bankens värde.")  :"Dagens värde till senaste kurs."};
+    $d.oninput=()=>{if(!cur)$v.value=valAt($d.value);upd()};$v.oninput=upd;$c.oninput=upd;upd();
+    $("#sp_go").onclick=()=>{const d=$d.value,v=Math.round(parseFloat($v.value)||0),c=Math.round(parseFloat($c.value)||0);if(!d||!(v>0)){toast("Ange datum och värde");return}
+      p.start={d,v,cash:c,set:cur&&cur.d===d?cur.set:Date.now()};p.cashHint=c;save();closeSheet();route(true);toast("Startpunkt "+d)};
+    if($("#sp_rm"))$("#sp_rm").onclick=()=>{delete p.start;save();closeSheet();route(true);toast("Startpunkten borttagen")}})}
 function allocSheet(){const A=P.alloc||{};sheet(`<h3>Kapital utanför strategin</h3><p class="mu" style="margin-top:-4px;font-size:12px">Indexfonder, räntor, kassa – det som inte ligger i MomentumMate-portföljerna. Används bara för allokeringsvyn.</p>
   <label class="fld"><span>Belopp (kr)</span><input id="alo" type="number" inputmode="numeric" value="${A.other||""}"></label><label class="fld"><span>Beskrivning</span><input id="aln" value="${esc(A.note||"")}" placeholder="t.ex. indexfond + räntekonto"></label><button class="btn wide" id="algo">Spara</button>`,()=>{$("#algo").onclick=()=>{P.alloc={other:Math.max(0,Math.round(parseFloat($("#alo").value)||0)),note:($("#aln").value||"").trim().slice(0,40)};save();closeSheet();route(true)}})}
 function healthPanel(c,p){
@@ -3296,7 +3334,7 @@ function demoExec(p){
   // 2026-12-19: innehav som förlorat sin kurs (avnoterat, uppköpt, handelsstopp > 7 dagar, eller utanför universumet) säljs till sista kända kurs
   // – som backtestet gör (SPEC § 16). Ägaren kan inte registrera något i demoportföljen, så varningen skulle annars stå kvar för evigt.
   let gone=false;(p.h||[]).slice().forEach(h=>{const hl=health(h);if(!hl)return;const s=S[h.t],px=s&&s.px>0?s.px:h.c,ccy=s?s.ccy:(h.ccy||"SEK"),F=fx(ccy),amt=h.q*px*F,fee=tradeCost(amt,h.t,"sell").tot,q=h.q;
-    _sellHolding(p,h.t,q,+px.toFixed(4),scanISO());d.cash+=amt-fee;gone=true;
+    _sellHolding(p,h.t,q,+px.toFixed(4),scanISO(),fee);d.cash+=amt-fee;gone=true;
     d.log.unshift({d:scanISO(),t:h.t,a:"SÄLJ",q,px:+px.toFixed(2),ccy,amt:Math.round(amt),fee:Math.round(fee),why:hl.short+" – såld till sista kända kurs"+(s&&s.lt?" ("+s.lt+")":""),src:"avnotering"});
     d.pend=d.pend.filter(o=>o.t!==h.t)});
   if(!d.pend.length)return gone;
@@ -3313,7 +3351,7 @@ function demoExec(p){
     if(!sell){while(q>0&&q*px*F+tradeCost(q*px*F,o.t,"buy").tot>d.cash)q--;
       if(q<=0){done.push(o);d.log.unshift({d:s.lt,t:o.t,a:o.a,q:0,px:0,ccy:s.ccy,amt:0,fee:0,note:"kassan räckte inte"});continue}}
     const amt=q*px*F,fee=tradeCost(amt,o.t,sell?"sell":"buy").tot;
-    if(sell){_sellHolding(p,o.t,q,+px.toFixed(4),s.lt);d.cash+=amt-fee}else{_addHolding(p,o.t,q,+px.toFixed(4),s.lt);d.cash-=amt+fee}
+    if(sell){_sellHolding(p,o.t,q,+px.toFixed(4),s.lt,fee);d.cash+=amt-fee}else{_addHolding(p,o.t,q,+px.toFixed(4),s.lt,fee);d.cash-=amt+fee}
     d.log.unshift({d:s.lt,t:o.t,a:o.a,q,px:+px.toFixed(2),ccy:s.ccy,amt:Math.round(amt),fee:Math.round(fee),why:o.why,src:o.src});
     if(p.plan&&p.plan.items)p.plan.items.forEach(it=>{if(it.t===o.t&&it.a===o.a)it.done=true});
     done.push(o)}
