@@ -138,3 +138,11 @@ jobs:
             echo "Datakontrollen var röd för saknad skanning – startar den igen"
             gh workflow run datacheck.yml || true
           fi
+      - name: Notis vid misslyckad skanning (webbpush, DESIGN § 12)
+        if: failure()
+        continue-on-error: true
+        env:
+          PUSH_SUBS: ${{ vars.PUSH_SUBS }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pip install pywebpush -q && python push.py drift "Skanningen misslyckades" "Kurserna är inte uppdaterade – starta skanningen från Hem eller se Actions." "./"

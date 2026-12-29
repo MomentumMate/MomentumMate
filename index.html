@@ -441,7 +441,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-29-k";
+const APPV="2026-12-29-l";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -1732,6 +1732,35 @@ async function tokenCheck(){const c=gh(),repo=ghRepo(),o=[];if(!c.token)return'<
   let st={};try{st=JSON.parse(localStorage.getItem(LWK))||{}}catch(e){}if(st.err)o.push(`<b class="dn">${esc(st.err)}</b>`);else if(st.v!=null)o.push('<b class="up">OK</b> Innehaven ligger i Actions-variabeln LIVE_WATCH');
   const ex=localStorage.getItem(GHX);if(ex){const n=Math.round((Date.parse(ex)-Date.now())/864e5);o.push(n<0?`<b class="dn">Tokenen gick ut ${esc(ex)}</b>`:n<=14?`<b class="dn">Tokenen går ut om ${n} dagar (${esc(ex)}) – skapa en ny</b>`:`Gäller till ${esc(ex)} (${n} dagar)`)}else o.push("Ange slutdatum nedan så påminner appen innan tokenen går ut.");
   return o.join("<br>")}
+/* ---------- WEBBPUSH (DESIGN § 12, steg 9c, 2026-12-29) ----------
+   Prenumerationen sparas i Actions-variabeln PUSH_SUBS (inte publik) med valda typer; skickas av push.py från samma jobb som skriver data.
+   Kräver att appen ligger på hemskärmen (iOS 16.4+) och GitHub-token. Allt som pushas syns också i appen. */
+const VAPID_PUB="BIQ8hTDHAw4t96DjMnd8ZPQj0cI44Yd1el9C7_KOYAh1uN_NmaSQGf9bhYheeDV9RsG_KXAqGPdLhV31FwvHgyw",PPK="mm_pushpref";
+const PUSH_TYPES=[["drift","Spärr och drift","röd datakontroll, utebliven skanning"],["provning","Prövning","fem dagar före månadsfönstret"],["pl","Projektledaren","kvittens på ett ärende"],["news","Nyheter om innehav","av som standard"]];
+function pushPref(){let p={drift:true,provning:true,pl:true,news:false};try{Object.assign(p,JSON.parse(localStorage.getItem(PPK)||"{}"))}catch(e){}return p}
+function pushState(){const sw="serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window,stand=(navigator.standalone===true)||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches),perm=sw?Notification.permission:"unsupported";return{sw,stand,perm,on:!!localStorage.getItem("mm_pushon")}}
+function pushHTML(){const st=pushState(),pr=pushPref();
+  const status=!st.sw?'<b class="dn">Stöds inte i den här webbläsaren.</b>':!st.stand&&/iPhone|iPad/.test(navigator.userAgent)?'<b class="or">Lägg appen på hemskärmen först</b> (Dela → Lägg till på hemskärmen) – iOS tillåter notiser bara där.':st.perm==="denied"?'<b class="dn">Blockerade i iOS-inställningarna</b> – slå på under Inställningar → Notiser → MomentumMate.':st.on?'<b class="up">På</b> – skickas från GitHub när något händer.':'Av.';
+  return`<p class="mu" style="font-size:12px;margin:-4px 0 8px;line-height:1.45">${status}${!gh().token?' Kräver GitHub-token (ovan).':''}</p>
+  <div class="chips" style="margin-bottom:8px">${PUSH_TYPES.map(([k,n,d])=>`<span class="chip${pr[k]?" on":""}" data-pp="${k}" title="${d}">${n}</span>`).join("")}</div>
+  <div class="mu" style="font-size:11px;margin:-2px 0 8px">${PUSH_TYPES.map(([k,n,d])=>`${n}: ${d}`).join(" · ")}. "Förslag räknat" visas i appen (räknas i telefonen, inte på servern).</div>
+  <div class="acts"><button class="btn sm" id="pushon" ${!st.sw||!gh().token?"disabled":""}>${st.on?"Uppdatera valen":"Slå på notiser"}</button>${st.on?'<button class="btn sm ghost" id="pushoff">Stäng av</button><button class="btn sm ghost" id="pushtest">Provnotis</button>':""}</div><div id="pushr" class="mu" style="font-size:12px;margin-top:6px"></div>`}
+const b64u=s=>{const p="=".repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+async function pushSubsVar(){try{const v=await ghReq("/actions/variables/PUSH_SUBS");const a=JSON.parse(v.value||"[]");return Array.isArray(a)?a:[]}catch(e){if(e.status===404)return null;throw e}}
+async function pushSaveVar(list){const val=JSON.stringify(list)||"-";try{await ghReq("/actions/variables/PUSH_SUBS",{method:"PATCH",body:JSON.stringify({name:"PUSH_SUBS",value:val})})}catch(e){if(e.status!==404)throw e;await ghReq("/actions/variables",{method:"POST",body:JSON.stringify({name:"PUSH_SUBS",value:val})})}}
+async function pushEnable(out){const st=pushState();if(!st.sw){out.textContent="Stöds inte här.";return}
+  out.textContent="Begär tillstånd…";const perm=await Notification.requestPermission();if(perm!=="granted"){out.innerHTML='<b class="dn">Inget tillstånd.</b>';return}
+  const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUB)});
+  out.textContent="Sparar i GitHub…";const j=sub.toJSON(),list=(await pushSubsVar())||[],rest=list.filter(x=>!(x.sub&&x.sub.endpoint===j.endpoint));
+  rest.push({sub:{endpoint:j.endpoint,keys:j.keys},pref:pushPref(),ua:navigator.userAgent.slice(0,60),t:new Date().toISOString()});
+  await pushSaveVar(rest);localStorage.setItem("mm_pushon","1");out.innerHTML='<b class="up">Klart.</b> Notiserna skickas från GitHub när något händer – prova med Provnotis.'}
+async function pushDisable(out){try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();const ep=sub&&sub.endpoint;if(sub)await sub.unsubscribe();const list=(await pushSubsVar())||[];await pushSaveVar(list.filter(x=>!(x.sub&&x.sub.endpoint===ep)))}catch(e){}localStorage.removeItem("mm_pushon");out.textContent="Avstängt."}
+function pushWire(){const box=$("#pushbox");if(!box)return;const out=()=>$("#pushr");
+  box.querySelectorAll("[data-pp]").forEach(c=>c.onclick=()=>{const p=pushPref();p[c.dataset.pp]=!p[c.dataset.pp];localStorage.setItem(PPK,JSON.stringify(p));c.classList.toggle("on",p[c.dataset.pp]);if(pushState().on)out().textContent="Tryck Uppdatera valen för att spara i GitHub."});
+  const on=$("#pushon");if(on)on.onclick=async()=>{try{await pushEnable(out())}catch(e){out().innerHTML='<b class="dn">Misslyckades:</b> '+esc(e.message||String(e))}box.innerHTML=pushHTML();pushWire()};
+  const off=$("#pushoff");if(off)off.onclick=async()=>{await pushDisable(out());box.innerHTML=pushHTML();pushWire()};
+  const te=$("#pushtest");if(te)te.onclick=async()=>{try{await dispatchWf("push.yml",{text:"Notiserna fungerar – "+new Date().toLocaleTimeString("sv-SE",{hour:"2-digit",minute:"2-digit"})});out().textContent="Provnotis beställd – kommer inom någon minut."}catch(e){out().innerHTML='<b class="dn">Kunde inte starta:</b> '+esc(e.message||String(e))}}}
 function settingsSheet(){
   const c=gh();
   sheet(`<h3>Inställningar</h3><div class="mu" style="margin:-6px 0 8px;font-size:11.5px">Appversion ${APPV}${VER.server&&VER.server!==APPV?` · <b class="dn">ny version ${esc(VER.server)} finns</b>`:VER.server?" · senaste":""}${D&&D.source?` · Datakälla ${esc(D.source.prices)}${D.source.coverage?` · täckning ${D.source.coverage.got} av ${D.source.coverage.want}`:""}${D.source.eodhd?` · EODHD ${D.source.eodhd.ok} ok, ${D.source.eodhd.fallback} via Yahoo`:""}`:""}</div>
@@ -1745,8 +1774,10 @@ function settingsSheet(){
   <h4 style="margin-top:16px">Intro</h4><div class="chips"><span class="chip${introOff()?"":" on"}" data-act="introtoggle">Animerad intro: ${introOff()?"av":"på"}</span><span class="chip" data-act="introplay">▶ Visa introt nu</span></div>
   <h4 style="margin-top:16px">Realtidskälla (Finnhub) – valfritt</h4><p class="mu" style="font-size:12px;margin:-4px 0 6px">Behövs <b>bara</b> för tick-för-tick-kurser i daghandelsläget. Portföljen och börsdesken får sina kurser från EODHD och klarar sig utan.</p><p class="mu" style="font-size:13px">Skapa ett gratis konto på finnhub.io och kopiera din API key från Dashboard. Ger realtidsaffärer för amerikanska aktier (data från börsen IEX). Nyckeln sparas bara i den här webbläsaren, och en nyckel kan bara vara ansluten på en enhet åt gången.</p>
   <label class="fld"><span>Finnhub API-nyckel</span><input id="fhk" type="password" value="${esc(fhKey())}" placeholder="din API key" autocomplete="off"></label><button class="btn sm" id="fht">Testa nyckeln</button><div id="fhr" class="mu" style="font-size:11.5px;margin:4px 0 8px"></div><button class="btn sm" id="fhs">Spara realtidsnyckel</button>
+  <h4 style="margin-top:16px">Notiser</h4><div id="pushbox">${pushHTML()}</div>
   <h4 style="margin-top:16px">Benzinga-nyckel</h4><p class="mu" style="font-size:13px">Läggs i GitHub (inte i appen): repot → Settings → Secrets and variables → Actions → New repository secret. Namn: <b>BENZINGA_KEY</b>.</p>`,()=>{
     $("#fhs").onclick=()=>{try{localStorage.setItem(FHK,$("#fhk").value.trim())}catch(e){}toast("Realtidsnyckel sparad")};
+    pushWire();
     $("#fht").onclick=async()=>{const k=$("#fhk").value.trim(),o=$("#fhr");
       if(!k){o.innerHTML='<b class="dn">Fältet är tomt.</b>';return}
       const bad=/[^A-Za-z0-9]/.test(k)?" Innehåller tecken som inte hör hemma i en Finnhub-nyckel (bara bokstäver och siffror förväntas).":"";

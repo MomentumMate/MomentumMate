@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: scan            # samma grupp som skanningen så att de inte skriver till main samtidigt
@@ -63,6 +64,16 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -qm "datakontroll $(date -u +%F) [skip ci]"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break || sleep 20; done
+      - name: Notiser (webbpush, DESIGN § 12)
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        env:
+          PUSH_SUBS: ${{ vars.PUSH_SUBS }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ steps.check.outcome }}" = "failure" ]; then python push.py drift "Datakontrollen är röd" "Förslaget är spärrat tills kontrollen är grön – se Hem i appen." "./"; fi
+          python push.py provning
       - name: Rött vid allvarligt dataproblem
         if: steps.gate.outputs.run == 'true' && steps.check.outcome == 'failure'
         run: |

@@ -1,0 +1,39 @@
+name: Notiser
+
+# Webbpush (DESIGN_3.0 § 12). Körs när ett projektledar-ärende får etiketten "kvittens" (kedjan i steg 9d)
+# och manuellt för en provnotis. Prenumerationerna ligger i variabeln PUSH_SUBS, nyckeln i hemligheten VAPID_PRIVATE.
+on:
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "Provnotisens text"
+        default: "Notiserna fungerar."
+
+permissions:
+  contents: read
+  actions: write
+  issues: read
+
+jobs:
+  push:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'kvittens'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pywebpush -q
+      - name: Skicka
+        env:
+          PUSH_SUBS: ${{ vars.PUSH_SUBS }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          T: ${{ github.event.inputs.text }}
+          N: ${{ github.event.issue.number }}
+          TITLE: ${{ github.event.issue.title }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then python push.py test "$T"; else python push.py pl "Projektledaren: #$N klart" "$TITLE – öppna appen och tryck Ta i drift." "./#/?pl=$N"; fi
