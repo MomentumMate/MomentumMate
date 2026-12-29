@@ -445,7 +445,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-29-v";
+const APPV="2026-12-29-w";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -823,7 +823,8 @@ function homePlHTML(){if(!PL.items||!PL.items.length)return"";
     <div class="k b">${esc(it.title)}</div><div class="k mu" style="font-size:12.5px;line-height:1.45;white-space:pre-wrap">${esc(it.rec||"Gjord och testad – väntar på godkännande.")}</div>
     <div class="acts" style="margin-top:10px"><button class="btn" data-act="pldeploy" data-n="${it.n}" style="flex:1">Ta i drift</button><a class="btn ghost" href="${esc(it.url)}" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none">Visa ändringen</a><button class="btn ghost" data-act="plreject" data-n="${it.n}">Avvisa</button></div></div>`).join("")}
 async function plDeploy(n){const it=(PL.items||[]).find(x=>x.n==n);if(!it)return;if(!confirm(`Ta #${n} i drift? index.html från ${it.branch} ersätter den som ligger på main.`))return;
-  try{toast("Tar i drift…");const src=await ghReq(`/contents/index.html?ref=${encodeURIComponent(it.branch)}`),cur=await ghReq("/contents/index.html?ref=main");
+  if(!it.branch||!/^pl\//.test(it.branch)){toast("Ingen gren att ta i drift – kvittensen saknar kod. Avvisa ärendet i stället.");return}
+  try{toast("Tar i drift…");let src;try{src=await ghReq(`/contents/index.html?ref=${encodeURIComponent(it.branch)}`)}catch(e){if(e.status===404){toast(`Grenen ${it.branch} finns inte i repot – inget att ta i drift.`);return}throw e}const cur=await ghReq("/contents/index.html?ref=main");
     await ghPut("index.html",null,cur.sha,`Ta i drift #${n}: ${it.title}${it.ver?" (app "+it.ver+")":""}`,src.content.replace(/\n/g,""));
     for(const f of ["sw.js","push.py"]){try{const a=await ghReq(`/contents/${f}?ref=${encodeURIComponent(it.branch)}`),b=await ghReq(`/contents/${f}?ref=main`).catch(()=>null);if(!b||a.sha!==b.sha)await ghPut(f,null,b&&b.sha,`Ta i drift #${n}: ${f}`,a.content.replace(/\n/g,""))}catch(e){}}
     await ghReq(`/issues/${n}/comments`,{method:"POST",body:JSON.stringify({body:"Taget i drift av ägaren från appen."})});
