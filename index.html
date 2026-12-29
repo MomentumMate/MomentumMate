@@ -441,7 +441,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-29-n";
+const APPV="2026-12-29-o";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -704,12 +704,13 @@ function driftHTML(){
   const g=dataGate(),dcOk=DC&&DC.status!=="red",scanT=D.updated?hhmm(D.updated):"–",dcT=DC&&DC.updated?hhmm(DC.updated):"–";
   const X='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="vertical-align:-1px"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   const missing=!DC||(g&&!scanGate()&&DC.status!=="red");
-  const sc=scanGate()?["RÖD","dn"]:dataAge()>STALE_H?["GAMMAL","dn"]:["OK","up"],dc=missing?[X,"or"]:DC.status==="red"?["RÖD","dn"]:["OK","up"];
+  // 2026-12-29 (ägarens beslut): grönt OK eller ett rött kryss med åtgärd under; orange kryss bara där det finns en mellannivå (datakontrollen inte körd ännu).
+  const sc=scanGate()||dataAge()>STALE_H?[X,"dn"]:["OK","up"],dc=missing?[X,"or"]:DC.status==="red"?[X,"dn"]:["OK","up"];
   const live=D.liveAt?` · <b class="up">OK</b> Live ${hhmm(D.liveAt)}`:"";
   const dcNote=!g&&DC&&(DC.own_flagged||[]).length?`<div style="font-size:12px;margin-top:6px;line-height:1.4"><b class="or">Egna innehav flaggade av datakontrollen:</b> ${DC.own_flagged.map(esc).join(", ")} – kontrollera kurs och ticker i portföljen.</div>`:!g&&!DC?`<div class="mu" style="font-size:12px;margin-top:6px;line-height:1.4">Datakontrollen har inte körts ännu. ${runLink("datacheck.yml",'<b style="color:var(--or)">Starta kontrollen</b>')}</div>`:"";
   return`<div class="mod"><div class="mh"><h2${g?' class="dn"':""}>DRIFTSTATUS${g?" · SPÄRR":""}</h2><span class="ii" data-act="driftinfo" aria-label="Info">ⓘ</span></div>
    <div class="drow"><b class="${sc[1]}">${sc[0]}</b> Skanning ${scanT} · <b class="${dc[1]}">${dc[0]}</b> Datakontroll ${dcT}${live}</div>
-   ${g?`<div class="mu" style="font-size:12px;margin-top:6px;line-height:1.4">${esc(g)} ${scanGate()?runLink("scan.yml",'<b style="color:var(--or)">Starta skanningen</b>'):runLink("datacheck.yml",'<b style="color:var(--or)">Starta kontrollen</b>')}</div>`:dcNote}</div>${warnRowHTML()}`}
+   ${g?`<div class="mu" style="font-size:12px;margin-top:6px;line-height:1.4">${esc(g)} ${scanGate()?runLink("scan.yml",'<b style="color:var(--or)">Starta skanningen</b>'):runLink("datacheck.yml",'<b style="color:var(--or)">Starta kontrollen</b>')}</div>`:sc[1]==="dn"?`<div class="mu" style="font-size:12px;margin-top:6px;line-height:1.4">Senaste skanning är ${Math.round(dataAge())} timmar gammal – kurser och signaler är inte aktuella. ${runLink("scan.yml",'<b style="color:var(--or)">Starta skanningen</b>')}</div>`:dcNote}</div>${warnRowHTML()}`}
 /* Varningsrad (§ 13.4): bara när något behöver göras, en i taget, viktigast först. */
 function warnRowHTML(){if(DEMO)return"";
   const ex=localStorage.getItem(GHX),n=ex?Math.round((Date.parse(ex)-Date.now())/864e5):null;
@@ -2659,7 +2660,8 @@ function cvSvg(s,h,rng,lay,R,Wopt,Hopt){
   if(tp&&!intra)vals=vals.concat([tp.stop,tp.t1,tp.entry,tp.eLo,tp.eHi].filter(v=>typeof v==="number"&&near(v)));
   const ref=rng==="1d"?(prevClose(s,h,r,n)||r.p[0]):r.p[0];if(near(ref))vals.push(ref);
   const mn=Math.min(...vals),mx=Math.max(...vals),sp=(mx-mn)||1;
-  const sw=rng==="1d"&&r.t&&r.t.length===n?sessionWin(r.t[n-1],s.t):null;
+  const fsv=!!Wopt;   // fullskärm: kursen fyller hela bredden även mitt under handelsdagen, och ingen notisrad under (2026-12-29)
+  const sw=rng==="1d"&&!fsv&&r.t&&r.t.length===n?sessionWin(r.t[n-1],s.t):null;
   const XS=sw?r.t.map(ts=>PL+Math.max(0,Math.min(1,(ts-sw.open)/(sw.close-sw.open)))*(xr-PL)):null;
   const X=XS?i=>XS[i]:i=>PL+i/(n-1)*(xr-PL),Y=v=>pt+(mx-v)/sp*(Hp-pt);
   const slots=sw?Math.max(n,(sw.close-sw.open)/300):n;   // staplar per session (5 min) – styr bredden på ljusstakar och volym
@@ -2736,7 +2738,7 @@ function cvSvg(s,h,rng,lay,R,Wopt,Hopt){
   g+=lab+edge+pill;
   // hårkors
   g+=`<line id="cvcl" x1="0" x2="0" y1="${pt}" y2="${Hp}" stroke="#A89F8E" stroke-width="1" stroke-dasharray="2 2" style="display:none"/><circle id="cvdot" r="3.5" fill="#F3F2EE" style="display:none"/>`;
-  return{svg:`<svg viewBox="0 0 ${W} ${H}" data-h="${H}"><style>.lvl{display:none}.lvl.on{display:block}</style>${g}</svg>${fzNote?`<div class="mu" style="font-size:11px;margin:3px 2px;color:#4A7FB5">${esc(fzNote)}</div>`:""}<div class="mu cvfoot" style="display:flex;justify-content:space-between;font-size:10.5px;margin:3px 2px"><span>${sw?histFmt(sw.open,rng,s.t):r.t?histFmt(r.t[0],rng,s.t):""}</span>${sw?`<span>${histFmt(r.t[n-1],rng,s.t).replace(/^.*?(\d\d:\d\d)$/,"senast $1")}</span>`:""}<span>${sw?histFmt(sw.close,rng,s.t).replace(/^.*?(\d\d:\d\d)$/,"stängning $1"):r.t?histFmt(r.t[n-1],rng,s.t):"nu"}</span></div>${(rng==="1d"||rng==="1w")?`<div class="mu" style="font-size:11.5px;margin:2px 2px 6px">${intraNote(r,rng,s.t)}</div>`:""}`,r,n,W,X,Y,O,HI,LO,candle,tp,daily};
+  return{svg:`<svg viewBox="0 0 ${W} ${H}" data-h="${H}"><style>.lvl{display:none}.lvl.on{display:block}</style>${g}</svg>${fzNote?`<div class="mu" style="font-size:11px;margin:3px 2px;color:#4A7FB5">${esc(fzNote)}</div>`:""}<div class="mu cvfoot" style="display:flex;justify-content:space-between;font-size:10.5px;margin:3px 2px"><span>${sw?histFmt(sw.open,rng,s.t):r.t?histFmt(r.t[0],rng,s.t):""}</span>${sw?`<span>${histFmt(r.t[n-1],rng,s.t).replace(/^.*?(\d\d:\d\d)$/,"senast $1")}</span>`:""}<span>${sw?histFmt(sw.close,rng,s.t).replace(/^.*?(\d\d:\d\d)$/,"stängning $1"):r.t?histFmt(r.t[n-1],rng,s.t):"nu"}</span></div>${(rng==="1d"||rng==="1w")&&!fsv?`<div class="mu" style="font-size:11.5px;margin:2px 2px 6px">${intraNote(r,rng,s.t)}</div>`:""}`,r,n,W,X,Y,O,HI,LO,candle,tp,daily};
 }
 /* Föregående dags stängning för 1D: ur dagsserien, annars ur dagens % i skanningen. */
 function prevClose(s,h,r,n){if(!r||!r.t)return null;let pc=null;const d=isoDay(r.t[n-1],s.t),y=h&&h["2y"];if(y&&y.t&&y.t.length){for(let i=y.t.length-1;i>=0;i--){if(new Date(y.t[i]*1000).toISOString().slice(0,10)<d){pc=y.p[i];break}}}
@@ -2760,7 +2762,7 @@ async function drawCV(){
   const t=CV.t,s=S[t];let h=await loadHist(t);if(CV.rng==="1d"||CV.rng==="1w")h=await mergeIntra(t,h);if(CV.t!==t||!$("#cvbody"))return;
   // 2026-12-19: ritytan följer skärmens proportioner – bredden låses (360–1000 enheter) och höjden räknas ur elementets form,
   // så att grafen fyller hela ytan i stället för att brevlådas (fast 270 px hög rityta gav en liten ruta mitt i skärmen i liggande läge).
-  const el=$("#cvbody"),bw=Math.max(200,el.offsetWidth),bh=Math.max(120,el.offsetHeight-30);CV.W=Math.max(360,Math.min(1000,Math.round(bw)));CV.H=Math.round(CV.W*bh/bw);
+  const el=$("#cvbody"),bw=Math.max(200,el.offsetWidth),bh=Math.max(120,el.offsetHeight-22);CV.W=Math.max(360,Math.min(1000,Math.round(bw)));CV.H=Math.round(CV.W*bh/bw);
   const out=cvSvg(s,h,CV.rng,CV.lay,null,CV.W,CV.H);
   {const tb=document.querySelector(".fsf .rtabs");if(tb)tb.innerHTML=rtabsHTML("cvrng",null,CV.rng,rngPerf(s,h))}
   if(!out){$("#cvbody").innerHTML='<div class="empty">Ingen kurshistorik för det här intervallet än.</div>';return}
