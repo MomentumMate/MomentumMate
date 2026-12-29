@@ -10,7 +10,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 .tgr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 10px}.tgr .tl{font-size:14px;font-weight:600}.tgr .ts{font-size:12px;color:var(--mu);margin-top:2px;line-height:1.4}
-.tg{position:relative;flex:none;width:51px;height:31px;border-radius:16px;background:#3A3C3A;border:0;padding:0;cursor:pointer;transition:background .2s}.tg::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.4);transition:transform .2s}.tg.on{background:#34C759}.tg.on::after{transform:translateX(20px)}.tg:disabled{opacity:.4;cursor:default}
+.iosw{position:relative;flex:none;width:51px;height:31px;border-radius:16px;background:#3A3C3A;border:0;padding:0;cursor:pointer;transition:background .2s}.iosw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.4);transition:transform .2s}.iosw.on{background:#34C759}.iosw.on::after{transform:translateX(20px)}.iosw:disabled{opacity:.4;cursor:default}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,[contenteditable],.sel{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 #app{max-width:640px;margin:auto;padding:0 16px 110px}
@@ -445,7 +445,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-29-u";
+const APPV="2026-12-29-v";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -1768,7 +1768,7 @@ function pushHTML(){const st=pushState(),pr=pushPref();
   return`<p class="mu" style="font-size:12px;margin:-4px 0 8px;line-height:1.45">${status}${!gh().token?' Kräver GitHub-token (ovan).':''}</p>
   <div class="chips" style="margin-bottom:8px">${PUSH_TYPES.map(([k,n,d])=>`<span class="chip${pr[k]?" on":""}" data-pp="${k}" title="${d}">${n}</span>`).join("")}</div>
   <div class="mu" style="font-size:11px;margin:-2px 0 8px">${PUSH_TYPES.map(([k,n,d])=>`${n}: ${d}`).join(" · ")}. "Förslag räknat" visas i appen (räknas i telefonen, inte på servern).</div>
-  <div class="tgr"><div><div class="tl">Notiser</div><div class="ts">${st.on?"På":"Av"}</div></div><button class="tg${st.on?" on":""}" id="pushtg" role="switch" aria-checked="${st.on?"true":"false"}" aria-label="Notiser" ${!st.sw||!gh().token?"disabled":""}></button></div>
+  <div class="tgr"><div><div class="tl">Notiser</div><div class="ts">${st.on?"På":"Av"}</div></div><button class="iosw${st.on?" on":""}" id="pushtg" role="switch" aria-checked="${st.on?"true":"false"}" aria-label="Notiser" ${!st.sw||!gh().token?"disabled":""}></button></div>
   ${st.on?'<div class="acts"><button class="btn sm ghost" id="pushon">Uppdatera valen</button><button class="btn sm ghost" id="pushtest">Provnotis</button></div>':""}<div id="pushr" class="mu" style="font-size:12px;margin-top:6px"></div>`}
 const b64u=s=>{const p="=".repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(b,c=>c.charCodeAt(0))};
 async function pushSubsVar(){try{const v=await ghReq("/actions/variables/PUSH_SUBS");const a=JSON.parse(v.value||"[]");return Array.isArray(a)?a:[]}catch(e){if(e.status===404)return null;throw e}}
