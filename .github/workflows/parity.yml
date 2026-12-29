@@ -4,7 +4,7 @@ name: Paritetstest
 # Körs vid varje push som rör appen, referensen eller specifikationen, och manuellt. Röd körning = appen avviker från SPEC.
 on:
   push:
-    branches: [main]
+    branches: [main, "pl/**"]
     paths: ["index.html", "parity_test.js", "SPEC.md", "data.json", ".github/workflows/parity.yml"]
   workflow_dispatch:
 

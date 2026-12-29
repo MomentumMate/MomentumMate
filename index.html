@@ -441,7 +441,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-29-l";
+const APPV="2026-12-29-m";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -804,8 +804,33 @@ function homeNewsHTML(){
 let tkRaf=null;function stopTicker(){if(tkRaf)cancelAnimationFrame(tkRaf);tkRaf=null}
 function startTicker(){stopTicker();const el=$("#tkin");if(!el)return;const h=el.scrollHeight/2;if(h<20||el.children.length<6)return;let y=0,last=0;const step=ts=>{if(last)y+=(ts-last)*0.018;last=ts;if(y>=h)y-=h;el.style.transform=`translateY(${-y}px)`;tkRaf=requestAnimationFrame(step)};tkRaf=requestAnimationFrame(step)}
 
+/* ---------- PROJEKTLEDAREN (DESIGN § 12, steg 9d, 2026-12-29) ----------
+   Ärenden med etiketten "kvittens" (gjorda och testade av den schemalagda uppgiften, på gren pl/N) visas överst på Hem.
+   Ta i drift kopierar index.html från grenen till main och stänger ärendet; Avvisa stänger med kommentar. Kräver token. */
+let PL={items:null,t:0};
+async function plLoad(force){if(!gh().token)return;if(!force&&PL.items&&Date.now()-PL.t<6e5)return;
+  try{const L=await ghReq("/issues?labels=kvittens&state=open&per_page=10");PL.items=[];
+    for(const it of L){let rec="",branch="pl/"+it.number,ver="";try{const cs=await ghReq(`/issues/${it.number}/comments?per_page=30`);const c=cs.slice().reverse().find(x=>/KVITTENS/.test(x.body||""));if(c){rec=c.body;const m=/gren:\s*(\S+)/i.exec(rec),v=/version:\s*(\S+)/i.exec(rec);if(m)branch=m[1];if(v)ver=v[1]}}catch(e){}
+      PL.items.push({n:it.number,title:it.title,url:it.html_url,rec:rec.replace(/^KVITTENS:?\s*/m,"").replace(/\n?gren:.*|\n?version:.*/gi,"").trim(),branch,ver})}
+    PL.t=Date.now()}catch(e){PL.items=PL.items||[]}}
+function homePlHTML(){if(!PL.items||!PL.items.length)return"";
+  return PL.items.map(it=>`<div class="mod"><div class="mh"><h2 class="or">PROJEKTLEDAREN</h2><span class="mu" style="font-size:11px">#${it.n}${it.ver?" · "+esc(it.ver):""}</span></div>
+    <div class="k b">${esc(it.title)}</div><div class="k mu" style="font-size:12.5px;line-height:1.45;white-space:pre-wrap">${esc(it.rec||"Gjord och testad – väntar på godkännande.")}</div>
+    <div class="acts" style="margin-top:10px"><button class="btn" data-act="pldeploy" data-n="${it.n}" style="flex:1">Ta i drift</button><a class="btn ghost" href="${esc(it.url)}" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none">Visa ändringen</a><button class="btn ghost" data-act="plreject" data-n="${it.n}">Avvisa</button></div></div>`).join("")}
+async function plDeploy(n){const it=(PL.items||[]).find(x=>x.n==n);if(!it)return;if(!confirm(`Ta #${n} i drift? index.html från ${it.branch} ersätter den som ligger på main.`))return;
+  try{toast("Tar i drift…");const src=await ghReq(`/contents/index.html?ref=${encodeURIComponent(it.branch)}`),cur=await ghReq("/contents/index.html?ref=main");
+    await ghPut("index.html",null,cur.sha,`Ta i drift #${n}: ${it.title}${it.ver?" (app "+it.ver+")":""}`,src.content.replace(/\n/g,""));
+    for(const f of ["sw.js","push.py"]){try{const a=await ghReq(`/contents/${f}?ref=${encodeURIComponent(it.branch)}`),b=await ghReq(`/contents/${f}?ref=main`).catch(()=>null);if(!b||a.sha!==b.sha)await ghPut(f,null,b&&b.sha,`Ta i drift #${n}: ${f}`,a.content.replace(/\n/g,""))}catch(e){}}
+    await ghReq(`/issues/${n}/comments`,{method:"POST",body:JSON.stringify({body:"Taget i drift av ägaren från appen."})});
+    try{await ghReq(`/issues/${n}/labels/kvittens`,{method:"DELETE"})}catch(e){}await ghReq(`/issues/${n}/labels`,{method:"POST",body:JSON.stringify({labels:["driftsatt"]})});
+    await ghReq(`/issues/${n}`,{method:"PATCH",body:JSON.stringify({state:"closed"})});
+    PL.items=PL.items.filter(x=>x.n!=n);toast("Klart – ny version laddas om strax");setTimeout(()=>location.reload(),2500)}
+  catch(e){toast("Misslyckades: "+(e.message||e))}}
+async function plReject(n){const why=prompt("Varför avvisas ändringen? (skickas till projektledaren)");if(why==null)return;
+  try{await ghReq(`/issues/${n}/comments`,{method:"POST",body:JSON.stringify({body:"AVVISAD av ägaren: "+why})});try{await ghReq(`/issues/${n}/labels/kvittens`,{method:"DELETE"})}catch(e){}await ghReq(`/issues/${n}`,{method:"PATCH",body:JSON.stringify({state:"closed"})});PL.items=PL.items.filter(x=>x.n!=n);route(true);toast("Avvisad")}catch(e){toast("Misslyckades: "+(e.message||e))}}
 function vHome(){
-  const html=`${topbar(null)}${banner()}${driftHTML()}${!DEMO&&!gh().token&&!localStorage.getItem("mm_notoken")?`<div class="mod">${MH("KOM IGÅNG")}<div class="k" style="line-height:1.45">Appen läser marknadsdata utan inloggning. För att starta skanningar, registrera innehav till skannern och få notiser behövs en GitHub-token (bara detta repo, slutdatum högst 90 dagar).</div><div class="acts" style="margin-top:10px"><button class="btn" data-act="settings" style="flex:1">Lägg in token</button><button class="btn ghost" data-act="notoken" style="flex:1">Fortsätt utan</button></div></div>`:""}${homePfHTML()}${homePropHTML()}${homeDeskHTML()}${homeRadarHTML()}${homeNewsHTML()}`;
+  if(gh().token&&!PL.items)plLoad().then(()=>{if(location.hash.replace(/^#\/?/,"")===""||/^#\/\?/.test(location.hash))route(true)});
+  const html=`${topbar(null)}${banner()}${driftHTML()}${homePlHTML()}${!DEMO&&!gh().token&&!localStorage.getItem("mm_notoken")?`<div class="mod">${MH("KOM IGÅNG")}<div class="k" style="line-height:1.45">Appen läser marknadsdata utan inloggning. För att starta skanningar, registrera innehav till skannern och få notiser behövs en GitHub-token (bara detta repo, slutdatum högst 90 dagar).</div><div class="acts" style="margin-top:10px"><button class="btn" data-act="settings" style="flex:1">Lägg in token</button><button class="btn ghost" data-act="notoken" style="flex:1">Fortsätt utan</button></div></div>`:""}${homePfHTML()}${homePropHTML()}${homeDeskHTML()}${homeRadarHTML()}${homeNewsHTML()}`;
   view(html);startTicker();
   // radarns "nya händelser" räknas från senaste Hem-besöket
   if(RD&&RD.byTicker){let mx="";for(const t in RD.byTicker)RD.byTicker[t].forEach(e=>{if(e.date>mx)mx=e.date});if(mx&&mx!==localStorage.getItem("mm_radarseen"))setTimeout(()=>{try{localStorage.setItem("mm_radarseen",mx)}catch(e){}},1500)}
@@ -1330,6 +1355,8 @@ function act(a,d,e){
     case"loginfo":infoSheet("logg");break;
     case"sqclear":{const i=$("#sq");if(i){i.value="";i.focus();$("#sres").innerHTML="";d&&(e.target.closest("[data-act]").style.display="none")}break}
     case"reload":(async()=>{if(VER.refresh)await VER.refresh();location.reload()})();break;
+    case"pldeploy":plDeploy(d.n);break;
+    case"plreject":plReject(d.n);break;
     case"notoken":localStorage.setItem("mm_notoken","1");route(true);break;
     case"hpropopen":Ui.hpOpen=!Ui.hpOpen;route(true);break;
     case"pimport":importSheet();break;
