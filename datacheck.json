@@ -1,9 +1,7 @@
 {
-"updated": "2026-12-29T10:06:18Z",
-"status": "red",
-"red": [
-"skanningen saknar senaste stängningen: Europa 355/496 har 2026-12-28"
-],
+"updated": "2026-12-29T13:38:32Z",
+"status": "warn",
+"red": [],
 "markets": {
 "Norden": {
 "antal": 203,
@@ -70,23 +68,77 @@
 },
 "xcheck": [],
 "scan": {
-"Norden": {
-"har": 205,
-"antal": 205,
+"Europa .DE": {
+"har": 70,
+"antal": 71,
 "kalla": "2026-12-28",
-"skanning": "2026-12-29T09:59Z"
+"skanning": "2026-12-29T13:31Z"
 },
 "USA": {
-"har": 1591,
+"har": 1592,
 "antal": 1599,
 "kalla": "2026-12-28",
-"skanning": "2026-12-29T09:59Z"
+"skanning": "2026-12-29T13:31Z"
 },
-"Europa": {
-"har": 355,
-"antal": 496,
+"Europa .MI": {
+"har": 40,
+"antal": 40,
+"kalla": "2026-12-29",
+"skanning": "2026-12-29T13:31Z"
+},
+"Europa .L": {
+"har": 131,
+"antal": 132,
+"kalla": "2026-12-24",
+"skanning": "2026-12-29T13:31Z"
+},
+"Norden .ST": {
+"har": 121,
+"antal": 121,
 "kalla": "2026-12-28",
-"skanning": "2026-12-29T09:59Z"
+"skanning": "2026-12-29T13:31Z"
+},
+"Europa .AS": {
+"har": 32,
+"antal": 32,
+"kalla": "2026-12-28",
+"skanning": "2026-12-29T13:31Z"
+},
+"Europa .SW": {
+"har": 62,
+"antal": 62,
+"kalla": "2026-12-28",
+"skanning": "2026-12-29T13:31Z"
+},
+"Europa .PA": {
+"har": 73,
+"antal": 73,
+"kalla": "2026-12-28",
+"skanning": "2026-12-29T13:31Z"
+},
+"Europa .MC": {
+"har": 28,
+"antal": 28,
+"kalla": "2026-12-28",
+"skanning": "2026-12-29T13:31Z"
+},
+"Norden .OL": {
+"har": 34,
+"antal": 34,
+"kalla": "2026-12-28",
+"skanning": "2026-12-29T13:31Z"
+},
+"Norden .CO": {
+"har": 30,
+"antal": 30,
+"kalla": "2026-12-28",
+"skanning": "2026-12-29T13:31Z"
+},
+"Norden .HE": {
+"har": 20,
+"antal": 20,
+"kalla": "2026-12-28",
+"skanning": "2026-12-29T13:31Z"
 }
 },
 "sources": {
