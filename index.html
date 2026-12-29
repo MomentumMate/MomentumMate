@@ -443,7 +443,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-29-r";
+const APPV="2026-12-29-s";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -866,7 +866,7 @@ function allocHTML(items){const real=items.filter(x=>!x.p.demo),inS=real.reduce(
   <div class="kvr"><span>Utanför strategin (redigerbart)</span><b>${other?kr(other)+" kr":"–"}</b></div>
   <div class="kvr"><span>−50 % i strategin betyder</span><b class="dn">−${f(share*0.5,0)} % av hela kapitalet</b></div></div>`}
 function vPort(id){
-  if(!P.ps.length){view(topbar(null)+dropdown("ddpf","Alla portföljer",[{html:"Ny portfölj",attrs:`data-act="newport"`},{html:"Föreslå portfölj",attrs:`data-act="newpf"`},{html:"Ny demoportfölj",attrs:`data-act="demonew"`}],{icon:"pf"})+`<div class="mod"><div class="mh"><h2>KOM IGÅNG</h2></div><div class="k" style="line-height:1.45">Skapa en portfölj och registrera dina innehav – antal, inköpskurs och datum. Kurser, utveckling och signaler uppdateras vid varje skanning.</div><div class="acts" style="margin-top:10px"><button class="btn" data-act="newport" style="flex:1">Ny portfölj</button><button class="btn ghost" data-act="pimport" style="flex:1">Importera</button></div></div><div class="mod"><div class="mh"><h2>FÖRSVANN DINA PORTFÖLJER?</h2></div><div class="k mu" style="line-height:1.45">Portföljerna sparas bara i just den här appen på just den här enheten. Safari och appen på hemskärmen sparar var för sig, och sparade data försvinner om du tar bort ikonen från hemskärmen. Öppna den app där du la in dem, eller importera din säkerhetskopia.</div></div>`);return}
+  if(!P.ps.length){view(topbar(null)+dropdown("ddpf","Alla portföljer",[{html:"Ny portfölj",attrs:`data-act="newport"`},{html:"Föreslå portfölj",attrs:`data-act="newpf"`},{html:"Ny demoportfölj",attrs:`data-act="demonew"`}],{icon:"pf"})+`<div class="mod"><div class="mh"><h2>KOM IGÅNG</h2></div><div class="k" style="line-height:1.45">Skapa en portfölj och registrera dina innehav – antal, inköpskurs och datum. Kurser, utveckling och signaler uppdateras vid varje skanning.</div><div class="acts" style="margin-top:10px"><button class="btn" data-act="newport" style="flex:1">Ny portfölj</button><button class="btn ghost" data-act="pimport" style="flex:1">Importera backup</button></div></div><div class="mod"><div class="mh"><h2>FÖRSVANN DINA PORTFÖLJER?</h2></div><div class="k mu" style="line-height:1.45">Portföljerna sparas bara i just den här appen på just den här enheten. Safari och appen på hemskärmen sparar var för sig, och sparade data försvinner om du tar bort ikonen från hemskärmen. Öppna den app där du la in dem, eller importera din säkerhetskopia.</div></div>`);return}
   if(!id){vPortOverview();return}
   try{if(!localStorage.getItem("mm_lphint")){localStorage.setItem("mm_lphint","1");setTimeout(()=>toast("Håll in rubriken eller en sektion för fler val"),900)}}catch(e){}   // första gången (DESIGN § 2)
   const p=getP(id)||getP(P.cur)||P.ps[0];P.cur=p.id;save();const c=calc(p),x=pfSince(p,c);
@@ -1310,15 +1310,7 @@ function pmenuSheet(pid){
     $("#cxp").onclick=()=>{const t=chatExport(pid);$("#io").innerHTML=`<p class="mu">Texten är kopierad. Fyll i “Mina uppgifter” och klistra in den i chatten med Claude. Den innehåller dina innehav, deras signaler och starka kandidater.</p><textarea id="ex" readonly style="min-height:240px">${esc(t)}</textarea>`;const e=$("#ex");e.focus();e.select();try{navigator.clipboard.writeText(t).then(()=>toast("Kopierat"),()=>{})}catch(x){}};
     $("#dlp").onclick=()=>{$("#io").innerHTML=`<p>Ta bort “${esc(p.name)}” och alla innehav i den?</p><button class="btn dn wide" id="dly">Ja, ta bort</button>`;$("#dly").onclick=()=>{P.ps=P.ps.filter(x=>x!==p);if(P.cur===p.id)P.cur=P.ps[0]?P.ps[0].id:null;save();closeSheet();location.hash="#/portfolio";route()}};
     $("#exg").onclick=()=>{markBackup();$("#io").innerHTML=`<p class="mu">Kopiera texten och spara den som säkerhetskopia (eller för att flytta portföljerna till en annan enhet).</p><textarea id="ex" readonly>${esc(JSON.stringify(P))}</textarea>`;const t=$("#ex");t.focus();t.select();try{navigator.clipboard.writeText(t.value);toast("Kopierad")}catch(e){}};
-    $("#img").onclick=()=>{$("#io").innerHTML=`<p class="mu">Klistra in text. Ett <b>förslag</b> (mm_plan) läggs in i den portfölj det gäller. En <b>enskild portfölj</b> (som jag skickat) läggs till som ny och påverkar inga andra. En <b>exporterad backup</b> ersätter dina nuvarande portföljer.</p><input type="file" id="imf" accept=".json,application/json,text/plain" style="margin-bottom:8px"><textarea id="im" placeholder="…eller klistra in innehållet här"></textarea><button class="btn wide" id="img2" style="margin-top:8px">Importera</button>`;$("#imf").onchange=()=>{const f=$("#imf").files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("#im").value=r.result;toast("Filen är inläst – tryck Importera")};r.readAsText(f,"utf-8")};$("#img2").onclick=()=>{try{const raw=$("#im").value.trim();if(!raw){toast("Välj filen eller klistra in innehållet");return}const j=JSON.parse(raw);
-      if(j&&j.mm_rules){const names=[].concat(j.pf||[]).map(x=>String(x).toLowerCase()),hit=P.ps.filter(x=>names.includes(x.name.toLowerCase()));if(!hit.length)throw 0;
-        hit.forEach(x=>{x.rules=Object.assign({},RULE_DEF,j.rules||{})});if(j.twin&&hit.length===2){hit[0].twin=hit[1].id;hit[1].twin=hit[0].id}
-        save();closeSheet();location.hash="#/portfolio";route(true);toast("Reglerna är inlagda i "+hit.map(x=>x.name).join(" och "));return}
-      if(j&&j.mm_plan){const pp=planImport(j);closeSheet();location.hash="#/portfolio/"+pp.id;route(true);toast("Förslaget är inlagt i “"+pp.name+"”");return}
-      if(j&&j.mm_portfolio&&Array.isArray(j.h)){const hold=j.h.map(h=>Object.assign({t:String(h.t),q:+h.q,c:+h.c,d:h.d||todayISO()},h.n?{n:h.n}:{},h.ccy?{ccy:h.ccy}:{},h.lp>0?{lp:+h.lp}:{}));
-        if(j.replace){const nm=[].concat(j.replace).map(x=>String(x).toLowerCase()),ex=P.ps.find(x=>nm.includes(x.name.toLowerCase()))||P.ps.find(x=>nm.some(n=>x.name.toLowerCase().includes(n)));if(ex){ex.h=hold;delete ex.plan;P.cur=ex.id;save();snapshot();closeSheet();location.hash="#/portfolio/"+ex.id;route(true);toast("Portföljen “"+ex.name+"” är uppdaterad – gamla förslaget är borttaget");return}}
-        const np={id:uid(),name:j.name||"Ny portfölj",h:hold,tx:[],re:0};if(j.rules)np.rules=Object.assign({},RULE_DEF,j.rules);P.ps.push(np);P.cur=np.id;save();snapshot();closeSheet();location.hash="#/portfolio/"+np.id;route(true);toast("Portföljen är tillagd – byt namn under ⋯");return}
-      if(!j||!Array.isArray(j.ps))throw 0;P=j;P.snap=P.snap||{};save();closeSheet();route();toast("Importerat")}catch(e){toast("Ogiltig text")}}}})
+    $("#img").onclick=()=>{closeSheet();bkImportSheet()}})
 }
 function act(a,d,e){
   switch(a){
@@ -1362,7 +1354,7 @@ function act(a,d,e){
     case"plreject":plReject(d.n);break;
     case"notoken":localStorage.setItem("mm_notoken","1");route(true);break;
     case"hpropopen":Ui.hpOpen=!Ui.hpOpen;route(true);break;
-    case"pimport":importSheet();break;
+    case"pimport":bkImportSheet();break;
     case"lookup":lookupFlow(d.q);break;
     case"runwf":runWf(d.wf);break;
     case"addm":addMarketSheet(+d.idx);break;
@@ -1834,13 +1826,22 @@ function matchRow(name,tick,isin){const out=[];if(tick){const t=String(tick).tri
   const toks=norm(name).split(/[^a-z0-9]+/).filter(w=>w.length>=3&&!/^(ab|publ|inc|corp|ltd|class|ser|series)$/.test(w));
   if(toks.length){SL.forEach(s=>{const k=s._k,sc=toks.filter(w=>k.includes(w)).length/toks.length;if(sc>=.5&&!out.includes(s))out.push([sc+(norm(s.n).startsWith(toks[0])?.2:0),s])});}
   const a=out.filter(x=>Array.isArray(x)).sort((x,y)=>y[0]-x[0]).map(x=>x[1]);return out.filter(x=>!Array.isArray(x)).concat(a).slice(0,4)}
+function bkImportSheet(){sheet(`<h3>Importera backup</h3><p class="mu">Klistra in text. Ett <b>förslag</b> (mm_plan) läggs in i den portfölj det gäller. En <b>enskild portfölj</b> (som jag skickat) läggs till som ny och påverkar inga andra. En <b>exporterad backup</b> ersätter dina nuvarande portföljer.</p><input type="file" id="imf" accept=".json,application/json,text/plain" style="margin-bottom:8px"><textarea id="im" placeholder="…eller klistra in innehållet här"></textarea><button class="btn wide" id="img2" style="margin-top:8px">Importera</button>`,()=>{$("#imf").onchange=()=>{const f=$("#imf").files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("#im").value=r.result;toast("Filen är inläst – tryck Importera")};r.readAsText(f,"utf-8")};$("#img2").onclick=()=>{try{const raw=$("#im").value.trim();if(!raw){toast("Välj filen eller klistra in innehållet");return}const j=JSON.parse(raw);
+      if(j&&j.mm_rules){const names=[].concat(j.pf||[]).map(x=>String(x).toLowerCase()),hit=P.ps.filter(x=>names.includes(x.name.toLowerCase()));if(!hit.length)throw 0;
+        hit.forEach(x=>{x.rules=Object.assign({},RULE_DEF,j.rules||{})});if(j.twin&&hit.length===2){hit[0].twin=hit[1].id;hit[1].twin=hit[0].id}
+        save();closeSheet();location.hash="#/portfolio";route(true);toast("Reglerna är inlagda i "+hit.map(x=>x.name).join(" och "));return}
+      if(j&&j.mm_plan){const pp=planImport(j);closeSheet();location.hash="#/portfolio/"+pp.id;route(true);toast("Förslaget är inlagt i “"+pp.name+"”");return}
+      if(j&&j.mm_portfolio&&Array.isArray(j.h)){const hold=j.h.map(h=>Object.assign({t:String(h.t),q:+h.q,c:+h.c,d:h.d||todayISO()},h.n?{n:h.n}:{},h.ccy?{ccy:h.ccy}:{},h.lp>0?{lp:+h.lp}:{}));
+        if(j.replace){const nm=[].concat(j.replace).map(x=>String(x).toLowerCase()),ex=P.ps.find(x=>nm.includes(x.name.toLowerCase()))||P.ps.find(x=>nm.some(n=>x.name.toLowerCase().includes(n)));if(ex){ex.h=hold;delete ex.plan;P.cur=ex.id;save();snapshot();closeSheet();location.hash="#/portfolio/"+ex.id;route(true);toast("Portföljen “"+ex.name+"” är uppdaterad – gamla förslaget är borttaget");return}}
+        const np={id:uid(),name:j.name||"Ny portfölj",h:hold,tx:[],re:0};if(j.rules)np.rules=Object.assign({},RULE_DEF,j.rules);P.ps.push(np);P.cur=np.id;save();snapshot();closeSheet();location.hash="#/portfolio/"+np.id;route(true);toast("Portföljen är tillagd – byt namn under ⋯");return}
+      if(!j||!Array.isArray(j.ps))throw 0;P=j;P.snap=P.snap||{};save();closeSheet();route();toast("Importerat")}catch(e){toast("Ogiltig text")}}})}
 function importSheet(pid){if(isDemoP(getP(pid))){toast("Demoportföljen handlar själv – inga manuella affärer");return}
 
   sheet(`<h3>Importera från bank</h3><p class="mu" style="font-size:13px;margin-top:-4px">Ladda ner en fil med dina innehav eller transaktioner från din banks internetbank (CSV eller Excel som CSV) och välj den här. Filen läses bara i din webbläsare.</p>
   <input type="file" id="impf" accept=".csv,.txt,.tsv,text/csv,text/plain"><label class="fld" style="margin-top:8px"><span>…eller klistra in innehållet</span><textarea id="impt" placeholder="Namn;Antal;GAV;…"></textarea></label>
   <label class="fld"><span>Filen innehåller</span><select id="impm"><option value="hold">Innehav (aktuell lista)</option><option value="tx">Transaktioner (köp/sälj)</option></select></label>
   <button class="btn wide" id="impn">Läs in</button><div id="impx"></div>`,()=>{
-    const go=txt=>{const rows=parseCSV(txt);if(rows.length<2){toast("Hittade inga rader");return}
+    const go=txt=>{if(/^\s*\{/.test(txt)){closeSheet();bkImportSheet();setTimeout(()=>{const e=$("#im");if(e)e.value=txt},50);toast("Det här är en säkerhetskopia – läs in den här");return}const rows=parseCSV(txt);if(rows.length<2){toast("Hittade inga rader");return}
       let hi=0,bs=-1;rows.slice(0,15).forEach((r,i)=>{const sc=r.filter(c=>Object.values(KW).some(l=>l.some(w=>norm(c).includes(w)))).length;if(sc>bs){bs=sc;hi=i}});
       IMP={hdr:rows[hi].map(x=>x.trim()),rows:rows.slice(hi+1),map:{},pid,mode:$("#impm").value};IMP.map=guessMap(IMP.hdr);impMapUI()};
     $("#impn").onclick=()=>{const fl=$("#impf").files[0],tx=$("#impt").value;if(fl){const r=new FileReader();r.onload=()=>go(r.result);r.readAsText(fl,"utf-8")}else if(tx.trim())go(tx);else toast("Välj en fil eller klistra in text")}})
