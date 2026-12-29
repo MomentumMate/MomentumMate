@@ -200,7 +200,7 @@ nav a.on{color:var(--or)}
 .segs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}.segs .btn{text-align:center;color:var(--mu)}.segs .btn.on.buy{color:var(--up)}.segs .btn.on.sell{color:var(--dn)}.segs .btn.dis{opacity:.4;pointer-events:none}
 .shbox{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:8px 12px;margin:2px 0 12px}.shbox .kvr{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:4px 0;justify-content:start}.shbox .kvr>b{text-align:left}.shbox .kvr>span{color:var(--mu)}
 .acts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acts2 .btn{width:100%}
-.fld .unit{position:relative}.fld .unit input{padding-right:46px}.fld .unit i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:var(--mu)}
+.fld .unit{position:relative}.dfld input[type=date]{color:transparent;-webkit-text-fill-color:transparent;caret-color:transparent}.dfld input::-webkit-date-and-time-value{color:transparent}.dfld input::-webkit-calendar-picker-indicator{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}.dfld .dtxt{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:600;font-size:16px;color:var(--tx);pointer-events:none}.dfld i svg{width:16px;height:16px;display:block}.fld .unit input{padding-right:46px}.fld .unit i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:var(--mu)}
 #sh textarea{width:100%;min-height:150px;background:var(--bg);border:1px solid var(--bd);border-radius:12px;color:var(--tx);font:inherit;font-size:15px;padding:12px;resize:vertical;box-sizing:border-box}
 .imgs{display:flex;gap:10px;margin:10px 0}.imgs .add,.imgs .th{width:86px;height:86px;border-radius:12px;flex:none}.imgs .add{border:1px dashed var(--bd);display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:26px;cursor:pointer;background:var(--bg)}.imgs .th{position:relative;border:1px solid var(--bd);background:var(--bg);overflow:hidden}.imgs .th img{width:100%;height:100%;object-fit:cover;display:block}.imgs .th .rm{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:#000c;color:var(--tx);display:flex;align-items:center;justify-content:center;cursor:pointer}.imgs .th .rm svg{width:12px;height:12px}
 .brand.press{background:#2a221a;border-radius:8px;outline:1px solid #5a4630}
@@ -436,7 +436,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-29-a";
+const APPV="2026-12-29-b";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -523,8 +523,10 @@ function feed(scope){
   // Framsidan: portföljnyheter och svenska nyheter först, sedan momentum, sedan övrigt.
   if(scope==="home")(D.feed||[]).forEach(n=>src.push(Object.assign({},n,{tag:SV_SRC.test(n.src||"")?"sv":"mkt"})));
   const seen=new Set(),out=[];
-  const pri=n=>scope!=="home"?0:(n.tag==="port"?3:n.tag==="sv"?2:n.tag==="mom"?1:0);
-  src.map(svTag).sort((a,b)=>(pri(b)-pri(a))||((b.ts||0)-(a.ts||0))).forEach(n=>{const k=n.u||n.h;if(seen.has(k))return;seen.add(k);out.push(n)});
+  const pri=n=>scope==="home"?(n.tag==="port"?3:n.tag==="sv"?2:n.tag==="mom"?1:0):scope==="all"?(n.tag==="port"?2:n.tag==="mom"?1:0):0;
+  // Alla: per dag (nyast först), inom dagen innehav → kandidater → marknad, så att marknadsflödet (120 färska artiklar) inte tränger undan aktienyheterna.
+  const day=n=>scope==="all"?Math.floor((n.ts||0)/86400):0;
+  src.map(svTag).sort((a,b)=>(day(b)-day(a))||(pri(b)-pri(a))||((b.ts||0)-(a.ts||0))).forEach(n=>{const k=n.u||n.h;if(seen.has(k))return;seen.add(k);out.push(n)});
   return out
 }
 function newsDiag(){
@@ -648,7 +650,7 @@ async function fillCharts(root){
 /* ---------- VY-RAMVERK ---------- */
 /* 3.0 steg 1 (2026-12-16): egna streckikoner i textens färg – inga emojis eller teckensymboler (DESIGN § 1). */
 const SVGA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
-const IC={r:SVGA+'<path d="M9 6l6 6-6 6"/></svg>',d:SVGA+'<path d="M6 9l6 6 6-6"/></svg>',l:SVGA+'<path d="M15 6l-6 6 6 6"/></svg>',
+const IC={cal:SVGA+'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',r:SVGA+'<path d="M9 6l6 6-6 6"/></svg>',d:SVGA+'<path d="M6 9l6 6 6-6"/></svg>',l:SVGA+'<path d="M15 6l-6 6 6 6"/></svg>',
   gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
   rep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13a2 2 0 0 1 2 2v11a2 2 0 0 0 2-2V8M4 5v13a2 2 0 0 0 2 2h13M7 9h4v4H7zM13 9h3M13 13h3M7 16h9"/></svg>',
   info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
@@ -1067,6 +1069,10 @@ function pickSheet(pid){
     const i=$("#pq");i.oninput=()=>{const r=search(i.value,12);$("#pres").innerHTML=i.value.trim()?(r.length?r.map(s=>`<div class="sr" data-act="add" data-t="${esc(s.t)}" data-pid="${pid}"><div class="m"><div>${fl(s)}<b>${esc(s.d)}</b></div><div class="mu">${esc(s.n)}</div></div><div class="p"><b>${s.px} ${s.cur}</b></div></div>`).join(""):noHitCard(i.value)):""};setTimeout(()=>i.focus(),100)})
 }
 /* ---------- Ark 3.0 (steg 7, DESIGN § 8, § 5, § 12) ---------- */
+const dShort=iso=>/^\d{4}-\d{2}-\d{2}$/.test(iso||"")?iso.slice(2).replace(/-/g,"/"):"";
+const dTxt=iso=>dShort(iso)||'<span style="color:var(--mu)">åå/mm/dd</span>';
+function dateFld(id,iso,attrs){iso=iso||"";return `<span class="unit dfld"><input id="${id}" type="date" value="${esc(iso)}" ${attrs||""}><b class="dtxt">${dTxt(iso)}</b><i>${IC.cal}</i></span>`}
+document.addEventListener("input",e=>{const el=e.target;if(el&&el.matches&&el.matches(".dfld input[type=date]")){const b=el.parentNode.querySelector(".dtxt");if(b)b.innerHTML=dTxt(el.value)}});
 const dLbl=iso=>{if(!iso)return"";const MN=["jan","feb","mar","apr","maj","jun","jul","aug","sep","okt","nov","dec"],d=new Date(String(iso).slice(0,10)+"T12:00:00Z");return isNaN(d)?String(iso):d.getUTCDate()+" "+MN[d.getUTCMonth()]};
 const KV=(k,v,c)=>`<div class="kvr"><span>${k}</span><b class="${c||""}">${v}</b></div>`;
 const shHead=(t,sub)=>`<div class="shh"><div><h3>${t}</h3>${sub?`<div class="sub">${sub}</div>`:""}</div><span class="x" data-act="shclose" aria-label="Stäng">${IC.x}</span></div>`;
@@ -1083,7 +1089,7 @@ function orderSheet(a){
   sheet(`${shHead("Registrera order",`${esc(s?s.d:t)}${s?" · "+esc(s.n):""}${p?" · "+esc(p.name):""}`)}${planRow}${sel}
   <div class="segs"><span class="btn ghost buy${side==="buy"?" on":""}${sideFixed&&side!=="buy"?" dis":""}" data-side="buy">Köp</span><span class="btn ghost sell${side==="sell"?" on":""}${sideFixed&&side!=="sell"?" dis":""}" data-side="sell">Sälj</span></div>
   <div class="row2"><label class="fld"><span>Antal</span><span class="unit"><input id="o_q" type="number" inputmode="decimal" min="0" step="any" value="${q0}" placeholder="0"><i>st</i></span></label><label class="fld"><span>Kurs</span><span class="unit"><input id="o_px" type="number" inputmode="decimal" step="any" value="${px0}"><i>${esc(ccy)}</i></span></label></div>
-  <div class="row2"><label class="fld"><span>Datum</span><input id="o_d" type="date" value="${todayISO()}"></label><label class="fld"><span>Courtage</span><span class="unit"><input id="o_fee" type="number" inputmode="decimal" step="any" value=""><i>kr</i></span></label></div>
+  <div class="row2"><label class="fld"><span>Datum</span>${dateFld("o_d",todayISO())}</label><label class="fld"><span>Courtage</span><span class="unit"><input id="o_fee" type="number" inputmode="decimal" step="any" value=""><i>kr</i></span></label></div>
   <div class="shbox" id="o_sum"></div>
   ${tw?`<label class="fld" style="display:flex;gap:8px;align-items:center"><input id="o_tw" type="checkbox" checked style="width:auto"><span>Registrera samma affär i “${esc(tw.name)}”</span></label>`:""}
   <div class="acts2"><button class="btn" id="o_go">Spara</button>${e?`<button class="btn ghost" id="o_skip">Avstå med orsak</button>`:`<button class="btn ghost" data-act="shclose">Avbryt</button>`}</div>`,()=>{
@@ -1167,7 +1173,7 @@ function editSheet(pid,t){
   <label class="fld"><span>Ticker (Yahoo-symbol)</span><input id="et" value="${esc(h.t)}" autocapitalize="characters" autocomplete="off"></label>
   ${s?"":`<div class="row2"><label class="fld"><span>Namn</span><input id="en" value="${esc(h.n||"")}"></label><label class="fld"><span>Valuta</span><select id="ec2">${HCCY.map(c=>`<option${(h.ccy||"SEK")===c?" selected":""}>${c}</option>`).join("")}</select></label></div>`}
   <div class="row2"><label class="fld"><span>Antal</span><input id="eq" type="number" inputmode="decimal" step="any" value="${h.q}"></label><label class="fld"><span>GAV</span><input id="ec" type="number" inputmode="decimal" step="any" value="${h.c}"></label></div>
-  <label class="fld"><span>Inköpsdatum</span><input id="ed" type="date" value="${esc(h.d)}"></label>
+  <label class="fld"><span>Inköpsdatum</span>${dateFld("ed",h.d)}</label>
   <div class="acts" style="margin-top:0"><button class="btn" id="ego" style="flex:1">Spara</button><button class="btn dn" id="edel">Ta bort innehav</button></div>`,()=>{
     $("#ego").onclick=()=>{const q=parseFloat($("#eq").value),c=parseFloat($("#ec").value);if(!(q>0)||!(c>0)){toast("Ange antal och kurs");return}const nt=($("#et").value||"").trim().toUpperCase();if(nt&&nt!==h.t){if(p.h.some(x=>x.t===nt)){toast("Tickern finns redan i portföljen");return}h.t=nt}if(!S[h.t]){if($("#en"))h.n=$("#en").value.trim()||h.n;if($("#ec2"))h.ccy=$("#ec2").value}else{delete h.n;delete h.ccy}h.q=q;h.c=c;h.d=$("#ed").value||h.d;save();snapshot();closeSheet();toast("Sparat");route(true)};
     $("#edel").onclick=()=>{p.h=p.h.filter(x=>x!==h);save();closeSheet();toast("Innehavet togs bort");route(true)}})
@@ -1659,7 +1665,7 @@ function settingsSheet(){
   <h4>GitHub-koppling (valfri)</h4><p class="mu" style="font-size:13px">Behövs bara för att slå upp och lägga till okända aktier/börser direkt i appen. Skapa en <b>fine-grained token</b> via <a class="lnk" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">den här länken ›</a> (eller profilbilden → Settings → längst ned: Developer settings). Välj <b>endast det här repot</b> och behörigheterna <b>Contents</b>, <b>Actions</b> och <b>Variables</b> = Read and write, och ett slutdatum (högst 90 dagar). Token sparas bara i den här webbläsaren.</p>
   <label class="fld"><span>Repo (användare/repo)</span><input id="ghr" value="${esc(c.repo||ghRepoGuess())}" placeholder="dittnamn/MomentumMate" autocapitalize="off"></label>
   <label class="fld"><span>Token</span><input id="ght" type="password" value="${esc(c.token||"")}" placeholder="github_pat_…" autocomplete="off"></label>
-  <label class="fld"><span>Tokenen gäller till (från GitHub)</span><input id="ghx" type="date" value="${esc(localStorage.getItem(GHX)||"")}"></label>
+  <label class="fld"><span>Tokenen gäller till (från GitHub)</span>${dateFld("ghx",localStorage.getItem(GHX)||"")}</label>
   <button class="btn wide" id="ghs">Spara</button> <button class="btn sm ghost" id="ghc" style="margin-top:8px">Kontrollera tokenen</button><div id="ghcr" class="mu" style="font-size:12px;margin:6px 0 4px;line-height:1.6"></div>
   <h4 style="margin-top:16px">Säkerhetskopia</h4><p class="mu" style="font-size:12.5px;margin:-4px 0 6px">Portföljerna finns bara i den här telefonen. Spara en kopia i Filer/iCloud minst en gång i veckan; den läses in via Portfölj → ⋯ → Importera.${localStorage.getItem(BKK)?` Senast ${esc(new Date(+localStorage.getItem(BKK)).toLocaleDateString("sv-SE"))}.`:" Ingen kopia sparad ännu."}</p><button class="btn sm" data-act="backup">Spara säkerhetskopia</button>
   <h4 style="margin-top:16px">Mate</h4><span class="chip${mateOff?"":" on"}" data-act="mmute">Popup-kommentarer: ${mateOff?"av":"på"}</span>
@@ -1782,7 +1788,7 @@ function flowsFor(p){const m={};if(p.flows&&p.flows.length){p.flows.forEach(x=>{
 function flowSheet(pid){const p=getP(pid);if(!p)return;p.flows=p.flows||[];
   const render=()=>`<h3>Insättningar och uttag – ${esc(p.name)}</h3><p class="mu" style="margin-top:-4px;font-size:12px">Registrera pengar som satts in på eller tagits ut från kontot (inte köp och sälj – de loggas av sig själva). Då räknas avkastningen i transaktionsloggen och riskpanelen rätt: en insättning är inte avkastning.</p>
   ${p.flows.length?p.flows.slice().sort((a,b)=>a.d<b.d?1:-1).map((x,i)=>`<div class="k" style="display:flex;justify-content:space-between;align-items:center;padding:4px 2px;border-bottom:1px solid var(--ln)"><span>${esc(x.d)} · <b class="${x.amt>=0?"up":"dn"}">${x.amt>=0?"+":"−"}${kr(Math.abs(x.amt))} kr</b> ${x.note?`<span class="mu">${esc(x.note)}</span>`:""}</span><button class="btn sm ghost" data-rmf="${p.flows.indexOf(x)}">Ta bort</button></div>`).join(""):'<div class="mu" style="font-size:12px">Inga registrerade ännu. Tills dess approximeras insättningar med nettoköp per dag.</div>'}
-  <label class="fld" style="margin-top:10px"><span>Datum</span><input id="fld" type="date" value="${todayISO()}"></label>
+  <label class="fld" style="margin-top:10px"><span>Datum</span>${dateFld("fld",todayISO())}</label>
   <label class="fld"><span>Belopp (kr, minus för uttag)</span><input id="fla" type="number" inputmode="numeric" placeholder="t.ex. 50000 eller -20000"></label>
   <label class="fld"><span>Notering (valfri)</span><input id="fln" placeholder="t.ex. månadssparande"></label>
   <button class="btn wide" id="flgo">Registrera</button>`;
@@ -1807,7 +1813,7 @@ function manualSheet(pid){
   <label class="fld"><span>Yahoo-ticker (t.ex. NOKIA.HE)</span><input id="mn1" autocapitalize="characters" autocomplete="off"></label>
   <label class="fld"><span>Namn</span><input id="mn2" placeholder="t.ex. Nokia"></label>
   <div class="row2"><label class="fld"><span>Valuta</span><select id="mn3">${HCCY.map(c=>`<option>${c}</option>`).join("")}</select></label><label class="fld"><span>Antal</span><input id="mn4" type="number" inputmode="decimal" step="any"></label></div>
-  <div class="row2"><label class="fld"><span>Inköpskurs (GAV)</span><input id="mn5" type="number" inputmode="decimal" step="any"></label><label class="fld"><span>Datum</span><input id="mn6" type="date" value="${todayISO()}"></label></div>
+  <div class="row2"><label class="fld"><span>Inköpskurs (GAV)</span><input id="mn5" type="number" inputmode="decimal" step="any"></label><label class="fld"><span>Datum</span>${dateFld("mn6",todayISO())}</label></div>
   <button class="btn wide" id="mngo">Lägg till</button>`,()=>{
     $("#mngo").onclick=()=>{const t=$("#mn1").value.trim().toUpperCase(),q=parseFloat($("#mn4").value),c=parseFloat($("#mn5").value);if(!t||!(q>0)||!(c>0)){toast("Ange ticker, antal och kurs");return}
       let p=getP(pid);if(!p){p={id:uid(),name:"Min portfölj",h:[],tx:[],re:0};P.ps.push(p)}
