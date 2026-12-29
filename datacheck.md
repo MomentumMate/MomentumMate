@@ -1,4 +1,4 @@
-# Datakontroll 2026-12-29T08:38:24Z – RED
+# Datakontroll 2026-12-29T09:49:22Z – RED
 
 - **RÖTT:** skanningen saknar senaste stängningen: Europa 354/495 har 2026-12-28
 
