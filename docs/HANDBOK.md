@@ -32,7 +32,7 @@ Handelsrytm: **en gång i månaden**, på månadens sista stängning räknas fö
 | `sw.js` | Service worker (steg 9): nätet först, sparar senaste lyckade app och datafiler för läget utan nät; visar webbpush-notiser och öppnar appen på rätt sida. |
 | `push.py` | Webbpush från Actions (pywebpush): typerna drift / provning / pl / news / test; prenumerationer i Actions-variabeln `PUSH_SUBS`, privat VAPID-nyckel i hemligheten `VAPID_PRIVATE`, publik nyckel i appen. Kontakt (`sub`) är bara värdnamnet `https://momentummate.github.io` – ingen e-post. |
 | `nasdaq100.txt` | Egen Nasdaq-100-lista (2026-12-29): läses när Nasdaq API inte svarar från GitHub (övriga gratiskällor blockerar Actions). Uppdateras vid Nasdaqs omläggningar; en ticker per rad. |
-| `docs/PROJEKTLEDAREN.md` | Instruktionen för den schemalagda projektledaruppgiften (ärenden från appen → gren `pl/N` → kvittens → Ta i drift). |
+| `docs/PROJEKTLEDAREN.md` | Instruktionen för den schemalagda projektledaruppgiften (ärenden från appen → gren `pl/N` → direkt i drift → kvittens med notis). |
 | `scanner.py` | Skanningen: hämtar listor och kurser, räknar poäng, bygger `data.json`, kurshistorik per aktie (gren `hist`), daghandelslista och live-kurser (gren `live`). |
 | `backtest.py` | Backtestet (10 år, EODHD, P3-basis). Strategitester via `--strat`, paritetstest mot appen via `--tie`/`--parity`. |
 | `datacheck.py` | Daglig datakontroll → `datacheck.json`/`.md`. Rött = spärr i appen. |
@@ -71,7 +71,7 @@ GitHub kör schemalagda jobb timmar sent eller inte alls. Därför har de viktig
 | `test3.yml` | vid ändring av `.github/test3_request.txt` | Strategitester 3.0 parallellt; resultat på grenarna `test3-<namn>`. |
 | `daytrade.yml` | var 5:e min 12–21 UTC (i praktiken 1–2 ggr/dag) | Startas från appen ("Hämta dagens staplar"). |
 | `news.yml` | var 15:e min | Pushar nya nyheter om innehav (typen Nyheter, av som standard) genom att jämföra med föregående `news.json`. |
-| `push.yml` | vid etiketten `kvittens` på ett ärende; manuell | Kvittensnotis från projektledaren; manuell provnotis (Inställningar → Notiser → Provnotis). |
+| `push.yml` | vid etiketten `driftsatt` eller `kvittens` på ett ärende; manuell | Kvittensnotis från projektledaren; manuell provnotis (Inställningar → Notiser → Provnotis). |
 | `backtest.yml` | manuell | Val `strat` (gap/breadth/sector/invvol/all), parametrar; timeout 300 min. Resultat i loggen (facit) och `backtest.json` på gren `backtest`. |
 | `parity.yml` | vid ändring av index.html, parity_test.js, SPEC.md, data.json – på `main` och på projektledarens grenar `pl/**` | Röd = appen avviker från SPEC. |
 | `datacheck.yml` (tillägg 2026-12-29) | – | Pushar "Spärr och drift" när kontrollen blir röd och "Prövning" fem dagar före månadens sista dag. `scan.yml` pushar vid misslyckad skanning. |
@@ -161,7 +161,7 @@ Avgiftsinställning: courtageplan (Avanza-nivåer m.fl.), växlingspåslag 0,266
 ## 5. Funktioner i appen, vy för vy
 
 ### Hem (3.0, DESIGN § 5)
-Ordning: **DRIFTSTATUS** (skanning · datakontroll · live på en rad: grönt OK eller rött kryss med åtgärden på raden under; orange kryss bara när datakontrollen inte körts ännu; (i) med flikarna Skanning/Datakontroll/Live; utan nät "INGEN KONTAKT · visar senast sparade") → varningsrad i orange, en i taget (token går ut · ny version · säkerhetskopia) → **PROJEKTLEDAREN** när en kvittens väntar (Ta i drift / Visa ändringen / Avvisa) → KOM IGÅNG utan token → **NYHETER** (rullande fält med åtta nyheter: innehav först, sedan svenska källor, momentum, övrigt; ägarens beslut 2026-12-29 att lägga den direkt under driftstatus) → **PORTFÖLJ** (summa inkl. kassa när startpunkt finns; en rad per portfölj med UTV · % · CAGR eller ålder) → **FÖRSLAG** (Väntar · Fönster öppet · Räknad · Klar · spärr; långtryck ger Räkna om hela prövningen / bara likaviktning och kassa / Transaktionsloggen) → BÖRSDESK · MOMENTUM 25 (topp 5) → RADAR (tre senaste händelserna, "N nya"). Borta sedan 2.0: Daghandel, Rapporter 14 dagar, Sök-modulen, det flytande versionsfältet.
+Ordning: **DRIFTSTATUS** (skanning · datakontroll · live på en rad: grönt OK eller rött kryss med åtgärden på raden under; orange kryss bara när datakontrollen inte körts ännu; (i) med flikarna Skanning/Datakontroll/Live; utan nät "INGEN KONTAKT · visar senast sparade") → varningsrad i orange, en i taget (token går ut · ny version · säkerhetskopia) → **PROJEKTLEDAREN** i undantagsfallet att en kvittens väntar på godkännande (Ta i drift / Visa ändringen / Avvisa) → KOM IGÅNG utan token → **NYHETER** (rullande fält med åtta nyheter: innehav först, sedan svenska källor, momentum, övrigt; ägarens beslut 2026-12-29 att lägga den direkt under driftstatus) → **PORTFÖLJ** (summa inkl. kassa när startpunkt finns; en rad per portfölj med UTV · % · CAGR eller ålder) → **FÖRSLAG** (Väntar · Fönster öppet · Räknad · Klar · spärr; långtryck ger Räkna om hela prövningen / bara likaviktning och kassa / Transaktionsloggen) → BÖRSDESK · MOMENTUM 25 (topp 5) → RADAR (tre senaste händelserna, "N nya"). Borta sedan 2.0: Daghandel, Rapporter 14 dagar, Sök-modulen, det flytande versionsfältet.
 
 ### Portfölj
 - **Rullista** över portföljer + "Alla portföljer" + "Ny demoportfölj". Översikten visar varje portfölj som kort (värde, dagens, sedan start) och längst ner **ALLOKERING**: kapital i strategin mot kapital utanför (redigerbart), andel och vad en −50 %-nedgång i strategin betyder för hela kapitalet.
@@ -200,7 +200,7 @@ Fritext över universumet; träff leder till aktiekortet; ej funnen → uppslag 
 Avgifter, Finnhub-nyckel, GitHub-token (kopplar appen till repot; kontroll och utgångsvarning), **Notiser** – strömbrytare i iOS-stil (grön på / grå av; inaktiv utan token eller stöd), chips per typ (Spärr och drift / Prövning / Projektledaren / Nyheter om innehav), Uppdatera valen och Provnotis när de är på; kräver att appen ligger på hemskärmen (iOS) – webbpush via `push.py`, variabeln `PUSH_SUBS`, hemligheten `VAPID_PRIVATE`. Säkerhetskopia (export), intro av/på, versionsinfo, startlänkar för jobben, datastatus.
 
 ### Projektledaren
-Långtryck på MomentumMate i sidhuvudet → arket Fel / Ändring / Önskemål med text och upp till fyra skärmdumpar → GitHub-ärende (etiketterna `projektledaren` + `bug`/`change`/`wish`; bilderna i `issues/`) → den schemalagda Claude-uppgiften *MomentumMate projektledaren* (07.23 / 11.23 / 15.23 / 19.23) bygger på gren `pl/N`, väntar på grönt paritetstest och kvitterar (etiketten `kvittens` → notis) → modulen PROJEKTLEDAREN på Hem → **Ta i drift** kopierar filen/filerna till main, eller **Avvisa**. Uppgiften tar även ärenden utan etikett som kommer från appen. Loggen över körningar på grenen `pl-log`. Hela kedjan i `docs/PROJEKTLEDAREN.md`.
+Långtryck på MomentumMate i sidhuvudet → arket Fel / Ändring / Önskemål med text och upp till fyra skärmdumpar → GitHub-ärende (etiketterna `projektledaren` + `bug`/`change`/`wish`; bilderna i `issues/`) → den schemalagda Claude-uppgiften *MomentumMate projektledaren* (07.23 / 11.23 / 15.23 / 19.23) bygger på gren `pl/N`, väntar på grönt paritetstest, **tar ändringen i drift direkt** (fast-forward av main, ägarens beslut 29 dec kväll) och kvitterar (etiketten `driftsatt` → notis "i drift – ladda om appen", ärendet stängs). Undantag när ägaren bör se ändringen först: etiketten `kvittens` → modulen PROJEKTLEDAREN på Hem med **Ta i drift** / **Visa ändringen** / **Avvisa**. Uppgiften tar även ärenden utan etikett som kommer från appen. Loggen över körningar på grenen `pl-log`. Hela kedjan i `docs/PROJEKTLEDAREN.md`.
 
 ### Utan nät
 `sw.js` sparar senaste lyckade app och datafiler; DRIFTSTATUS visar "INGEN KONTAKT · visar senast sparade" och förslag räknas inte förrän nätet är tillbaka.
@@ -253,7 +253,7 @@ Beslutsregel (gäller varje test): Sharpe och Calmar högre än A på hela perio
 ## 8. Öppet läge efter 3.0 (2026-12-29)
 
 **Uppföljning**
-- Projektledarkedjan i skarp drift (första körning 29 dec 19.23): kvittenser, Ta i drift, `pl-log`.
+- Projektledarkedjan i skarp drift (första körning 29 dec 19.23); sedan 29 dec kväll tas ändringar i drift direkt och kvitteras (`pl-log`).
 - 1 januari 2027: startpunkt per portfölj efter att innehaven rättats (backup → rätta innehav → Innehav till skannern → avgifter → kassa per konto → Sätt startpunkt 27/01/01); efter månadsprövningen 31 jan: kassan enligt loggen mot banken.
 - Månadsprövningarna loggas sedan 30 nov; avvikelse mot modellen och signalutfall utvärderas när några månader finns.
 - Kontroll av Form 4- och analytikerdata; ARK:s tre gamla fondfiler.
@@ -268,7 +268,7 @@ Beslutsregel (gäller varje test): Sharpe och Calmar högre än A på hela perio
 - Strategitest hösten 2027 på loggens egna data: gapsäljning 22–25 %, omvänd volatilitet, radar som avgörare inom topp 20 (analytikerrevideringar struket efter T12 2026-11-25).
 - Överlevnadsfri data (Börsdata/Norgate) och lönsamhetsfilter (TESTPLAN § 2 D) – ägarens databeslut.
 - Avknoppningar i paritetstabellen.
-- Automatisk driftsättning från projektledaren när kedjan hållit några veckor.
+- (Automatisk driftsättning från projektledaren: beslutad och införd 29 dec kväll.)
 - Notis vid gapfall i innehav (övriga notiser finns sedan steg 9).
 
 ---

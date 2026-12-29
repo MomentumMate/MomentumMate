@@ -1,7 +1,7 @@
 name: Notiser
 
-# Webbpush (DESIGN_3.0 § 12). Körs när ett projektledar-ärende får etiketten "kvittens" (kedjan i steg 9d)
-# och manuellt för en provnotis. Prenumerationerna ligger i variabeln PUSH_SUBS, nyckeln i hemligheten VAPID_PRIVATE.
+# Webbpush (DESIGN_3.0 § 12). Körs när ett projektledar-ärende får etiketten "driftsatt" (ägarens beslut 2026-12-29 kväll:
+# projektledaren tar ändringen i drift direkt och kvitterar) eller "kvittens" (ändring som väntar på Ta i drift), och manuellt för en provnotis. Prenumerationerna ligger i variabeln PUSH_SUBS, nyckeln i hemligheten VAPID_PRIVATE.
 on:
   issues:
     types: [labeled]
@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   push:
-    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'kvittens'
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'kvittens' || github.event.label.name == 'driftsatt'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -36,4 +36,4 @@ jobs:
           N: ${{ github.event.issue.number }}
           TITLE: ${{ github.event.issue.title }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then python push.py test "$T"; else python push.py pl "Projektledaren: #$N klart" "$TITLE – öppna appen och tryck Ta i drift." "./#/?pl=$N"; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then python push.py test "$T"; elif [ "${{ github.event.label.name }}" = "driftsatt" ]; then python push.py pl "Projektledaren: #$N i drift" "$TITLE – ladda om appen." "./#/"; else python push.py pl "Projektledaren: #$N klart" "$TITLE – öppna appen och tryck Ta i drift." "./#/?pl=$N"; fi

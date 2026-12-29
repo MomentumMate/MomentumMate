@@ -447,7 +447,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-29-aa";
+const APPV="2026-12-29-ab";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -1210,7 +1210,7 @@ function devSheet(){
   <div class="tabs" style="margin:0 0 12px">${DEV_KINDS.map(k=>`<button type="button" class="${k[0]===kind?"on":""}" data-k="${k[0]}">${k[1]}</button>`).join("")}</div>
   <label class="fld"><span id="dv_q">Vad är fel, och var?</span><textarea id="dv_txt" placeholder="Beskriv så konkret du kan – sida, aktie, portfölj, vad du väntade dig."></textarea></label>
   <input id="dv_file" type="file" accept="image/*" multiple style="display:none"><div class="imgs" id="dv_imgs"></div>
-  <p class="mu" style="font-size:12.5px">Skriv som till en person, gärna med en skärmdump. Meddelandet sparas som ärende i repot (bilderna i mappen issues/). Svaret kommer som en ruta i appen när ändringen är klar att ta i drift.</p>
+  <p class="mu" style="font-size:12.5px">Skriv som till en person, gärna med en skärmdump. Meddelandet sparas som ärende i repot (bilderna i mappen issues/). Projektledaren bygger och tar ändringen i drift direkt och kvitterar med en notis – ladda om appen när den kommit.</p>
   <div class="acts2"><button class="btn" id="dv_go">Skicka</button><button class="btn ghost" data-act="shclose">Avbryt</button></div>`,()=>{
     render();
     $$("#shb .tabs button").forEach(b=>b.onclick=()=>{kind=b.dataset.k;$$("#shb .tabs button").forEach(x=>x.classList.toggle("on",x===b));$("#dv_q").textContent=kind==="bug"?"Vad är fel, och var?":kind==="change"?"Vad vill du ändra i appen?":"Vad önskar du dig i appen?"});
@@ -1767,7 +1767,7 @@ async function tokenCheck(){const c=gh(),repo=ghRepo(),o=[];if(!c.token)return'<
    Prenumerationen sparas i Actions-variabeln PUSH_SUBS (inte publik) med valda typer; skickas av push.py från samma jobb som skriver data.
    Kräver att appen ligger på hemskärmen (iOS 16.4+) och GitHub-token. Allt som pushas syns också i appen. */
 const VAPID_PUB="BIQ8hTDHAw4t96DjMnd8ZPQj0cI44Yd1el9C7_KOYAh1uN_NmaSQGf9bhYheeDV9RsG_KXAqGPdLhV31FwvHgyw",PPK="mm_pushpref";
-const PUSH_TYPES=[["drift","Spärr och drift","röd datakontroll, utebliven skanning"],["provning","Prövning","fem dagar före månadsfönstret"],["pl","Projektledaren","kvittens på ett ärende"],["news","Nyheter om innehav","av som standard"]];
+const PUSH_TYPES=[["drift","Spärr och drift","röd datakontroll, utebliven skanning"],["provning","Prövning","fem dagar före månadsfönstret"],["pl","Projektledaren","ändring i drift"],["news","Nyheter om innehav","av som standard"]];
 function pushPref(){let p={drift:true,provning:true,pl:true,news:false};try{Object.assign(p,JSON.parse(localStorage.getItem(PPK)||"{}"))}catch(e){}return p}
 function pushState(){const sw="serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window,stand=(navigator.standalone===true)||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches),perm=sw?Notification.permission:"unsupported";return{sw,stand,perm,on:!!localStorage.getItem("mm_pushon")}}
 function pushHTML(){const st=pushState(),pr=pushPref();
