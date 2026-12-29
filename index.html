@@ -436,7 +436,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-29-g";
+const APPV="2026-12-29-h";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -523,11 +523,14 @@ function feed(scope){
   // Framsidan: portföljnyheter och svenska nyheter först, sedan momentum, sedan övrigt.
   if(scope==="home")(D.feed||[]).forEach(n=>src.push(Object.assign({},n,{tag:SV_SRC.test(n.src||"")?"sv":"mkt"})));
   const seen=new Set(),out=[];
-  const pri=n=>scope==="home"?(n.tag==="port"?3:n.tag==="sv"?2:n.tag==="mom"?1:0):scope==="all"?(n.tag==="port"?2:n.tag==="mom"?1:0):0;
-  // Alla: per dag (nyast först), inom dagen innehav → kandidater → marknad, så att marknadsflödet (120 färska artiklar) inte tränger undan aktienyheterna.
-  const day=n=>scope==="all"?Math.floor((n.ts||0)/86400):0;
-  src.map(svTag).sort((a,b)=>(day(b)-day(a))||(pri(b)-pri(a))||((b.ts||0)-(a.ts||0))).forEach(n=>{const k=n.u||n.h;if(seen.has(k))return;seen.add(k);out.push(n)});
-  return out
+  const pri=n=>scope==="home"?(n.tag==="port"?3:n.tag==="sv"?2:n.tag==="mom"?1:0):0;
+  src.map(svTag).sort((a,b)=>(pri(b)-pri(a))||((b.ts||0)-(a.ts||0))).forEach(n=>{const k=n.u||n.h;if(seen.has(k))return;seen.add(k);out.push(n)});
+  if(scope!=="all")return out;
+  // Alla (2026-12-29): per dag (nyast först) och inom dagen varvat innehav / kandidater / marknad i tidsordning, så att varken marknadsflödet
+  // (120 färska artiklar) eller innehaven fyller hela första sidan – listan blir en blandning.
+  const days=new Map();out.forEach(n=>{const d=Math.floor((n.ts||0)/86400);if(!days.has(d))days.set(d,{port:[],mom:[],mkt:[]});const g=days.get(d);(g[n.tag]||g.mkt).push(n)});
+  const mixed=[];[...days.keys()].sort((a,b)=>b-a).forEach(d=>{const g=days.get(d),q=[g.port,g.mom,g.mkt];let left=true;while(left){left=false;q.forEach(a=>{if(a.length){mixed.push(a.shift());left=true}})}});
+  return mixed
 }
 function newsDiag(){
   if(DEMO)return"Inga nyheter ännu.";const st=D.stats;
