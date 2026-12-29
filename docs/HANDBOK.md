@@ -190,7 +190,13 @@ Marknadsnyheter och nyheter per innehav/intressanta aktier, var 15:e minut.
 Fritext över universumet; träff leder till aktiekortet; ej funnen → uppslag via Actions.
 
 ### Inställningar
-Avgifter, Finnhub-nyckel, GitHub-token (kopplar appen till repot), intro av/på, export/import, versionsinfo, startlänkar för jobben, datastatus.
+Avgifter, Finnhub-nyckel, GitHub-token (kopplar appen till repot), **Notiser** (webbpush: Spärr och drift / Prövning / Projektledaren / Nyheter om innehav; kräver hemskärm och token; `push.py`, variabeln `PUSH_SUBS`, hemligheten `VAPID_PRIVATE`), intro av/på, export/import, versionsinfo, startlänkar för jobben, datastatus.
+
+### Projektledaren
+Långtryck på MomentumMate i sidhuvudet → ärende i GitHub → schemalagd Claude-uppgift bygger på gren `pl/N` och kvitterar → modulen PROJEKTLEDAREN på Hem → Ta i drift. Hela kedjan i `docs/PROJEKTLEDAREN.md`.
+
+### Utan nät
+`sw.js` sparar senaste lyckade app och datafiler; DRIFTSTATUS visar "INGEN KONTAKT · visar senast sparade" och förslag räknas inte förrän nätet är tillbaka.
 
 ---
 

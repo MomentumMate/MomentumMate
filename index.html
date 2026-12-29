@@ -217,7 +217,7 @@ nav a.on{color:var(--or)}
 .about{background:none;border:1px solid var(--bd);border-radius:8px;padding:9px 11px;margin:10px 0 4px}
 .about .fc{font-size:11.5px;line-height:1.35}.about .abt{font-size:13px;line-height:1.4;margin-top:4px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .chip.mk{padding:5px 6px;gap:3px}
-.fg{font-size:13px;margin-right:4px;vertical-align:-1px}
+.fg{font-size:10px;margin-right:5px;color:var(--mu);letter-spacing:.5px;font-weight:600}
 .mkm.cmp{display:flex;align-items:center;gap:10px;background:var(--mod);border:0;border-radius:12px;padding:10px 12px;margin-bottom:8px}
 .mkm .dh{width:36px;height:36px;display:grid;place-items:center;font-size:24px;color:var(--gd);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .mkm .ico2{font-size:24px}.mkm.drag{position:relative;z-index:6;box-shadow:0 8px 30px #000a,0 0 0 1px var(--ac);background:#1C1B19}
@@ -441,7 +441,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-29-m";
+const APPV="2026-12-29-n";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -1535,7 +1535,7 @@ function vDTx(t){
   if(!x){view(`${topbar(fl(s)+" "+esc(s.d))}<div class="mod"><div class="mh"><h2>${esc(s.d)}</h2></div><p style="margin:0 0 12px;font-size:14px">Ingen intradagsdata för ${esc(s.n)} ännu. Diagram och nivåer finns för toppkandidaterna – de uppdateras vid nästa skanning eller live-körning.</p><button class="btn wide" data-go="#/stock/${enc(t)}">Öppna analysen</button></div>`);return}
   const L=x.lv,hmf=new Intl.DateTimeFormat("sv-SE",{timeZone:x.tz,hour:"2-digit",minute:"2-digit",hour12:false});
   view(`${topbar(fl(s)+" "+esc(s.d))}
-  <div style="margin:0 2px"><span class="mu">${esc(s.n)} · ${MK(s.m[0]).flag} ${esc(MK(s.m[0]).n)}</span><div><span class="big" id="hpx">${s.px} ${s.cur}</span><span class="pill ${cls(s.chg)}" id="hch">${sg(s.chg)}</span></div><div>${pxSrc(s)}</div></div>
+  <div style="margin:0 2px"><span class="mu">${esc(s.n)} · ${esc(MK(s.m[0]).n)}</span><div><span class="big" id="hpx">${s.px} ${s.cur}</span><span class="pill ${cls(s.chg)}" id="hch">${sg(s.chg)}</span></div><div>${pxSrc(s)}</div></div>
   <div class="chips" style="margin:8px 0"><span class="chip${pk?" on":""}" data-act="dpick" data-t="${esc(t)}">${pk?"Din aktie idag":"Välj som min aktie idag"}</span><span class="chip" data-act="add" data-t="${esc(t)}">+ Portfölj</span><span class="chip" data-act="chart" data-t="${esc(t)}">Graf</span></div>
   ${aboutHTML(s)}
   <div class="stat ${x.st.k}" id="stbox"><b>${STL[x.st.k]}</b>${esc(x.st.t)}</div>
@@ -1721,7 +1721,7 @@ async function lookupFlow(q){
 function addMarketSheet(i){
   const it=LK.items[i];if(!it)return;const cm=CCYM[it.ccy]||["🌐",it.ccy||""],ms=D.markets.filter(m=>m.k!=="ALL"&&!m.hidden),guess=ms.find(m=>m.ccy===it.ccy&&it.exch&&norm(m.n).includes(norm(String(it.exch).split(" ")[0])));
   sheet(`<h3>Lägg till ${esc(it.t)}</h3><div class="mu" style="margin:-4px 0 10px">${esc(it.n)} · handlas på ${esc(it.exch||"okänd börs")} i ${esc(it.ccy||"?")}</div>
-  <label class="fld"><span>Marknad</span><select id="am">${ms.map(m=>`<option value="${esc(m.k)}"${guess&&guess.k===m.k?" selected":""}>${m.flag} ${esc(m.n)}</option>`).join("")}<option value="_new"${guess?"":" selected"}>➕ Ny börs…</option></select></label>
+  <label class="fld"><span>Marknad</span><select id="am">${ms.map(m=>`<option value="${esc(m.k)}"${guess&&guess.k===m.k?" selected":""}>${esc(m.n)}</option>`).join("")}<option value="_new"${guess?"":" selected"}>➕ Ny börs…</option></select></label>
   <div id="amn"><label class="fld"><span>Namn på börsen</span><input id="amname" value="${esc(it.exch||"")}"></label><div class="row2"><label class="fld"><span>Valuta</span><input id="amccy" value="${esc(it.ccy||"")}"></label><label class="fld"><span>Symbol/flagga</span><input id="amflag" value="${esc(cm[0])}"></label></div></div>
   <label class="chip on" id="amp" style="margin-bottom:12px">Lägg även i portfölj nu</label>
   <button class="btn wide" id="amgo">Skicka till skannern</button><div class="mu" style="margin-top:8px">Ändrar <b>markets_extra.json</b> i ditt repo och startar en ny skanning (ca 15–25 min). Aktien får full analys efter körningen.</div>`,()=>{
@@ -1980,16 +1980,16 @@ async function ghAddMarket(ent){
 function addExchangeSheet(){
   const have=new Set(D.markets.map(m=>m.k)),av=PRESET_CAT.filter(p=>!have.has(p.k)),repo=ghRepo();
   sheet(`<h3>Lägg till börs</h3><p class="mu" style="font-size:13px;margin-top:-4px">Börsen läggs till i skannern och får full analys – momentum, värde, daghandel och nyheter – efter nästa körning (ca 15–25 min). Det här ändrar filen <b>markets_extra.json</b> i ditt repo åt dig.${ghReady()?"":' <b style="color:var(--gd)">GitHub är inte kopplat än.</b> <span class="lnk" data-act="settings">Koppla ›</span>'}</p>
-  ${av.length?`<h4>Färdiga börser</h4>${av.map(p=>`<div class="sr"><div style="font-size:24px;width:34px;text-align:center">${p.flag}</div><div class="m"><div><b>${esc(p.n)}</b></div><div class="mu">ca ${p.c} ${p.u||"storbolag"} · ${p.ccy}${p.l?" · analyserar de "+120+" starkaste fullt":""}</div></div><button class="btn sm" data-act="xadd" data-k="${p.k}">Lägg till</button></div>`).join("")}`:'<div class="mu">Alla färdiga börser är redan tillagda.</div>'}
+  ${av.length?`<h4>Färdiga börser</h4>${av.map(p=>`<div class="sr"><div class="mu" style="font-size:11px;width:34px;text-align:center;letter-spacing:.5px">${esc((p.ccy||"").slice(0,3))}</div><div class="m"><div><b>${esc(p.n)}</b></div><div class="mu">ca ${p.c} ${p.u||"storbolag"} · ${p.ccy}${p.l?" · analyserar de "+120+" starkaste fullt":""}</div></div><button class="btn sm" data-act="xadd" data-k="${p.k}">Lägg till</button></div>`).join("")}`:'<div class="mu">Alla färdiga börser är redan tillagda.</div>'}
   <h4 style="margin-top:14px">Egen börs eller egna aktier</h4>
   <label class="fld"><span>Namn</span><input id="xn" placeholder="t.ex. Bryssel"></label>
-  <div class="row2"><label class="fld"><span>Valuta (kod)</span><input id="xc" placeholder="EUR" autocapitalize="characters"></label><label class="fld"><span>Flagga</span><input id="xf" placeholder="🇧🇪"></label></div>
+  <div class="row2"><label class="fld"><span>Valuta (kod)</span><input id="xc" placeholder="EUR" autocapitalize="characters"></label></div>
   <label class="fld"><span>Yahoo-tickers (komma eller ny rad)</span><textarea id="xt" placeholder="UCB.BR, ABI.BR, KBC.BR"></textarea></label>
   <button class="btn wide" id="xgo">Lägg till egen börs</button>
   <h4 style="margin-top:14px">Utan GitHub-koppling</h4><p class="mu" style="font-size:13px">Klistra in en rad i <b>markets_extra.json</b> i ditt repo, t.ex. <code>{"markets":[{"k":"AEX"}]}</code> för Amsterdam.${repo?` <a class="lnk" href="https://github.com/${esc(repo)}/edit/main/markets_extra.json" target="_blank" rel="noopener">Öppna filen ›</a>`:""} Kör sedan “Daily momentum scan”.</p>`,()=>{
     $("#xgo").onclick=async()=>{const nm=$("#xn").value.trim(),tk=$("#xt").value.split(/[\s,;]+/).map(x=>x.trim().toUpperCase()).filter(Boolean),ccy=($("#xc").value.trim()||"EUR").toUpperCase();
       if(!nm||!tk.length){toast("Ange namn och minst en ticker");return}
-      const ok=await ghAddMarket({k:nm.toUpperCase().replace(/[^A-Z0-9]+/g,"").slice(0,10)||"EGEN",n:nm,flag:$("#xf").value.trim()||"🌐",cur:(CCYM[ccy]||["",ccy])[1],ccy,reg:"EU",tickers:tk});
+      const ok=await ghAddMarket({k:nm.toUpperCase().replace(/[^A-Z0-9]+/g,"").slice(0,10)||"EGEN",n:nm,flag:"",cur:(CCYM[ccy]||["",ccy])[1],ccy,reg:"EU",tickers:tk});
       if(ok){closeSheet();toast("Skickat – ny skanning startad")}}})
 }
 
@@ -2341,7 +2341,7 @@ function mergePending(){
   const ids=rest.filter(t=>D.stocks[t]).sort((a,b)=>D.stocks[b].sc-D.stocks[a].sc),r=D.rank.WATCH;
   if(!r)D.rank.WATCH={mom:ids.slice(0,25),val:[],all:ids};else ids.forEach(t=>{if(!r.all.includes(t)){r.all.push(t);r.mom.push(t)}})
 }
-const lkCard=(it,i)=>{const r=it.rec;return`<div class="mod" style="margin-bottom:8px;padding:12px"><div class="mh" style="margin-bottom:6px"><div class="ico">${it.flag||"🌐"}</div><div style="flex:1;min-width:0"><b>${esc(it.t)}</b><div class="mu">${esc(it.n)}</div></div></div>
+const lkCard=(it,i)=>{const r=it.rec;return`<div class="mod" style="margin-bottom:8px;padding:12px"><div class="mh" style="margin-bottom:6px"><div class="ico mu" style="font-size:11px">${esc(it.ccy||"")}</div><div style="flex:1;min-width:0"><b>${esc(it.t)}</b><div class="mu">${esc(it.n)}</div></div></div>
    <div class="g" style="margin:6px 0"><div><small>Börs</small><b style="font-size:12.5px">${esc(it.exch||"–")}</b></div><div><small>Kurs</small><b>${it.px!=null?f(it.px)+" "+esc(it.ccy||""):"–"}</b></div><div><small>Idag</small><b class="${cls(it.chg)}">${it.chg!=null?sg(it.chg):"–"}</b></div><div><small>P/E</small><b>${it.pe!=null?f(it.pe,1):"–"}</b></div><div><small>Börsvärde</small><b>${it.mcap?(it.mcap>=1e9?f(it.mcap/1e9,1)+" mdr":Math.round(it.mcap/1e6)+" mn"):"–"}</b></div><div><small>Sektor</small><b style="font-size:12px">${esc(it.sector||"–")}</b></div></div>
    ${r?`<div class="stat WAIT" style="margin:6px 0"><b>ANALYS</b><span style="font-weight:700">Momentumpoäng ${r.sc}</span> ${hz(r.h)}<div class="mu" style="margin-top:4px">${esc(r.hr)}</div>${r.al.length?`<div class="mu" style="margin-top:4px">Signaler: ${r.al.map(a=>esc(a.t)).join(", ")}</div>`:""}</div>`:'<div class="mu" style="margin:6px 0">Ingen analys kunde räknas fram (för lite kurshistorik).</div>'}
    <div class="acts" style="margin-top:6px"><button class="btn sm" data-act="addw" data-idx="${i}">Lägg till i Min bevakning</button>${r?`<button class="btn sm ghost" data-act="lkview" data-idx="${i}">Full analys</button>`:""}<button class="btn sm ghost" data-act="addm" data-idx="${i}">Annan marknad…</button></div></div>`};
@@ -2383,7 +2383,8 @@ document.addEventListener("click",e=>{
 },true);
 const ddIc=t=>t.replace(/^(▦|🌍|＋|✨|↕|▤)\s?/,(m)=>`<span class="ic">${m.trim()}</span> `);
 const SUFF={".ST":"🇸🇪",".CO":"🇩🇰",".OL":"🇳🇴",".DE":"🇩🇪",".PA":"🇫🇷",".L":"🇬🇧",".AS":"🇳🇱",".HE":"🇫🇮",".SW":"🇨🇭",".IL":"🇬🇧",".T":"🇯🇵",".HK":"🇭🇰",".MC":"🇪🇸",".MI":"🇮🇹",".BR":"🇧🇪",".TO":"🇨🇦",".TW":"🇹🇼",".NS":"🇮🇳",".BO":"🇮🇳",".AX":"🇦🇺",".KS":"🇰🇷",".KQ":"🇰🇷",".SA":"🇧🇷",".SS":"🇨🇳",".SZ":"🇨🇳",".NZ":"🇳🇿",".WA":"🇵🇱",".VI":"🇦🇹",".IR":"🇮🇪",".LS":"🇵🇹"};   // .WA/.VI/.IR/.LS tillagda 2026-11-24 (visades som USA)
-const flagOf=t=>{if(/-USD$/.test(t))return"🪙";for(const k in SUFF)if(t.endsWith(k))return SUFF[k];return"🇺🇸"};
+const CC={".ST":"SE",".CO":"DK",".OL":"NO",".DE":"DE",".PA":"FR",".L":"UK",".AS":"NL",".HE":"FI",".SW":"CH",".IL":"UK",".T":"JP",".HK":"HK",".MC":"ES",".MI":"IT",".BR":"BE",".TO":"CA",".TW":"TW",".NS":"IN",".BO":"IN",".AX":"AU",".KS":"KR",".KQ":"KR",".SA":"BR",".SS":"CN",".SZ":"CN",".NZ":"NZ",".WA":"PL",".VI":"AT",".IR":"IE",".LS":"PT"};
+const flagOf=t=>{if(/-USD$/.test(t))return"CR";for(const k in CC)if(t.endsWith(k))return CC[k];return"US"};   // 2026-12-29: landskod i text, inga flaggemojis (DESIGN § 1)
 const fl=s=>`<span class="fg">${flagOf(s.t)}</span>`;
 const MKC={".ST":"SE",".CO":"DK",".OL":"NO",".DE":"DE",".PA":"FR",".L":"GB",".AS":"NL",".HE":"FI",".SW":"CH",".IL":"GB",".T":"JP",".HK":"HK",".MC":"ES",".MI":"IT",".BR":"BE",".TO":"CA",".TW":"TW",".NS":"IN",".BO":"IN",".AX":"AU",".KS":"KR",".KQ":"KR",".SA":"BR",".SS":"CN",".SZ":"CN",".NZ":"NZ",".WA":"PL",".VI":"AT",".IR":"IE",".LS":"PT"};
 const mkCode=t=>{if(/-USD$/.test(t))return"KRYPTO";for(const k in MKC)if(t.endsWith(k))return MKC[k];return"US"};
@@ -2444,7 +2445,7 @@ Ui.reorder=false;
 function reorderView(){
   const ms=orderedMkts();
   view(`${topbar("Ändra ordning")}<div class="stat WAIT"><b>DRA OCH SLÄPP</b>Håll på ≡ och dra raden upp eller ned. Ordningen sparas och gäller på Börsdesk, startsidan och i alla marknadsknappar.</div>
-  <div id="mklist">${ms.map(m=>`<div class="mkm cmp" data-k="${m.k}"><span class="dh" aria-label="Dra">≡</span><span class="ico2">${m.flag}</span><div class="m"><b>${esc(m.n)}</b><div class="mu">${esc(SHORT[m.k]||m.k)}</div></div></div>`).join("")}<div id="mkend"></div></div>
+  <div id="mklist">${ms.map(m=>`<div class="mkm cmp" data-k="${m.k}"><span class="dh" aria-label="Dra">≡</span><span class="ico2 mu" style="font-size:11px;letter-spacing:.5px">${esc((m.ccy||"").slice(0,3))}</span><div class="m"><b>${esc(m.n)}</b><div class="mu">${esc(SHORT[m.k]||m.k)}</div></div></div>`).join("")}<div id="mkend"></div></div>
   <div class="acts" style="margin-top:12px"><button class="btn" data-act="reorderdone" style="flex:1">Klar</button><button class="btn ghost" data-act="reorderreset">Återställ standard</button></div>`)
 }
 let DG=null;
