@@ -436,7 +436,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-29-d";
+const APPV="2026-12-29-e";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -644,7 +644,7 @@ async function fillCharts(root){
       box.innerHTML=out.svg;box.classList.add("cv");
       const r=out.r,n=out.n,cl=chgLabel(s,h,r,st.rng,n),ch=cl.ch,b=cl.px||r.p[n-1];
       const rl=(HR.find(x=>x[1]===st.rng)||[st.rng])[0];
-      head.innerHTML=`<span class="big">${(+b).toFixed(2)}</span><span>${esc(s.cur)} ·</span><span class="pct ${cls(ch)}">${sg(ch,1)} ${rl}</span><span class="tm">${cl.live?"Live":(r.t?"Stängning "+histFmt(r.t[n-1],st.rng,t).replace(/^\d{4}-/,""):"")}</span>`}
+      head.innerHTML=`<span class="big">${(+b).toFixed(2)}</span><span>${esc(s.ccy||s.cur)} ·</span><span class="pct ${cls(ch)}">${sg(ch,1)} ${rl}</span><span class="tm">${cl.live?"Live":(r.t?histStamp(r.t[n-1],st.rng):"")}</span>`}
     catch(e){box.innerHTML='<div class="mu">Grafen kunde inte ritas.</div>'}}
 }
 
@@ -2456,6 +2456,10 @@ const SESSH={"America/New_York":[570,960],"Europe/Stockholm":[540,1050],"Europe/
 function sessionWin(ts,t){const tz=tzOf(t);if(!tz||!SESSH[tz])return null;try{const p=new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date(ts*1000)).reduce((a,x)=>(a[x.type]=x.value,a),{});
   const m=+p.hour*60+ +p.minute,[o,c]=SESSH[tz];return{open:ts-(m-o)*60,close:ts+(c-m)*60}}catch(e){return null}}
 function tzOf(t){if(/-USD$/.test(t))return undefined;for(const k in TZS)if(t.endsWith(k))return TZS[k];return"America/New_York"}
+/* Kompakt tidsstämpel för grafhuvudet (2026-12-29): 26/12/28 21.30 för 1D/1V, 26/12/28 för dagsintervall. */
+function histStamp(ts,rng){if(!ts)return"";const d=new Date(ts*1000),intra=rng==="1d"||rng==="1w",tz=intra?"Europe/Stockholm":"UTC";
+  try{const p=new Intl.DateTimeFormat("sv-SE",{timeZone:tz,year:"2-digit",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d).reduce((a,x)=>(a[x.type]=x.value,a),{});
+    return`${p.year}/${p.month}/${p.day}`+(intra?` ${p.hour}.${p.minute}`:"")}catch(e){return""}}
 function histFmt(ts,rng,t){if(!ts)return"";const d=new Date(ts*1000),tz=(rng==="1d"||rng==="1w")?"Europe/Stockholm":"UTC";   // dagspunkter är stämplade 00:00 UTC – i New York-tid blev de föregående dag (2026-11-23)
   try{return(rng==="1d"||rng==="1w")?d.toLocaleString("sv-SE",{timeZone:tz,month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}):d.toLocaleDateString("sv-SE",{timeZone:tz,year:"numeric",month:"short",day:"numeric"})}catch(e){return""}}
 /* ====== HELSIDESGRAF ======
@@ -2616,7 +2620,7 @@ async function drawCV(){
   $("#cvbody").innerHTML=out.svg.replace("<svg ",'<svg id="cvsvg" ');
   {const intra=CV.rng==="1d"||CV.rng==="1w";$$("[data-act=cvlay]").forEach(c=>c.classList.toggle("dis",intra&&(c.dataset.k==="sma50"||c.dataset.k==="sma200")))}
   const cl=chgLabel(s,h,r,CV.rng,n),ch=cl.ch,b=cl.px||r.p[n-1],rl=(HR.find(x=>x[1]===CV.rng)||[CV.rng])[0];
-  $("#cvhead").innerHTML=`<span class="px" id="cvpr">${(+b).toFixed(2)}</span><span>${esc(s.cur)} ·</span><span class="${cls(ch)}" style="font-weight:600">${sg(ch,1)} ${rl}</span><span class="mu" id="cvdt" style="font-size:12px">${cl.live?"live":(r.t?histFmt(r.t[n-1],CV.rng):"")}</span>`;
+  $("#cvhead").innerHTML=`<span class="px" id="cvpr">${(+b).toFixed(2)}</span><span>${esc(s.ccy||s.cur)} ·</span><span class="${cls(ch)}" style="font-weight:600">${sg(ch,1)} ${rl}</span><span class="mu" id="cvdt" style="font-size:12px">${cl.live?"live":(r.t?histStamp(r.t[n-1],CV.rng):"")}</span>`;
   const st=s.strc&&s.strc.k,stl={upp:"Högre toppar och bottnar – upptrend",ned:"Lägre toppar och bottnar – nedtrend",sidled:"Sidled",kil:"Smalnande intervall",vidgande:"Vidgande svängar"}[st];
   const svg=$("#cvsvg");
   const mv=e=>{const bb=svg.getBoundingClientRect(),rot=document.querySelector(".fs.rot"),x=(rot?(e.clientY-bb.top)/bb.height:(e.clientX-bb.left)/bb.width)*CV.W,i=nearestI(X,n,x),px=X(i),py=Y(r.p[i]);
