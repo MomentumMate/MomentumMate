@@ -73,7 +73,7 @@ a{color:inherit}
 .csh{display:flex;align-items:center;gap:8px;cursor:pointer;padding:2px 0 8px;min-width:0}.csh h3{margin:0;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--mu);white-space:nowrap}
 .csh .csr{margin-left:auto;font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.csh .csr.or{color:var(--or);font-size:11px;letter-spacing:.8px;text-transform:uppercase;font-weight:600;cursor:pointer}
 .csh .chev{flex:none;width:14px;height:14px;color:var(--ac);margin-left:auto}.csh .csr+.chev{margin-left:0}.csh .chev svg{width:14px;height:14px;display:block;transition:transform .2s;transform:rotate(180deg)}.cs.cl .csh .chev svg{transform:none}.cs.cl .csb{display:none}
-.cs .kvr{font-size:13px;padding:4px 0}.cs .kvr b.lft{text-align:left;font-weight:500}.cs .kvr>span:first-child{flex:none}.cs .kvr>b{min-width:0;overflow-wrap:anywhere}
+.cs .kvr{display:grid;grid-template-columns:128px 1fr;gap:12px;justify-content:start;font-size:13px;padding:4px 0}.cs .kvr b.lft{font-weight:500}.cs .kvr>b{min-width:0;overflow-wrap:anywhere;text-align:left}
 .pg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0 10px}.pg div{border:1px solid var(--bd);border-radius:10px;padding:8px 9px;min-width:0}.pg small{display:block;font-size:11px;color:var(--mu);margin-bottom:2px;white-space:nowrap}.pg b{font-size:13.5px;font-weight:600;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
 .cvhead{display:flex;align-items:baseline;gap:6px;min-height:28px;font-size:12px;color:var(--mu)}.cvhead .big{font-size:20px;font-weight:700;color:var(--tx)}.cvhead .pct{font-weight:600}.cvhead .tm{margin-left:auto;white-space:nowrap}
 .cvex{display:flex;justify-content:flex-end;margin:2px 0 -6px}.cvex span{width:18px;height:18px;color:var(--ac);cursor:pointer}.cvex svg{width:18px;height:18px;display:block}
@@ -436,7 +436,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-29-e";
+const APPV="2026-12-29-f";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
