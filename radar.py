@@ -506,7 +506,9 @@ def manager_fi(m, isin_map, by_name):
     S_ = load_universe()[0]
     def tick(isin, nm):
         t = isin_map.get(isin) or (cache.get(isin[2:11]) if isin and isin.startswith("US") else None) or cache.get("ISIN:" + (isin or "")) or by_name.get(norm_name(nm)) or ""
-        if t and t not in S_ and t + ".ST" in S_: t = t + ".ST"
+        if t and t not in S_:
+            for suf in (".ST", ".AS", ".DE", ".L", ".CO", ".OL", ".HE", ".PA", ".SW", ".MI", ".MC"):
+                if t + suf in S_: t = t + suf; break
         return t
     ev, hold = [], []
     for k, r in cur["pos"].items():
