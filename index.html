@@ -448,7 +448,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-30-e";
+const APPV="2026-12-30-f";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -1573,10 +1573,14 @@ function insights(){
   const out=[];
   P.ps.forEach(p=>{const c=calc(p);
     rulesOf(c).forEach(a=>{const s=a.r.s;out.push({id:"rule:"+p.id+a.r.h.t+a.k+Math.round(a.r.ret/5),pr:120,al:1,lab:RLAB[a.k],cls:a.k==="SELL"||a.k==="TRIM"?"dn":"up",txt:`${esc(s?s.d:a.r.h.t)} i ${esc(p.name)}: <b>${RLAB[a.k]}</b> ${a.q} st (ca ${kr(a.amt)} kr). ${esc(a.why)}`,go:"#/portfolio/"+p.id})});
-    c.rows.forEach(r=>{const s=r.s;if(!s)return;const k=r.sig.k,why=esc(r.sig.why[0]);
-      if(k==="SELL")out.push({id:"sell:"+p.id+r.h.t,pr:100,al:1,lab:"SÄLJ",cls:"dn",txt:`${nmS(s)} i ${esc(p.name)}: ${why}${r.sig.why[1]?" och "+esc(r.sig.why[1]).toLowerCase():""}.`,go:"#/portfolio/"+p.id});
+    c.rows.forEach(r=>{const s=r.s;if(!s)return;const k=r.sig.k,W=r.sig.why||[],why=esc(W[0]);
+      /* Förslagsrader (coreWhy) har tre rader: fakta · plats · skäl. I Mate visas skälet först (#10 2026-12-30) – annars
+         ser det ut som om 12-1 styr försäljningen; hållregeln är 12-1 > 0 och kurs > SMA200 (§ 6), Clenow styr bara rankningen. */
+      const reason=W.length>2?esc(W.slice(2).join(" ").trim()):"",fact=why.replace(/\.$/,"")+(W[1]?", "+esc(W[1]).toLowerCase().replace(/\.$/,""):"");
+      const line=reason?`${reason} ${fact}.`:`${fact}.`;
+      if(k==="SELL")out.push({id:"sell:"+p.id+r.h.t,pr:100,al:1,lab:"SÄLJ",cls:"dn",txt:`${nmS(s)} i ${esc(p.name)}: ${line}`,go:"#/portfolio/"+p.id});
       else if(k==="TRIM")out.push({id:"trim:"+p.id+r.h.t,pr:90,al:1,lab:"MINSKA",cls:"dn",txt:`${nmS(s)} väger ${f(r.w,0)} % av ${esc(p.name)} – över bandet.`,go:"#/portfolio/"+p.id});
-      else if(k==="BUY")out.push({id:"buy:"+p.id+r.h.t,pr:80,al:1,lab:"ÖKA",cls:"up",txt:`${nmS(s)} i ${esc(p.name)}: ${why}${r.sig.why[1]?" och "+esc(r.sig.why[1]).toLowerCase():""}.`,go:"#/portfolio/"+p.id});
+      else if(k==="BUY")out.push({id:"buy:"+p.id+r.h.t,pr:80,al:1,lab:"ÖKA",cls:"up",txt:`${nmS(s)} i ${esc(p.name)}: ${line}`,go:"#/portfolio/"+p.id});
       else if(k==="WATCH")out.push({id:"watch:"+p.id+r.h.t,pr:55,lab:"BEVAKA",cls:"or",txt:`${nmS(s)}: ${why}.`,go:"#/portfolio/"+p.id})});
   });
   const bad=[];P.ps.forEach(p=>calc(p).rows.forEach(r=>{if(r.hl)bad.push(r.s?r.s.d:(r.h.n||r.h.t))}));
