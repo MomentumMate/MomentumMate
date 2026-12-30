@@ -151,6 +151,7 @@ Innehav med mindre än tolv kalendermånaders historik kan inte prövas (saknar 
 | Rekylzonen (Fibonacci 61,8–78,6 %) som köpläge | T11 2026-11-25 (händelsestudie) | 6 mån median −2,6 pe mot universum, 0,5 pe sämre än köp nära toppen, sämre i båda halvorna; 69 % bryter zonen inom 3 mån |
 | Riktkursens uppsida (Price target) och revideringar som köpsignal | T12 2026-11-25 (händelsestudie, USA 2015–2026) | störst uppsida −3,2 pe på 6 mån (median), sämre än minst uppsida; höjda riktkurser bara ~1 pe bättre än sänkta |
 | Vänta med försäljningen efter kraftigt fall (studsen) | T15 2026-12-01 (diagnos, 235 försäljningar) | sålda efter −20 % på en månad: +2 pe mot ersättaren på 1 mån (54 %), −4,5 pe på 3 mån, −9 pe på 6, −43 pe på 12; ännu sämre efter marknadsfall – ingen fördröjningsregel |
+| Köpfilter: 12-1 > 0 och/eller kurs > SMA50 krävs även vid köp | T17 2026-12-30 | 12-1-kravet +1,1 pe men faller vid förskjutet kvartal (−3,8 pe); SMA50-kravet −1,9 pe, lägre Sharpe; bara 7 % av köpen har 12-1 ≤ 0 |
 
 ## 12. Information som visas men inte styr
 

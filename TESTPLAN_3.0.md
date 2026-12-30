@@ -325,3 +325,15 @@ Hållregeln, poängen och allt annat oförändrat. Diagnostik i A: hur många k�
 **Förväntan i förväg:** T17-a tar bort en del "köp och sälj nästa månad" men också tidiga inträden efter djupa fall (ACN +89 % på sex månader); nettot är oklart och troligen inom bruset. T17-b liknar T7/T10 (jämnare trender) som föll – SMA50-kravet väntas sänka CAGR.
 
 **Andra variabler som övervägts men inte testas nu:** avstånd till rapportdatum (ingen historik – loggas sedan nov 2026 för ett gaptest 2027); återköpskarens efter hållregelsförsäljning (T5: 1 % återköps – irrelevant); minsta R²/volatilitetstak (T9/T10 föll); volymbekräftelse och RSI-filter (förkastade § 11); bredd som grind (T2 föll). Det som återstår att pröva på egna data 2027: gapsäljning och radar som avgörare.
+
+### T17 utfall (Actions `test3.yml` run 52704829234, gren `test3-buyfilter`, 2026-12-30; 10 år t.o.m. 2026-12-29)
+
+A i körningen: **47,1 % / Sharpe 1,36 / Calmar 1,13 / −41,6 %** (fönstret har rullat framåt sedan november – A var då 42,8–44,2 %). Diagnostik i A: **19 av 259 köp (7 %) gjordes med 12-1 ≤ 0**; 10 av dem såldes vid första prövningen; median-avkastning −2,8 % mot +0,6 % för övriga köp. 31 köp (12 %) gjordes under SMA50 – de gick *bättre* än snittet (median +3,5 %).
+
+| Variant | CAGR | Sharpe | Calmar | Nedgång | Halvor | Dubbla | Q+1 | Utfall |
+|---|---|---|---|---|---|---|---|---|
+| T17-a 12-1 > 0 vid köp | 48,2 | 1,37 | 1,17 | −41,2 | 1,92 / 1,12 | 47,0 / 1,34 / 1,14 | **42,6 / 1,36 / 0,94** | faller på förskjutet kvartal |
+| T17-b kurs > SMA50 vid köp | 45,2 | 1,29 | 1,18 | −38,5 | 1,70 / 1,04 | 44,1 / 1,26 / 1,14 | 47,4 / 1,50 / 1,16 | faller: Sharpe, halvor, dubbla |
+| T17-c båda | 47,6 | 1,35 | 1,16 | −40,9 | 1,73 / 1,12 | 45,1 / 1,29 / 1,17 | 44,8 / 1,39 / 1,00 | faller: Sharpe, halvor, dubbla, Q+1 |
+
+**Ingen klarar regeln – 2.0 oförändrad.** T17-a kommer närmast (+1,1 pe CAGR, Sharpe +0,01, bättre i båda halvorna och med dubbla kostnader) men tappar 3,8 pe och Sharpe 1,36 mot 1,47 när kvartalet förskjuts en månad – vinsten beror på vilka månader prövningarna råkar falla på, alltså brus. Den del av problemet som finns är liten: 7 % av köpen, och hälften av dem säljs månaden efter med ca −3 %. SMA50-kravet kostar avkastning (köpen under SMA50 har gått bättre än snittet – tidiga inträden i vändningar). ACN-fallet är därmed ett känt pris: modellen köper ibland en aktie med negativt 12-1 och säljer den nästa månad; i genomsnitt är det billigare än att utesluta den.

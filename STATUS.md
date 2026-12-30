@@ -150,6 +150,8 @@ Arbetssättet i DESIGN_3.0 § 11: ett steg per version, paritetstestet grönt ef
 - **29 dec 19.23 – första körningen av projektledaruppgiften:** #4, #2, #1 byggda på grenar ovanpå varandra (pl/4 → pl/2 → pl/1), paritetstest grönt, kvittenser och notiser gick ut; #5 (fråga) besvarad. Ägaren bad därefter uppgiften ta allt i drift: main fast-forwardad till pl/1 (app `2026-12-29-aa`). **Ägarens beslut 29 dec kväll: framtida ärenden tas i drift direkt och kvitteras** – `docs/PROJEKTLEDAREN.md` punkt 6, `push.yml` skickar notisen vid etiketten `driftsatt` ("i drift – ladda om appen"), uppgiftens prompt ändrad; modulen PROJEKTLEDAREN på Hem finns kvar för undantagsfallet `kvittens`. App `2026-12-29-ab`: arkets text och notistypens beskrivning följer den nya kedjan.
 - App `2026-12-30-a` (projektledaren, ärende #7, gren `pl/7`, **direkt i drift** – första körningen enligt punkt 6): Mate-figuren – spotlighten (`mgTop`) flyttad till övre vänstra hörnet och förstorad så att ljuset faller ner mot vänster öga och kind, speglingen flyttad dit; vinjetten (`mgShade`) förskjuten åt nedre höger så att övre vänstra kanten inte skuggas; den orangea tonen något klarare (#F49A5A/#D06A22/#A4521A). Renderad före/efter i Playwright.
 
+**30 dec:** T17 (köpfilter, ägarens fråga om ACN på plats 25 med 12-1 −7,8 %) körd med regel skriven i förväg – ingen variant klarar regeln, 2.0 oförändrad (TESTPLAN_3.0 T17, SPEC § 11).
+
 **Steg 0–9 byggda och testsviten grön 29 dec.** Återstår: första skarpa körningen av projektledaruppgiften (19.23), startpunkten 1 januari, och uppföljningen nedan.
 
 **Kvar i 3.0 (sammanställt 2026-12-29):**
@@ -187,6 +189,7 @@ Arbetssättet i DESIGN_3.0 § 11: ett steg per version, paritetstestet grönt ef
 | #81 | Överlevnadsbias nedre gräns: 44,0 → 36,4 %; bara S&P 500 31,7 → 17,5 |
 | #82 | 2.0 faller mindre i snabba nedgångar, mer i utdragna |
 | strat 2026-11-18 | A = 43,2 / 1,25 / 1,03 / −42,0. Gap, bredd, sektortak, omvänd volatilitet – alla faller på regeln. Ingen ändring. |
+| test3 2026-12-30 | T17 köpfilter (ACN-frågan: 12-1 > 0 och/eller kurs > SMA50 krävs vid köp): 12-1-kravet +1,1 pe men faller vid förskjutet kvartal; SMA50-kravet sämre; 7 % av köpen har 12-1 ≤ 0. Ingen ändring. |
 | test3 2026-12-01 | T15 studsen efter kraftiga fall: sålda aktier studsar (+5 % på 1 mån, +10 % efter marknadsfall) men ersättarna går om från 3 mån och mest just efter kraftiga fall. Ingen fördröjningsregel. Ingen ändring. |
 | test3 2026-11-25 (3) | T13/T14 kombination: 2.0 blandad med Berkshire, S&P 500 eller defensiv lågvolatilitet – ingen blandning ger högre Sharpe; nedgång 7–9 pe grundare med Berkshire till priset av 8–14 pe CAGR. Ingen ändring. |
 | test3 2026-11-25 (2) | T12 riktkurser (USA 2015–2026): störst uppsida −3,2 pe på 6 mån, sämre än minst uppsida → varning i Price target; revideringar ~1 pe → 2027-testet stryks. Ingen ändring. |
