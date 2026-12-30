@@ -1,0 +1,98 @@
+  OMXS: 110 aktier
+  EODHD: planen omfattar inte fundamentaldata (403) – indexlistor, namn och nyckeltal hämtas från andra källor
+  SP500: 503 aktier
+Varning: Nasdaq API misslyckades (försök 1): HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=45)
+Varning: Nasdaq API misslyckades (försök 2): HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=45)
+  Nasdaq-100 från egen listfil (101)
+  NASDAQ: 102 aktier
+  DOW: 30 aktier
+  OMXC: 27 aktier
+  OSE: 31 aktier
+  OMXH: 17 aktier
+  DAX: 48 aktier
+  CAC: 43 aktier
+  FTSE: 68 aktier
+  AEX: 23 aktier
+  SMI: 18 aktier
+  IBEX: 20 aktier
+  MIB: 20 aktier
+  SP400: 400 aktier
+  SP600: 602 aktier
+  STOXX600: 589 tickers med börssuffix
+  STOXX600: 589 aktier
+  ADR: 84 aktier
+  SMSN: 2 aktier
+Universum: 2297 aktier – Europa/övrigt 497, Norden 203, USA 1597
+Hämtar 2297 aktier 2015-11-26 → 2026-12-30 …
+  Datakälla: EODHD (nyckel hittad), Yahoo som reserv
+  EODHD 200/2297
+  EODHD 400/2297
+  EODHD 600/2297
+  EODHD 800/2297
+  EODHD 1000/2297
+  EODHD 1200/2297
+  EODHD 1400/2297
+  EODHD 1600/2297
+  EODHD 1800/2297
+  EODHD 2000/2297
+  EODHD 2200/2297
+  EODHD gav 2255 av 2297 – 42 hämtas från Yahoo
+  1–42 av 42 …
+  FELKURSFILTER: 4 aktier bortfiltrerade (felet består):
+    ABVX.PA        2025-07-23 +510 %, kommer inte tillbaka inom 5 dagar
+    CLSK           2018-09-19 +387 %, kommer inte tillbaka inom 5 dagar
+    IVT            2021-08-06 -90 %, kommer inte tillbaka inom 5 dagar
+    QLINEA.ST      2025-02-21 -82 %, kommer inte tillbaka inom 5 dagar
+  2293 aktier med data, 3113 handelsdagar
+Nedladdat: Europa/övrigt 496, Norden 202, USA 1595
+
+=== JÄMFÖRELSE: likaviktat snitt av universumet (INTE ett riktigt index) ===
+   slutkapital       6.675
+   CAGR_%            18.46
+   volatilitet_%     17.5
+   Sharpe            1.06
+   max_nedgång_%     -39.3
+   Calmar            0.47
+   affärer           0
+   köp               0
+   köp_per_år        0.0
+   innehavstid_dagar None
+   längsta_innehav_dagarNone
+   utgångar          {}
+
+########## Strategitester under 2.0 (buyfilter)  portfölj 10,000,000 kr  (2293 aktier) ##########
+   Beslutsregel (TESTPLAN § 9, skriven innan körning): en variant går in bara om Sharpe OCH Calmar slår A på hela perioden,
+   Sharpe inte är lägre än A i någon halva, det håller med dubbla kostnader och förskjutet kvartal, CAGR faller högst 2 pe
+   (riskbudget: 4 pe) och nedgången inte är djupare än A. Vinner flera nivåer väljs den mittersta.
+
+   A.  Modell 2.0 (referens)                                                47.1 %  Sharpe 1.36  Calmar 1.13  nedgång -41.6 %  köp/år  23.1  | halvor Sharpe 1.79 / 1.04  | dubbla 46.28 % 1.32 1.11  | Q+1 46.34 % 1.47 1.14  utgångar {'12-1 negativt': 14, 'under SMA200': 225}  vol vid köp 61.9 %
+      T17-diagnostik: {'köp': 259, 'köp_med_12-1≤0': 19, 'köp_under_SMA50': 31, '12-1≤0_sålda_vid_första_prövningen': 10, 'median_avk_12-1≤0_%': -2.8, 'median_avk_övriga_%': 0.6, 'median_avk_under_SMA50_%': 3.5}
+
+   --- T17 köpfilter: samma villkor vid köp som i hållregeln (2026-12-30) ---
+   T17-a. Köp bara om 12-1 > 0                                             48.19 %  Sharpe 1.37  Calmar 1.17  nedgång -41.2 %  köp/år  23.0  | halvor Sharpe 1.92 / 1.12  | dubbla 46.96 % 1.34 1.14  | Q+1 42.56 % 1.36 0.94  utgångar {'12-1 negativt': 2, 'under SMA200': 236}  vol vid köp 59.3 %
+      T17-diagnostik: {'köp': 258, 'köp_med_12-1≤0': 0, 'köp_under_SMA50': 30, '12-1≤0_sålda_vid_första_prövningen': 0, 'median_avk_12-1≤0_%': None, 'median_avk_övriga_%': 1.2, 'median_avk_under_SMA50_%': 3.2}
+   T17-b. Köp bara om kurs > SMA50                                         45.23 %  Sharpe 1.29  Calmar 1.18  nedgång -38.5 %  köp/år  24.0  | halvor Sharpe 1.7 / 1.04  | dubbla 44.09 % 1.26 1.14  | Q+1 47.36 % 1.5 1.16  utgångar {'12-1 negativt': 16, 'under SMA200': 233}  vol vid köp 61.0 %
+      T17-diagnostik: {'köp': 269, 'köp_med_12-1≤0': 21, 'köp_under_SMA50': 22, '12-1≤0_sålda_vid_första_prövningen': 12, 'median_avk_12-1≤0_%': -2.8, 'median_avk_övriga_%': -2.7, 'median_avk_under_SMA50_%': 1.2}
+   T17-c. Båda                                                             47.59 %  Sharpe 1.35  Calmar 1.16  nedgång -40.9 %  köp/år  22.7  | halvor Sharpe 1.73 / 1.12  | dubbla 45.1 % 1.29 1.17  | Q+1 44.76 % 1.39 1.0  utgångar {'12-1 negativt': 2, 'under SMA200': 232}  vol vid köp 58.7 %
+      T17-diagnostik: {'köp': 254, 'köp_med_12-1≤0': 0, 'köp_under_SMA50': 18, '12-1≤0_sålda_vid_första_prövningen': 0, 'median_avk_12-1≤0_%': None, 'median_avk_övriga_%': -0.2, 'median_avk_under_SMA50_%': -11.3}
+
+   === PRÖVNING MOT BESLUTSREGELN (A: 47.1 %, Sharpe 1.36, Calmar 1.13, nedgång -41.6 %) ===
+   T17-a. Köp bara om 12-1 > 0                                           faller  Sharpe>:✓  Calmar>:✓  halvor:✓  dubbla:✓  Q+1:✗  CAGR −2 pe:✓  nedgång:✓
+   T17-b. Köp bara om kurs > SMA50                                       faller  Sharpe>:✗  Calmar>:✓  halvor:✗  dubbla:✗  Q+1:✓  CAGR −2 pe:✓  nedgång:✓
+   T17-c. Båda                                                           faller  Sharpe>:✗  Calmar>:✓  halvor:✗  dubbla:✗  Q+1:✗  CAGR −2 pe:✓  nedgång:✓
+
+   === ÅR FÖR ÅR ===
+   år             A   T17-a   T17-b   T17-c
+   2016        38.9    38.0    38.4    42.1
+   2017        41.4    35.1    38.4    41.3
+   2018         2.8    11.4     2.4     2.3
+   2019        45.4    53.2    36.4    38.9
+   2020       162.9   177.2   172.9   160.8
+   2021        88.7    70.5    73.9    91.0
+   2022        -6.9   -10.6    -6.8    -9.9
+   2023        43.9    45.3    44.1    45.2
+   2024        56.7    81.5    56.8    81.2
+   2025        66.6    59.3    66.7    59.3
+   2026        38.3    36.9    38.4    36.9
+
+Skrev bt-buyfilter.json

@@ -1,0 +1,644 @@
+{
+ "skapad": "2026-12-30T07:50:28Z",
+ "läge": "strat-buyfilter",
+ "år": 11.2,
+ "aktier": 2293,
+ "jämförelseindex": {
+  "slutkapital": 6.675,
+  "CAGR_%": 18.46,
+  "volatilitet_%": 17.5,
+  "Sharpe": 1.06,
+  "max_nedgång_%": -39.3,
+  "Calmar": 0.47,
+  "affärer": 0,
+  "köp": 0,
+  "köp_per_år": 0.0,
+  "innehavstid_dagar": null,
+  "längsta_innehav_dagar": null,
+  "utgångar": {}
+ },
+ "varianter": {
+  "A.  Modell 2.0 (referens)": {
+   "slutkapital": 75.478,
+   "CAGR_%": 47.1,
+   "volatilitet_%": 34.7,
+   "Sharpe": 1.36,
+   "max_nedgång_%": -41.6,
+   "Calmar": 1.13,
+   "affärer": 679,
+   "köp": 259,
+   "köp_per_år": 23.1,
+   "innehavstid_dagar": 211,
+   "längsta_innehav_dagar": 2059,
+   "utgångar": {
+    "12-1 negativt": 14,
+    "under SMA200": 225
+   },
+   "median_vol_vid_köp_%": 61.9,
+   "T17_diag": {
+    "köp": 259,
+    "köp_med_12-1≤0": 19,
+    "köp_under_SMA50": 31,
+    "12-1≤0_sålda_vid_första_prövningen": 10,
+    "median_avk_12-1≤0_%": -2.8,
+    "median_avk_övriga_%": 0.6,
+    "median_avk_under_SMA50_%": 3.5
+   },
+   "år": {
+    "2016": 38.9,
+    "2017": 41.4,
+    "2018": 2.8,
+    "2019": 45.4,
+    "2020": 162.9,
+    "2021": 88.7,
+    "2022": -6.9,
+    "2023": 43.9,
+    "2024": 56.7,
+    "2025": 66.6,
+    "2026": 38.3
+   },
+   "Första halvan": {
+    "slutkapital": 7.532,
+    "CAGR_%": 47.73,
+    "volatilitet_%": 26.7,
+    "Sharpe": 1.79,
+    "max_nedgång_%": -40.2,
+    "Calmar": 1.19,
+    "affärer": 292,
+    "köp": 122,
+    "köp_per_år": 23.6,
+    "innehavstid_dagar": 183,
+    "längsta_innehav_dagar": 1029,
+    "utgångar": {
+     "12-1 negativt": 12,
+     "under SMA200": 90
+    },
+    "median_vol_vid_köp_%": 53.2,
+    "T17_diag": {
+     "köp": 122,
+     "köp_med_12-1≤0": 15,
+     "köp_under_SMA50": 19,
+     "12-1≤0_sålda_vid_första_prövningen": 9,
+     "median_avk_12-1≤0_%": -6.0,
+     "median_avk_övriga_%": -2.7,
+     "median_avk_under_SMA50_%": 3.9
+    }
+   },
+   "Andra halvan": {
+    "slutkapital": 8.683,
+    "CAGR_%": 40.17,
+    "volatilitet_%": 38.5,
+    "Sharpe": 1.04,
+    "max_nedgång_%": -40.0,
+    "Calmar": 1.0,
+    "affärer": 417,
+    "köp": 163,
+    "köp_per_år": 25.5,
+    "innehavstid_dagar": 210,
+    "längsta_innehav_dagar": 1386,
+    "utgångar": {
+     "12-1 negativt": 4,
+     "under SMA200": 139
+    },
+    "median_vol_vid_köp_%": 66.4,
+    "T17_diag": {
+     "köp": 163,
+     "köp_med_12-1≤0": 7,
+     "köp_under_SMA50": 13,
+     "12-1≤0_sålda_vid_första_prövningen": 2,
+     "median_avk_12-1≤0_%": -2.6,
+     "median_avk_övriga_%": -3.9,
+     "median_avk_under_SMA50_%": -6.5
+    }
+   },
+   "dubbla kostnader": {
+    "slutkapital": 70.887,
+    "CAGR_%": 46.28,
+    "volatilitet_%": 35.1,
+    "Sharpe": 1.32,
+    "max_nedgång_%": -41.8,
+    "Calmar": 1.11,
+    "affärer": 698,
+    "köp": 260,
+    "köp_per_år": 23.2,
+    "innehavstid_dagar": 213,
+    "längsta_innehav_dagar": 2059,
+    "utgångar": {
+     "12-1 negativt": 11,
+     "under SMA200": 229
+    },
+    "median_vol_vid_köp_%": 61.6,
+    "T17_diag": {
+     "köp": 260,
+     "köp_med_12-1≤0": 17,
+     "köp_under_SMA50": 30,
+     "12-1≤0_sålda_vid_första_prövningen": 8,
+     "median_avk_12-1≤0_%": -2.8,
+     "median_avk_övriga_%": -0.4,
+     "median_avk_under_SMA50_%": 3.2
+    }
+   },
+   "kvartal +1 mån": {
+    "slutkapital": 71.203,
+    "CAGR_%": 46.34,
+    "volatilitet_%": 31.6,
+    "Sharpe": 1.47,
+    "max_nedgång_%": -40.6,
+    "Calmar": 1.14,
+    "affärer": 729,
+    "köp": 270,
+    "köp_per_år": 24.1,
+    "innehavstid_dagar": 210,
+    "längsta_innehav_dagar": 2059,
+    "utgångar": {
+     "12-1 negativt": 16,
+     "under SMA200": 234
+    },
+    "median_vol_vid_köp_%": 58.5,
+    "T17_diag": {
+     "köp": 270,
+     "köp_med_12-1≤0": 21,
+     "köp_under_SMA50": 31,
+     "12-1≤0_sålda_vid_första_prövningen": 10,
+     "median_avk_12-1≤0_%": -4.6,
+     "median_avk_övriga_%": -0.1,
+     "median_avk_under_SMA50_%": -0.1
+    }
+   }
+  },
+  "T17-a. Köp bara om 12-1 > 0": {
+   "slutkapital": 81.96,
+   "CAGR_%": 48.19,
+   "volatilitet_%": 35.1,
+   "Sharpe": 1.37,
+   "max_nedgång_%": -41.2,
+   "Calmar": 1.17,
+   "affärer": 695,
+   "köp": 258,
+   "köp_per_år": 23.0,
+   "innehavstid_dagar": 214,
+   "längsta_innehav_dagar": 2059,
+   "utgångar": {
+    "12-1 negativt": 2,
+    "under SMA200": 236
+   },
+   "median_vol_vid_köp_%": 59.3,
+   "T17_diag": {
+    "köp": 258,
+    "köp_med_12-1≤0": 0,
+    "köp_under_SMA50": 30,
+    "12-1≤0_sålda_vid_första_prövningen": 0,
+    "median_avk_12-1≤0_%": null,
+    "median_avk_övriga_%": 1.2,
+    "median_avk_under_SMA50_%": 3.2
+   },
+   "år": {
+    "2016": 38.0,
+    "2017": 35.1,
+    "2018": 11.4,
+    "2019": 53.2,
+    "2020": 177.2,
+    "2021": 70.5,
+    "2022": -10.6,
+    "2023": 45.3,
+    "2024": 81.5,
+    "2025": 59.3,
+    "2026": 36.9
+   },
+   "Första halvan": {
+    "slutkapital": 8.533,
+    "CAGR_%": 51.33,
+    "volatilitet_%": 26.7,
+    "Sharpe": 1.92,
+    "max_nedgång_%": -39.6,
+    "Calmar": 1.3,
+    "affärer": 295,
+    "köp": 116,
+    "köp_per_år": 22.4,
+    "innehavstid_dagar": 185,
+    "längsta_innehav_dagar": 1029,
+    "utgångar": {
+     "12-1 negativt": 1,
+     "under SMA200": 95
+    },
+    "median_vol_vid_köp_%": 53.3,
+    "T17_diag": {
+     "köp": 116,
+     "köp_med_12-1≤0": 0,
+     "köp_under_SMA50": 20,
+     "12-1≤0_sålda_vid_första_prövningen": 0,
+     "median_avk_12-1≤0_%": null,
+     "median_avk_övriga_%": 1.9,
+     "median_avk_under_SMA50_%": -8.9
+    }
+   },
+   "Andra halvan": {
+    "slutkapital": 10.173,
+    "CAGR_%": 43.68,
+    "volatilitet_%": 38.9,
+    "Sharpe": 1.12,
+    "max_nedgång_%": -37.3,
+    "Calmar": 1.17,
+    "affärer": 422,
+    "köp": 160,
+    "köp_per_år": 25.0,
+    "innehavstid_dagar": 214,
+    "längsta_innehav_dagar": 1386,
+    "utgångar": {
+     "12-1 negativt": 1,
+     "under SMA200": 139
+    },
+    "median_vol_vid_köp_%": 63.7,
+    "T17_diag": {
+     "köp": 160,
+     "köp_med_12-1≤0": 0,
+     "köp_under_SMA50": 12,
+     "12-1≤0_sålda_vid_första_prövningen": 0,
+     "median_avk_12-1≤0_%": null,
+     "median_avk_övriga_%": -3.3,
+     "median_avk_under_SMA50_%": 1.2
+    }
+   },
+   "dubbla kostnader": {
+    "slutkapital": 74.672,
+    "CAGR_%": 46.96,
+    "volatilitet_%": 35.0,
+    "Sharpe": 1.34,
+    "max_nedgång_%": -41.1,
+    "Calmar": 1.14,
+    "affärer": 696,
+    "köp": 258,
+    "köp_per_år": 23.0,
+    "innehavstid_dagar": 214,
+    "längsta_innehav_dagar": 2059,
+    "utgångar": {
+     "12-1 negativt": 2,
+     "under SMA200": 236
+    },
+    "median_vol_vid_köp_%": 59.3,
+    "T17_diag": {
+     "köp": 258,
+     "köp_med_12-1≤0": 0,
+     "köp_under_SMA50": 30,
+     "12-1≤0_sålda_vid_första_prövningen": 0,
+     "median_avk_12-1≤0_%": null,
+     "median_avk_övriga_%": 1.2,
+     "median_avk_under_SMA50_%": 3.2
+    }
+   },
+   "kvartal +1 mån": {
+    "slutkapital": 53.103,
+    "CAGR_%": 42.56,
+    "volatilitet_%": 31.2,
+    "Sharpe": 1.36,
+    "max_nedgång_%": -45.2,
+    "Calmar": 0.94,
+    "affärer": 726,
+    "köp": 269,
+    "köp_per_år": 24.0,
+    "innehavstid_dagar": 213,
+    "längsta_innehav_dagar": 2059,
+    "utgångar": {
+     "12-1 negativt": 4,
+     "under SMA200": 245
+    },
+    "median_vol_vid_köp_%": 60.8,
+    "T17_diag": {
+     "köp": 269,
+     "köp_med_12-1≤0": 0,
+     "köp_under_SMA50": 30,
+     "12-1≤0_sålda_vid_första_prövningen": 0,
+     "median_avk_12-1≤0_%": null,
+     "median_avk_övriga_%": -0.1,
+     "median_avk_under_SMA50_%": -9.5
+    }
+   },
+   "prövning": {
+    "Sharpe>": true,
+    "Calmar>": true,
+    "halvor": true,
+    "dubbla": true,
+    "Q+1": false,
+    "CAGR −2 pe": true,
+    "nedgång": true
+   }
+  },
+  "T17-b. Köp bara om kurs > SMA50": {
+   "slutkapital": 65.411,
+   "CAGR_%": 45.23,
+   "volatilitet_%": 35.0,
+   "Sharpe": 1.29,
+   "max_nedgång_%": -38.5,
+   "Calmar": 1.18,
+   "affärer": 714,
+   "köp": 269,
+   "köp_per_år": 24.0,
+   "innehavstid_dagar": 211,
+   "längsta_innehav_dagar": 2059,
+   "utgångar": {
+    "12-1 negativt": 16,
+    "under SMA200": 233
+   },
+   "median_vol_vid_köp_%": 61.0,
+   "T17_diag": {
+    "köp": 269,
+    "köp_med_12-1≤0": 21,
+    "köp_under_SMA50": 22,
+    "12-1≤0_sålda_vid_första_prövningen": 12,
+    "median_avk_12-1≤0_%": -2.8,
+    "median_avk_övriga_%": -2.7,
+    "median_avk_under_SMA50_%": 1.2
+   },
+   "år": {
+    "2016": 38.4,
+    "2017": 38.4,
+    "2018": 2.4,
+    "2019": 36.4,
+    "2020": 172.9,
+    "2021": 73.9,
+    "2022": -6.8,
+    "2023": 44.1,
+    "2024": 56.8,
+    "2025": 66.7,
+    "2026": 38.4
+   },
+   "Första halvan": {
+    "slutkapital": 6.863,
+    "CAGR_%": 45.1,
+    "volatilitet_%": 26.5,
+    "Sharpe": 1.7,
+    "max_nedgång_%": -38.5,
+    "Calmar": 1.17,
+    "affärer": 313,
+    "köp": 129,
+    "köp_per_år": 24.9,
+    "innehavstid_dagar": 183,
+    "längsta_innehav_dagar": 1029,
+    "utgångar": {
+     "12-1 negativt": 14,
+     "under SMA200": 95
+    },
+    "median_vol_vid_köp_%": 51.4,
+    "T17_diag": {
+     "köp": 129,
+     "köp_med_12-1≤0": 17,
+     "köp_under_SMA50": 10,
+     "12-1≤0_sålda_vid_första_prövningen": 11,
+     "median_avk_12-1≤0_%": -5.3,
+     "median_avk_övriga_%": -3.3,
+     "median_avk_under_SMA50_%": 0.8
+    }
+   },
+   "Andra halvan": {
+    "slutkapital": 8.683,
+    "CAGR_%": 40.17,
+    "volatilitet_%": 38.5,
+    "Sharpe": 1.04,
+    "max_nedgång_%": -40.0,
+    "Calmar": 1.0,
+    "affärer": 417,
+    "köp": 163,
+    "köp_per_år": 25.5,
+    "innehavstid_dagar": 210,
+    "längsta_innehav_dagar": 1386,
+    "utgångar": {
+     "12-1 negativt": 4,
+     "under SMA200": 139
+    },
+    "median_vol_vid_köp_%": 66.4,
+    "T17_diag": {
+     "köp": 163,
+     "köp_med_12-1≤0": 7,
+     "köp_under_SMA50": 13,
+     "12-1≤0_sålda_vid_första_prövningen": 2,
+     "median_avk_12-1≤0_%": -2.6,
+     "median_avk_övriga_%": -3.9,
+     "median_avk_under_SMA50_%": -6.5
+    }
+   },
+   "dubbla kostnader": {
+    "slutkapital": 59.875,
+    "CAGR_%": 44.09,
+    "volatilitet_%": 34.9,
+    "Sharpe": 1.26,
+    "max_nedgång_%": -38.6,
+    "Calmar": 1.14,
+    "affärer": 715,
+    "köp": 269,
+    "köp_per_år": 24.0,
+    "innehavstid_dagar": 211,
+    "längsta_innehav_dagar": 2059,
+    "utgångar": {
+     "12-1 negativt": 16,
+     "under SMA200": 233
+    },
+    "median_vol_vid_köp_%": 61.0,
+    "T17_diag": {
+     "köp": 269,
+     "köp_med_12-1≤0": 21,
+     "köp_under_SMA50": 22,
+     "12-1≤0_sålda_vid_första_prövningen": 12,
+     "median_avk_12-1≤0_%": -2.8,
+     "median_avk_övriga_%": -2.7,
+     "median_avk_under_SMA50_%": 1.2
+    }
+   },
+   "kvartal +1 mån": {
+    "slutkapital": 76.992,
+    "CAGR_%": 47.36,
+    "volatilitet_%": 31.5,
+    "Sharpe": 1.5,
+    "max_nedgång_%": -40.8,
+    "Calmar": 1.16,
+    "affärer": 703,
+    "köp": 263,
+    "köp_per_år": 23.5,
+    "innehavstid_dagar": 211,
+    "längsta_innehav_dagar": 2059,
+    "utgångar": {
+     "12-1 negativt": 16,
+     "under SMA200": 227
+    },
+    "median_vol_vid_köp_%": 58.9,
+    "T17_diag": {
+     "köp": 263,
+     "köp_med_12-1≤0": 25,
+     "köp_under_SMA50": 21,
+     "12-1≤0_sålda_vid_första_prövningen": 12,
+     "median_avk_12-1≤0_%": -2.8,
+     "median_avk_övriga_%": -0.9,
+     "median_avk_under_SMA50_%": 3.2
+    }
+   },
+   "prövning": {
+    "Sharpe>": false,
+    "Calmar>": true,
+    "halvor": false,
+    "dubbla": false,
+    "Q+1": true,
+    "CAGR −2 pe": true,
+    "nedgång": true
+   }
+  },
+  "T17-c. Båda": {
+   "slutkapital": 78.337,
+   "CAGR_%": 47.59,
+   "volatilitet_%": 35.2,
+   "Sharpe": 1.35,
+   "max_nedgång_%": -40.9,
+   "Calmar": 1.16,
+   "affärer": 682,
+   "köp": 254,
+   "köp_per_år": 22.7,
+   "innehavstid_dagar": 214,
+   "längsta_innehav_dagar": 2059,
+   "utgångar": {
+    "12-1 negativt": 2,
+    "under SMA200": 232
+   },
+   "median_vol_vid_köp_%": 58.7,
+   "T17_diag": {
+    "köp": 254,
+    "köp_med_12-1≤0": 0,
+    "köp_under_SMA50": 18,
+    "12-1≤0_sålda_vid_första_prövningen": 0,
+    "median_avk_12-1≤0_%": null,
+    "median_avk_övriga_%": -0.2,
+    "median_avk_under_SMA50_%": -11.3
+   },
+   "år": {
+    "2016": 42.1,
+    "2017": 41.3,
+    "2018": 2.3,
+    "2019": 38.9,
+    "2020": 160.8,
+    "2021": 91.0,
+    "2022": -9.9,
+    "2023": 45.2,
+    "2024": 81.2,
+    "2025": 59.3,
+    "2026": 36.9
+   },
+   "Första halvan": {
+    "slutkapital": 7.024,
+    "CAGR_%": 45.75,
+    "volatilitet_%": 26.5,
+    "Sharpe": 1.73,
+    "max_nedgång_%": -40.9,
+    "Calmar": 1.12,
+    "affärer": 283,
+    "köp": 115,
+    "köp_per_år": 22.2,
+    "innehavstid_dagar": 213,
+    "längsta_innehav_dagar": 1029,
+    "utgångar": {
+     "12-1 negativt": 1,
+     "under SMA200": 94
+    },
+    "median_vol_vid_köp_%": 50.2,
+    "T17_diag": {
+     "köp": 115,
+     "köp_med_12-1≤0": 0,
+     "köp_under_SMA50": 8,
+     "12-1≤0_sålda_vid_första_prövningen": 0,
+     "median_avk_12-1≤0_%": null,
+     "median_avk_övriga_%": -2.4,
+     "median_avk_under_SMA50_%": -11.3
+    }
+   },
+   "Andra halvan": {
+    "slutkapital": 10.173,
+    "CAGR_%": 43.68,
+    "volatilitet_%": 38.9,
+    "Sharpe": 1.12,
+    "max_nedgång_%": -37.3,
+    "Calmar": 1.17,
+    "affärer": 422,
+    "köp": 160,
+    "köp_per_år": 25.0,
+    "innehavstid_dagar": 214,
+    "längsta_innehav_dagar": 1386,
+    "utgångar": {
+     "12-1 negativt": 1,
+     "under SMA200": 139
+    },
+    "median_vol_vid_köp_%": 63.7,
+    "T17_diag": {
+     "köp": 160,
+     "köp_med_12-1≤0": 0,
+     "köp_under_SMA50": 12,
+     "12-1≤0_sålda_vid_första_prövningen": 0,
+     "median_avk_12-1≤0_%": null,
+     "median_avk_övriga_%": -3.3,
+     "median_avk_under_SMA50_%": 1.2
+    }
+   },
+   "dubbla kostnader": {
+    "slutkapital": 64.752,
+    "CAGR_%": 45.1,
+    "volatilitet_%": 35.0,
+    "Sharpe": 1.29,
+    "max_nedgång_%": -38.6,
+    "Calmar": 1.17,
+    "affärer": 694,
+    "köp": 257,
+    "köp_per_år": 22.9,
+    "innehavstid_dagar": 214,
+    "längsta_innehav_dagar": 2059,
+    "utgångar": {
+     "12-1 negativt": 2,
+     "under SMA200": 235
+    },
+    "median_vol_vid_köp_%": 57.4,
+    "T17_diag": {
+     "köp": 257,
+     "köp_med_12-1≤0": 0,
+     "köp_under_SMA50": 18,
+     "12-1≤0_sålda_vid_första_prövningen": 0,
+     "median_avk_12-1≤0_%": null,
+     "median_avk_övriga_%": -1.1,
+     "median_avk_under_SMA50_%": -5.0
+    }
+   },
+   "kvartal +1 mån": {
+    "slutkapital": 63.082,
+    "CAGR_%": 44.76,
+    "volatilitet_%": 32.3,
+    "Sharpe": 1.39,
+    "max_nedgång_%": -44.8,
+    "Calmar": 1.0,
+    "affärer": 715,
+    "köp": 265,
+    "köp_per_år": 23.7,
+    "innehavstid_dagar": 213,
+    "längsta_innehav_dagar": 2059,
+    "utgångar": {
+     "12-1 negativt": 2,
+     "under SMA200": 243
+    },
+    "median_vol_vid_köp_%": 57.4,
+    "T17_diag": {
+     "köp": 265,
+     "köp_med_12-1≤0": 0,
+     "köp_under_SMA50": 19,
+     "12-1≤0_sålda_vid_första_prövningen": 0,
+     "median_avk_12-1≤0_%": null,
+     "median_avk_övriga_%": -0.4,
+     "median_avk_under_SMA50_%": 3.2
+    }
+   },
+   "prövning": {
+    "Sharpe>": false,
+    "Calmar>": true,
+    "halvor": false,
+    "dubbla": false,
+    "Q+1": false,
+    "CAGR −2 pe": true,
+    "nedgång": true
+   }
+  }
+ },
+ "T5": null,
+ "T8": null,
+ "varning": "Survivorship bias och ingen fundamenta. Beslutsregel i TESTPLAN § 9."
+}
