@@ -135,6 +135,28 @@ def cusip_to_ticker(cusips, cache):
         time.sleep(2.6)      # 25 anrop/min
     return n
 
+def isin_to_ticker(isins, cache):
+    """OpenFIGI på ISIN (icke-amerikanska papper i FI-fonderna). Cachas som 'ISIN:<isin>' i cusip_map.json; tickern i Yahoo-form när börsen är känd."""
+    EXCH = {"SS": ".ST", "SF": ".ST", "DC": ".CO", "NO": ".OL", "FH": ".HE", "GY": ".DE", "GR": ".DE", "NA": ".AS", "FP": ".PA", "LN": ".L", "SW": ".SW", "SE": ".SW", "IM": ".MI", "SM": ".MC", "BB": ".BR", "ID": ".IR", "PL": ".LS", "AV": ".VI", "PW": ".WA", "US": "", "UN": "", "UW": "", "UQ": ""}
+    todo = [i for i in dict.fromkeys(isins) if i and ("ISIN:" + i) not in cache][:200]
+    if not todo: return 0
+    log(f"  OpenFIGI: {len(todo)} ISIN att slå upp")
+    for i in range(0, len(todo), 10):
+        chunk = todo[i:i + 10]
+        try:
+            r = requests.post("https://api.openfigi.com/v3/mapping", json=[{"idType": "ID_ISIN", "idValue": c} for c in chunk],
+                              headers={"Content-Type": "application/json"}, timeout=30)
+            if r.status_code == 429: time.sleep(65); continue
+            r.raise_for_status()
+            for c, res in zip(chunk, r.json()):
+                data = [d_ for d_ in ((res or {}).get("data") or []) if d_.get("ticker") and d_.get("exchCode") in EXCH]
+                data.sort(key=lambda d_: (d_.get("securityType") not in ("Common Stock", "ADR", "REIT"), d_.get("exchCode") not in ("US", "UN", "UW", "UQ", "SS", "LN", "GY", "NA", "FP")))
+                cache["ISIN:" + c] = (data[0]["ticker"].replace(" ", "-").replace("/", "-") + EXCH[data[0]["exchCode"]]) if data else ""
+        except Exception as e:
+            log(f"  OpenFIGI ISIN fel: {str(e)[:60]}"); time.sleep(5)
+        time.sleep(2.6)
+    return len(todo)
+
 def parse_infotable(xml):
     rows = {}
     for m in re.finditer(r"<(?:\w+:)?infoTable>(.*?)</(?:\w+:)?infoTable>", xml, re.S):
@@ -447,7 +469,12 @@ def fi_parse_fund(raw):
         except ValueError: v = 0.0
         try: w = float(tx(el, "Andel_av_fondförmögenhet_instrument") or 0)
         except ValueError: w = 0.0
-        row = {"n": nm, "s": abs(sh), "v": abs(v), "w": abs(w), "ccy": tx(el, "Valuta"), "land": tx(el, "Landkod_Emittent"), "slag": tx(el, "Tillgångsslag_enligt_LVF_5_kap")}
+        slag = tx(el, "Tillgångsslag_enligt_LVF_5_kap")
+        # bara aktier och aktieliknande: hoppa över penningmarknadsinstrument, statsskuldväxlar, kommuncertifikat, obligationer, fondandelar
+        if slag and slag not in ("ÖverlåtbartVärdepapper",): continue
+        if re.search(r"T-BILL|ZCPN|\bCP\b|CERT|OBLIG|BOND|NOTES?\b|FRN\b|kommun|Stad\b|Region|Landsting|Treasury|Bund\b", nm, re.I): continue
+        if tx(el, "Nominellt_belopp"): continue
+        row = {"n": nm, "s": abs(sh), "v": abs(v), "w": abs(w), "ccy": tx(el, "Valuta"), "land": tx(el, "Landkod_Emittent"), "slag": slag}
         key = isin or nm
         (out["shorts"] if sh < 0 else out["pos"])[key] = row
     return out
@@ -470,8 +497,17 @@ def manager_fi(m, isin_map, by_name):
            "note": "Källa: Finansinspektionens kvartalsvisa fondinnehav (publiceras ca två månader efter kvartalsskiftet). Värden i SEK."}
     if cur["period"] and (TODAY - dt.date.fromisoformat(cur["period"])).days > 200: out["stale"] = True
     tot = cur["nav"] or sum(r["v"] for r in cur["pos"].values()) or 1.0
+    cache = jload(CUSIP_CACHE, {})
+    all_isin = [k for k in list(cur["pos"]) + list(cur["shorts"]) + (list(prev["pos"]) if prev else []) if re.fullmatch(r"[A-Z]{2}[A-Z0-9]{9}\d", k or "")]
+    us = [k[2:11] for k in all_isin if k.startswith("US") and k not in isin_map]
+    if us: cusip_to_ticker(us, cache)
+    isin_to_ticker([k for k in all_isin if not k.startswith("US") and k not in isin_map], cache)
+    json.dump(cache, open(CUSIP_CACHE, "w", encoding="utf-8"), separators=(",", ":"))
+    S_ = load_universe()[0]
     def tick(isin, nm):
-        return isin_map.get(isin) or by_name.get(norm_name(nm)) or ""
+        t = isin_map.get(isin) or (cache.get(isin[2:11]) if isin and isin.startswith("US") else None) or cache.get("ISIN:" + (isin or "")) or by_name.get(norm_name(nm)) or ""
+        if t and t not in S_ and t + ".ST" in S_: t = t + ".ST"
+        return t
     ev, hold = [], []
     for k, r in cur["pos"].items():
         if r["slag"] and "Värdepapper" not in r["slag"] and "Fondandel" not in r["slag"]: pass
