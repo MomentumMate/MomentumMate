@@ -1,11 +1,13 @@
-# Datakontroll 2026-12-29T13:38:32Z – WARN
+# Datakontroll 2026-12-30T06:42:20Z – WARN
 
 
 | Marknad | Aktier | Senaste stängning | Tysta | Flaggade |
 |---|---|---|---|---|
-| Norden | 203 | 2026-12-28 | 0 | 0 |
-| USA | 1596 | 2026-12-28 | 6 | 9 |
-| Europa | 497 | 2026-12-28 | 2 | 3 |
+| Norden | 203 | 2026-12-29 | 0 | 0 |
+| USA | 1597 | 2026-12-29 | 6 | 9 |
+| Europa | 497 | 2026-12-29 | 2 | 3 |
+
+**Borta sedan i går (1):** ALNY
 
 **Flaggade aktier (12):**
 - 1COV.DE: tyst sedan 2026-11-11
