@@ -307,3 +307,21 @@ UTV 5 950 kr, % 4,64, CAGR visas inte vid 30 dagar, kassa 24 950 kr, värde 155 
 ### T16b utfall (lokalt, `pw/perf_test.js`, 2026-12-29 20.20)
 
 XIRR 3,998 % vid 2028-01-01 (facit 4,00), null vid 30 dagar – facit träffat. T16 oförändrat (5 950 kr, 4,64 %). Paritetstestet grönt oförändrat. Byggt i app `2026-12-29-ac` (XIRR-koden gick in i 29-ab utan bump – rättat): raden "Din avkastning (XIRR)" i Logg-fliken, "efter 12 mån" under första året.
+
+## T17 Köpfilter: samma villkor vid köp som i hållregeln (ägarbeslut 2026-12-30, regel skriven före körning)
+
+**Bakgrund:** 30 dec låg ACN på plats 25 i Momentum 25 med 12-1 = −7,8 % och kurs under SMA50 (Clenow 174 %, trendkvalitet 70). Rankningen (§ 3) kräver bara SMA200 och likviditet; 12-1 är ett hållvillkor (§ 6). En aktie kan alltså köpas vid en prövning och säljas på 12-1 vid nästa. Frågan: ska köpurvalet (§ 5) kräva det hållregeln kräver – och är kurs > SMA50 (30 av trendkvalitetens 100 poäng) avgörande?
+
+| Variant | Regel vid köp (`backtest.py --strat buyfilter`) |
+|---|---|
+| **T17-a** | kandidat bara om 12-1 (kalendermånader, som hållregeln) > 0 |
+| **T17-b** | kandidat bara om kurs > SMA50 |
+| **T17-c** | båda |
+
+Hållregeln, poängen och allt annat oförändrat. Diagnostik i A: hur många köp görs med 12-1 ≤ 0 respektive under SMA50, hur stor andel av dem säljs vid första prövningen, och deras avkastning mot övriga köp.
+
+**Beslutsregel (TESTPLAN_2.0 § 9):** en variant går in i SPEC § 5 bara om Sharpe **och** Calmar är högre än A på hela perioden, Sharpe inte lägre än A i någon halva, det håller med dubbla kostnader och förskjutet kvartal, CAGR faller högst 2 pe och nedgången inte är djupare. Klarar både a och c väljs a (den enklare). Klarar ingen: 2.0 oförändrad, och ACN-fallet är ett pris modellen betalar för tidiga inträden i vändningar.
+
+**Förväntan i förväg:** T17-a tar bort en del "köp och sälj nästa månad" men också tidiga inträden efter djupa fall (ACN +89 % på sex månader); nettot är oklart och troligen inom bruset. T17-b liknar T7/T10 (jämnare trender) som föll – SMA50-kravet väntas sänka CAGR.
+
+**Andra variabler som övervägts men inte testas nu:** avstånd till rapportdatum (ingen historik – loggas sedan nov 2026 för ett gaptest 2027); återköpskarens efter hållregelsförsäljning (T5: 1 % återköps – irrelevant); minsta R²/volatilitetstak (T9/T10 föll); volymbekräftelse och RSI-filter (förkastade § 11); bredd som grind (T2 föll). Det som återstår att pröva på egna data 2027: gapsäljning och radar som avgörare.
