@@ -29,7 +29,7 @@ Handelsrytm: **en gång i månaden**, på månadens sista stängning räknas fö
 | Fil | Roll |
 |---|---|
 | `index.html` | Hela appen (HTML + CSS + JS, ~4 000 rader efter städningen i steg 0). Versionssträng `APPV` (t.ex. `2026-12-29-x`); appen jämför mot startsidan och visar "Ny version" i varningsraden på Hem. |
-| `sw.js` | Service worker (steg 9): nätet först, sparar senaste lyckade app och datafiler för läget utan nät; visar webbpush-notiser och öppnar appen på rätt sida. |
+| `sw.js` | Service worker (steg 9): nätet först, sparar senaste lyckade app och datafiler för läget utan nät; visar webbpush-notiser, sparar dem i IndexedDB (Mate → Notiser) och öppnar appen på rätt sida. |
 | `push.py` | Webbpush från Actions (pywebpush): typerna drift / provning / pl / news / test; prenumerationer i Actions-variabeln `PUSH_SUBS`, privat VAPID-nyckel i hemligheten `VAPID_PRIVATE`, publik nyckel i appen. Kontakt (`sub`) är bara värdnamnet `https://momentummate.github.io` – ingen e-post. |
 | `nasdaq100.txt` | Egen Nasdaq-100-lista (2026-12-29): läses när Nasdaq API inte svarar från GitHub (övriga gratiskällor blockerar Actions). Uppdateras vid Nasdaqs omläggningar; en ticker per rad. |
 | `docs/PROJEKTLEDAREN.md` | Instruktionen för den schemalagda projektledaruppgiften (ärenden från appen → gren `pl/N` → direkt i drift → kvittens med notis). |
@@ -192,7 +192,7 @@ Kandidater över alla marknader; knapparna **Kandidater** (alla 5 + nästan-kand
 - Radarn är information. Som avgörare inom topp 20 testas den tidigast 2027 (kräver ett års egen logg).
 
 ### Nyheter
-Mate-arket (tryck på figuren) har fliken **Nyheter**: innehavens nyheter nyast först med klockslag, NY-märkning för det som kommit sedan fliken senast öppnades – samma underlag som notisen "Nyheter om innehav" (2026-12-30).
+Mate-arket (tryck på figuren) har fliken **Notiser** – alla pushnotiser som tagits emot på telefonen (service workern sparar dem i IndexedDB när de kommer; nyhetsnotisen bär med sig artiklarna), nyast först med NY-märkning; notisens länk `#/mate/notiser` öppnar fliken direkt – och fliken **Nyheter**: innehavens nyheter nyast först med klockslag, NY-märkning för det som kommit sedan fliken senast öppnades – samma underlag som notisen "Nyheter om innehav" (2026-12-30).
 Rullistan Alla nyheter / Svenska källor, flikarna **Alla / Innehav / Kandidater / Marknad**, grupperat per dag; i *Alla* varvas innehav, kandidater och marknad inom varje dag (2026-12-29) så att inget flöde fyller sidan ensamt. Varje nyhet: ticker + ÄGS/KANDIDAT eller MARKNAD · klockslag, rubrik, källa; tryck öppnar källan. Svenska källor (DI/Dagens industri, EFN, Placera, Privata Affärer, Börskollen, Realtid, SVT, DN, Nordnet, Investing.com Sverige, MarketScreener Sverige, Google News börsen) garanteras 30 av 80 platser i flödet.
 
 ### Sök

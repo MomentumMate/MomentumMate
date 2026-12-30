@@ -34,14 +34,14 @@ def _save_subs(subs):
     try: urllib.request.urlopen(req, timeout=20)
     except Exception as e: print("  kunde inte uppdatera PUSH_SUBS:", e)
 
-def send(kind, title, body, url="./"):
+def send(kind, title, body, url="./", extra=None):
     if kind not in TYPES: raise SystemExit(f"okänd typ {kind}")
     key = os.environ.get("VAPID_PRIVATE", "").strip()
     subs = _subs()
     if not subs: print("push: inga prenumeranter"); return 0
     if not key: print("push: VAPID_PRIVATE saknas – ingen notis skickad"); return 0
     from pywebpush import webpush, WebPushException
-    payload = json.dumps({"title": title, "body": body[:300], "url": url, "tag": kind})
+    payload = json.dumps({"title": title, "body": body[:300], "url": url, "tag": kind, **({"items": extra["items"]} if extra and extra.get("items") else {})}, ensure_ascii=False)
     sent, keep, changed = 0, [], False
     for s in subs:
         pref = s.get("pref") or {}
@@ -85,7 +85,9 @@ def news(old_path, new_path):
     t0, x0 = fresh[0]
     title = f"{t0.split('.')[0]}: {x0['h'][:80]}"
     body = x0.get("src", "") + (f" · +{len(fresh)-1} till om dina innehav" if len(fresh) > 1 else "")
-    return send("news", title, body, "./#/news")
+    # artiklarna följer med (högst 8, korta fält – webbpush tillåter ca 4 kB) så att appen kan visa dem i Mate → Notiser
+    items = [{"t": t, "h": (x.get("h") or "")[:120], "src": (x.get("src") or "")[:30], "u": (x.get("u") or "")[:400], "ts": x.get("ts", 0)} for t, x in fresh[:8]]
+    return send("news", title, body, "./#/mate/notiser", {"items": items})
 
 if __name__ == "__main__":
     a = sys.argv[1:]

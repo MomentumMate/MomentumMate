@@ -420,6 +420,7 @@ async function loadData(){
 let DC=null,OFFLINE=null;
 /* Service worker (steg 9): sparar senaste lyckade datafiler; vid nätfel visas de med "visar senast sparade" (DESIGN § 13.5). Bara på webben, inte lokalt/file. */
 if("serviceWorker"in navigator&&/^https?:/.test(location.protocol)){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
+setTimeout(()=>{try{inboxLoad()}catch(e){}},1500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)try{inboxLoad()}catch(e){}});
 async function loadDataCheck(){try{const r=await fetch("datacheck.json?t="+Date.now());if(!r.ok){DC=null;return}const j=await r.json();DC=j&&j.status?j:null}catch(e){DC=null}}
 function dcExpected(){
   // Senaste tidpunkt då datakontrollen borde ha körts: 03:30 UTC natten efter en handelsdag (tis–lör).
@@ -447,7 +448,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-30-d";
+const APPV="2026-12-30-e";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -685,7 +686,8 @@ function view(html){$("#app").innerHTML=html;setTimeout(()=>fillCharts(),30)}
 function setNav(a){$$("#nav a").forEach(x=>x.classList.toggle("on",x.dataset.n===a))}
 function route(keep){
   if(!D)return;const y=window.scrollY;
-  const h=location.hash.replace(/^#\/?/,"")||"home",[a,b]=h.split("/");const arg=b?decodeURIComponent(b):"";
+  let h=location.hash.replace(/^#\/?/,"")||"home",[a,b]=h.split("/");let arg=b?decodeURIComponent(b):"";
+  if(a==="mate"){Ui.mateTab=arg==="notiser"?"inbox":arg==="nyheter"?"news":arg||"signals";history.replaceState(null,"","#/");a="home";arg="";setTimeout(()=>{const m=$("#mb");if(m)m.classList.remove("on");mateSheet()},350)}
   closeSheet();stopTicker();if(a!=="chart")document.body.classList.remove("fsv");
   if(!(a==="desk"&&!arg))Ui.reorder=false;
   if(!(a==="portfolio"&&!arg))Ui.pfReorder=false;
@@ -1640,11 +1642,13 @@ function mateSheet(){
   /* Mate (3.0): flikarna Just nu / Marknad med orange streck. Just nu: ATT GÖRA (signaler, data, dagsaktie) och LÄGET (daghandel, momentum, bredd) som rader med
      etikett · text · pil, sedan snabbfrågor som chips och frågefältet. Mate är regelbaserad och läser bara appens data. */
   Ui.mateTab=Ui.mateTab||"signals";
-  const nn=mateNewsItems(),nNew=nn.filter(n=>n.isNew).length;
-  const tabs=`<div class="tabs" style="margin:-2px 0 10px">${[["signals","Just nu"],["news","Nyheter"+(nNew?" · "+nNew:"")],["market","Marknad"]].map(x=>`<button class="${Ui.mateTab===x[0]?"on":""}" data-act="matetab" data-v="${x[0]}">${x[1]}</button>`).join("")}</div>`;
+  const nn=mateNewsItems(),nNew=nn.filter(n=>n.isNew).length;let iseen=0;try{iseen=+localStorage.getItem(MISEEN)||0}catch(e){}const iNew=INBOX.filter(n=>n.rcv>iseen).length;
+  if(Ui.mateTab==="inbox"||Date.now()-INBOX_AT>60000){const was=INBOX.length,at=INBOX_AT;inboxLoad().then(a=>{if(SH.classList.contains("on")&&Ui.mateTab!=="market"&&(a.length!==was||!at))mateSheet()})}
+  const tabs=`<div class="tabs" style="margin:-2px 0 10px">${[["signals","Just nu"],["inbox","Notiser"+(iNew?" · "+iNew:"")],["news","Nyheter"+(nNew?" · "+nNew:"")],["market","Marknad"]].map(x=>`<button class="${Ui.mateTab===x[0]?"on":""}" data-act="matetab" data-v="${x[0]}">${x[1]}</button>`).join("")}</div>`;
   const head=`<h3 style="display:flex;align-items:center;gap:10px"><span>Mate</span><span class="mu" style="font-size:12px;font-weight:400">regelbaserad assistent</span></h3>`;
   if(Ui.mateTab==="market"){sheet(`${head}${tabs}${marketBrief()}`);return}
   if(Ui.mateTab==="news"){sheet(`${head}${tabs}${mateNewsHTML(nn)}`);try{localStorage.setItem(MNSEEN,String(Math.floor(Date.now()/1000)))}catch(e){}return}
+  if(Ui.mateTab==="inbox"){sheet(`${head}${tabs}${inboxHTML(INBOX)}<div class="mu" style="margin-top:10px;font-size:11.5px">Pushnotiserna som skickats till den här telefonen (nyheter om innehav, projektledaren, drift, prövning), sparade när de togs emot; NY = mottagen sedan du senast öppnade fliken. Tryck på rubriken eller en artikel för att läsa källan.</div>`);try{localStorage.setItem(MISEEN,String(Date.now()))}catch(e){}return}
   const all=insights(),todo=all.filter(i=>i.al).slice(0,6),info=all.filter(i=>!i.al).slice(0,4);
   const row=i=>`<div class="rrow" ${i.go?`data-go="${i.go}"`:""}><span class="rt ${i.cls||""}" style="width:84px;font-size:11px;letter-spacing:.5px">${i.lab||""}</span><span class="rk" style="white-space:normal;font-size:13px;line-height:1.4">${i.txt}${i.rot?` <span class="lnk" data-act="rot" data-pid="${i.rot.pid}" data-a="${esc(i.rot.a)}" data-b="${esc(i.rot.b)}">Omfördela</span>`:""}</span>${i.go?`<span class="chev">${IC.r}</span>`:""}</div>`;
   sheet(`${head}${tabs}
@@ -1656,7 +1660,28 @@ function mateSheet(){
   <div class="srch" style="margin-top:4px"><input id="mi" placeholder="Ticker, portfölj, daghandel…" autocomplete="off" enterkeyhint="send"></div></div></div>
   <div class="mu" style="margin-top:10px;font-size:11.5px">Mate läser appens data och regler – ingen AI-modell, ingen rådgivning. <span class="lnk" data-act="mmute">${mateOff?"Slå på":"Tysta"} tipsen i bubblan</span></div>`)
 }
-const MNSEEN="mm_mate_nseen";
+const MNSEEN="mm_mate_nseen",MISEEN="mm_mate_iseen";let INBOX=[],INBOX_AT=0;
+function inboxLoad(){
+  /* Mottagna pushnotiser, sparade av service workern i IndexedDB (mm-push/inbox). Nyast först. */
+  return new Promise(ok=>{try{if(!("indexedDB" in window))return ok([]);const r=indexedDB.open("mm-push",1);
+    r.onupgradeneeded=()=>{r.result.createObjectStore("inbox",{keyPath:"id",autoIncrement:true})};
+    r.onerror=()=>ok([]);r.onsuccess=()=>{try{const tx=r.result.transaction("inbox","readonly"),g=tx.objectStore("inbox").getAll();g.onsuccess=()=>{const a=(g.result||[]).sort((x,y)=>y.rcv-x.rcv);INBOX=a;INBOX_AT=Date.now();ok(a)};g.onerror=()=>ok([])}catch(e){ok([])}}}catch(e){ok([])}})}
+function inboxHTML(items){
+  let seen=0;try{seen=+localStorage.getItem(MISEEN)||0}catch(e){}
+  const KIND={news:"NYHET · INNEHAV",pl:"PROJEKTLEDAREN",drift:"DRIFT",provning:"PRÖVNING",test:"PROV",mm:"NOTIS"};
+  if(!items.length)return `<div class="cs"><div class="csh" style="cursor:default"><h3>Notiser</h3></div><div class="csb"><div class="k mu" style="font-size:13px">Inga mottagna notiser sparade ännu. Notiser som kommer från och med nu läggs här (kräver att notiser är på i Inställningar och att appen ligger på hemskärmen).</div></div></div>`;
+  const day=ms=>{const d=new Date(ms),t=new Date();const f=x=>x.toISOString().slice(0,10);return f(d)===f(t)?"I dag":f(d)===f(new Date(t-864e5))?"I går":d.toLocaleDateString("sv-SE",{weekday:"short",day:"numeric",month:"short"})};
+  let last="",h="";
+  items.forEach(n=>{const dd=day(n.rcv);if(dd!==last){h+=`<div class="mh" style="margin-top:${last?12:0}px"><h2>${esc(dd)}</h2></div>`;last=dd}
+    const tm=new Date(n.rcv).toLocaleTimeString("sv-SE",{hour:"2-digit",minute:"2-digit"}).replace(":","."),isNew=n.rcv>seen;
+    const items_=(n.items||[]).map(x=>`<a class="news" ${x.u?`href="${esc(x.u)}" target="_blank" rel="noopener"`:""} style="display:block;padding:6px 0 6px 10px;border-left:2px solid var(--line);margin-top:6px"><b style="font-size:11px;letter-spacing:.5px">${esc(x.t||"")}</b> <span style="font-size:13px">${esc(x.h||"")}</span><div class="mu" style="font-size:11px">${esc(x.src||"")}${x.ts?" · "+histStamp(x.ts,"1d"):""}</div></a>`).join("");
+    const ext=n.url&&/^https?:/.test(n.url)?n.url:null;
+    h+=`<div style="padding:9px 0;border-bottom:1px solid var(--line)">
+      <div style="display:flex;gap:8px;align-items:baseline;font-size:11px;letter-spacing:.5px"><b class="${n.kind==="drift"?"dn":n.kind==="news"?"":"or"}" style="${n.kind==="news"?"color:var(--tx)":""}">${KIND[n.kind]||esc(String(n.kind||"").toUpperCase())}</b>${isNew?'<span class="up" style="font-weight:700">NY</span>':""}<span class="mu" style="margin-left:auto">${tm}</span></div>
+      ${ext?`<a class="news" href="${esc(ext)}" target="_blank" rel="noopener" style="display:block;font-size:13.5px;line-height:1.35;margin-top:2px">${esc(n.title)}</a>`:`<div style="font-size:13.5px;line-height:1.35;margin-top:2px">${esc(n.title)}</div>`}
+      ${n.body?`<div class="mu" style="font-size:12px;margin-top:2px">${esc(n.body)}</div>`:""}${items_}</div>`});
+  return `<div class="cs"><div class="csh" style="cursor:default"><h3>Notiser</h3><span class="csr">${items.length} st${items.filter(n=>n.rcv>seen).length?" · "+items.filter(n=>n.rcv>seen).length+" nya":""}</span></div><div class="csb">${h}</div></div>`;
+}
 function mateNewsItems(){
   /* Nyheter om innehaven (samma underlag som notisen "Nyheter om innehav"), nyast först. Nya = inkomna sedan fliken senast öppnades. */
   const own=[...new Set(P.ps.filter(p=>!p.demo).flatMap(p=>(p.h||[]).map(x=>x.t)))].filter(t=>S[t]);
