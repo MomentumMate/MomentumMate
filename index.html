@@ -86,13 +86,13 @@ a{color:inherit}
 .nrow{display:block;color:var(--tx);text-decoration:none;font-size:13px;line-height:1.4;padding:4px 0}.nrow .mu{font-size:12px}
 /* Fullskärmsgraf (DESIGN § 4): fyller skärmen, ticker-rad + kryss överst, bård med intervall och lager längst ned */
 body.fsv #nav,body.fsv #mate{display:none}body.fsv #app{padding:0}
-.fs{position:fixed;inset:0;background:var(--bg);z-index:45;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top,0px)) 14px max(8px,env(safe-area-inset-bottom,0px))}
+.fs{position:fixed;inset:0;background:var(--bg);z-index:45;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}   /* 2026-12-30 (#9): i liggande läge ligger Dynamic Island/hörnen i sidkanterna – sidomarginalerna följer safe-area-inset-left/right så att grafens ändar inte beskärs */
 .fsh{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--mu);flex:none;padding:4px 0 2px}.fsh .tk{font-size:17px;font-weight:700;color:var(--tx)}.fsh .px{font-size:17px;font-weight:700;color:var(--tx);margin-left:6px}.fsh .x{margin-left:auto;align-self:center;color:var(--tx);cursor:pointer;padding:4px}.fsh .x svg{width:18px;height:18px;display:block}
 .fsb{flex:1;min-height:0;display:flex;flex-direction:column}.fsb svg{flex:1;min-height:0;width:100%;height:100%;display:block}.fsb .cvfoot{font-size:11px;color:var(--mu);display:flex;justify-content:space-between;margin:2px 2px}
 .fsf{display:flex;align-items:center;gap:20px;flex:none;padding-top:4px}.fsf .rtabs{margin:0}.fsf .lays{margin-left:auto;display:flex;gap:16px}.fsf .lays span{font-size:13px;font-weight:600;color:var(--mu);padding:8px 0 6px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}.fsf .lays span.on{color:var(--tx);border-bottom-color:var(--or)}.fsf .lays span.dis{opacity:.35}
 .fsh .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* Stående telefon: grafen ritas liggande (roterad 90°) så att den blir fullskärm när telefonen vrids, oavsett rotationslås */
-.fs.rot{width:100vh;height:100vw;top:0;left:0;right:auto;bottom:auto;transform:rotate(90deg) translateY(-100%);transform-origin:top left;padding:10px max(10px,env(safe-area-inset-top,0px)) 10px max(10px,env(safe-area-inset-bottom,0px))}
+.fs.rot{width:100vh;height:100vw;top:0;left:0;right:auto;bottom:auto;transform:rotate(90deg) translateY(-100%);transform-origin:top left;padding:max(10px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-top,0px))}   /* 2026-12-30 (#9): efter rotationen hamnar elementets vänsterkant vid telefonens topp (Dynamic Island) och högerkanten vid hemindikatorn – marginalerna var omkastade (bottom till vänster, top till höger) så att grafens början låg under Dynamic Island */
 @media (max-width:560px){.fs:not(.rot) .fsh .nm{display:none}.fs:not(.rot) .fsf{flex-wrap:wrap;gap:4px 16px}.fs:not(.rot) .fsf .lays{margin-left:0;flex-wrap:wrap;gap:4px 14px}}
 .cvin.cv{padding:0}
 .cvwrap{margin-top:14px}
@@ -447,7 +447,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-30-b";
+const APPV="2026-12-30-c";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
