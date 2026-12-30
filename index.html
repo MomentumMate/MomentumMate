@@ -447,7 +447,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-30-a";
+const APPV="2026-12-30-b";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -3572,7 +3572,7 @@ function idxRet(k,from,to,sek){const I=D.idx&&D.idx[k];if(!I)return null;const a
    påverkas. Fältet "inst" i transaktionsloggen sätts från radarn: köpliknande händelse senaste 90 dagarna. */
 let RD=null;
 async function loadRadar(){try{const r=await fetch("radar.json?t="+Date.now());if(!r.ok){RD=null;return}RD=await r.json()}catch(e){RD=null}}
-const RSRC={"13F":"13F","13DG":"13D/13G","ARK":"ARK","INSYN":"Insyn"};
+const RSRC={"13F":"13F","FI":"FI-rapport","13DG":"13D/13G","ARK":"ARK","INSYN":"Insyn"};
 const INS_LEAD=/verkställande|\bvd\b|ceo|cfo|finans|chief|president|ekonomichef/i;
 /* Låg bevakning (2026-11-23): högst 5 analytiker och högst 3 nyheter – ett enkelt mått på att "den breda marknaden" inte hittat aktien. */
 const lowAtt=t=>{const a=anFor(t),n=a&&a.n!=null?a.n:null,nw=((D.news||{})[t]||[]).length;return n!=null&&n<=5&&nw<=3};
@@ -3600,7 +3600,7 @@ function rSignals(){
   return{
     nya:list.filter(x=>x.items.some(i=>i.kind==="ny"||i.kind==="aktivist ≥ 5 %"||i.kind==="anmälan ≥ 5 %")).map(x=>({x,k:Math.max(...x.items.filter(i=>["ny","aktivist ≥ 5 %","anmälan ≥ 5 %"].includes(i.kind)).map(i=>(i.date||"")+"|"+String(i.w||0).padStart(8,"0")))})).sort((a,b)=>a.k<b.k?1:-1).map(o=>o.x),
     okade:list.filter(x=>x.items.some(i=>i.kind==="ökat")).map(x=>({x,k:Math.max(...x.items.filter(i=>i.kind==="ökat").map(i=>Math.min(i.ratio||1,20)*(1+i.w/100)))})).sort((a,b)=>b.k-a.k).map(o=>o.x),
-    ack:(()=>{const inc=x=>[...new Set(x.items.filter(i=>(i.src==="13F"||i.src==="ARK")&&["ny","ökat","köp"].includes(i.kind)).map(i=>i.inv))],dec=x=>x.items.some(i=>(i.src==="13F"||i.src==="ARK")&&["minskat","ut","sälj"].includes(i.kind));
+    ack:(()=>{const inc=x=>[...new Set(x.items.filter(i=>(i.src==="13F"||i.src==="FI"||i.src==="ARK")&&["ny","ökat","köp"].includes(i.kind)).map(i=>i.inv))],dec=x=>x.items.some(i=>(i.src==="13F"||i.src==="FI"||i.src==="ARK")&&["minskat","ut","sälj"].includes(i.kind));
       return list.filter(x=>x.hold.length>=3&&inc(x).length>=2&&!dec(x)).map(x=>Object.assign(x,{ackInc:inc(x)})).sort((a,b)=>b.ackInc.length-a.ackInc.length||b.hold.length-a.hold.length)})(),
     agda:list.filter(x=>x.hold.length>=2).map(x=>({x,k:x.hold.length*1000+x.hold.reduce((a,h)=>a+(h.w||0),0)})).sort((a,b)=>b.k-a.k).map(o=>o.x),
     konsensus:list.filter(x=>buys(x)>=2).sort((a,b)=>(buys(b)-sells(b))-(buys(a)-sells(a))||buys(b)-buys(a)),
@@ -3636,7 +3636,7 @@ function rStod(cut){
     const seen=new Set();(m.events||[]).forEach(e=>{if(!e.t||!S[e.t])return;const ct=rCanon(e.t),sk=ct+"|"+e.kind;if(seen.has(sk))return;seen.add(sk);const x=P_(ct),k=e.kind,r=(e.psh>0&&e.sh>0)?e.sh/e.psh:null;let v=0;
       if(k==="ny"){v=1;x.ny.add(m.n);x.newO++}else if(k==="ökat"){v=Math.min(0.5+0.5*Math.log2(r||1.5),1);x.ok.add(m.n)}
       else if(k==="minskat"){v=-Math.min(0.4+(r!=null?(1-r):0.3),1);x.mi.add(m.n)}else if(k==="ut"){v=-1;x.ut.add(m.n);x.outO++}else return;
-      x.flow+=v*wt(e.w);touch(x,d);x.items.push({inv:m.n,id:m.id,src:"13F",kind:k,w:e.w||0,ratio:r,date:d,period:m.period})})});
+      x.flow+=v*wt(e.w);touch(x,d);x.items.push({inv:m.n,id:m.id,src:m.kind==="fi"?"FI":"13F",kind:k,w:e.w||0,ratio:r,date:d,period:m.period})})});
   ((RD&&RD.funds)||[]).forEach(m=>{if(m.stale)return;const d=isoD(m.asof);if(!keep(d))return;
     (m.events||[]).forEach(e=>{if(!e.t||!S[e.t])return;const k=e.kind,x=P_(rCanon(e.t));const v=k==="köp"||k==="ny"?0.4:k==="sälj"||k==="ut"?-0.4:0;if(!v)return;
       x.flow+=v;touch(x,d);(v>0?x.ok:x.mi).add("ARK");x.items.push({inv:m.n,id:m.id,src:"ARK",kind:k,d:e.d,w:e.w,date:d})})});
@@ -3667,10 +3667,10 @@ const RSIGTXT={stod:"Alla aktier där de skuggade förvaltarna, ARK, insiders el
 function rDetail(x){const rows=[];const kcls=k=>["ny","ökat","köp","aktivist ≥ 5 %","anmälan ≥ 5 %"].includes(k)?"up":["minskat","ut","sälj"].includes(k)?"dn":"";
   const kw=k=>({ny:"Ny",ökat:"Ökar",minskat:"Minskar",ut:"Ut",köp:"Köper",sälj:"Säljer"})[k]||k;
   x.items.slice().sort((a,b)=>(b.date||"")<(a.date||"")?-1:1).slice(0,12).forEach(i=>{
-    const qa=i.src==="13F"&&["ny","ökat"].includes(i.kind)?q13(x.t,i.period):null,px_=S[x.t]&&S[x.t].px;
-    const det=i.src==="13F"?`${kw(i.kind)}${i.ratio&&i.kind==="ökat"?` ${f((i.ratio-1)*100,0)} %`:i.w?` · ${f(i.w,1)} %`:""}`:i.src==="ARK"?`${kw(i.kind)}${i.d?" "+f(Math.abs(i.d),0)+" st":""}`:i.src==="INSYN"?`${kw(i.kind)}${i.amt?` ${kr(i.amt)} ${esc(i.ccy||"")}`:""}${i.role?` · ${esc(i.role)}`:""}`:kw(i.kind);
+    const qa=(i.src==="13F"||i.src==="FI")&&["ny","ökat"].includes(i.kind)?q13(x.t,i.period):null,px_=S[x.t]&&S[x.t].px;
+    const det=(i.src==="13F"||i.src==="FI")?`${kw(i.kind)}${i.ratio&&i.kind==="ökat"?` ${f((i.ratio-1)*100,0)} %`:i.w?` · ${f(i.w,1)} %`:""}`:i.src==="ARK"?`${kw(i.kind)}${i.d?" "+f(Math.abs(i.d),0)+" st":""}`:i.src==="INSYN"?`${kw(i.kind)}${i.amt?` ${kr(i.amt)} ${esc(i.ccy||"")}`:""}${i.role?` · ${esc(i.role)}`:""}`:kw(i.kind);
     const right=qa?`13F ~${f(qa,qa<10?2:0)} <b class="${cls(px_/qa-1)}">${sg((px_/qa-1)*100,0)}</b>`:`${RSRC[i.src]||esc(i.src||"")} ${dMon(i.date)}`;
-    rows.push(`<div class="rrow" ${i.id?`data-go="#/radar/${enc(i.id)}"`:""}><span class="rt" style="width:auto;flex:1;font-size:13px">${esc(i.src==="13F"||i.src==="ARK"?mgrName(i.inv):i.inv)}</span><span class="rk ${kcls(i.kind)}" style="flex:none;font-weight:600">${det}</span><span class="rp mu">${right}</span>${i.id?`<span class="chev">${IC.r}</span>`:""}</div>`)});
+    rows.push(`<div class="rrow" ${i.id?`data-go="#/radar/${enc(i.id)}"`:""}><span class="rt" style="width:auto;flex:1;font-size:13px">${esc(i.src==="13F"||i.src==="FI"||i.src==="ARK"?mgrName(i.inv):i.inv)}</span><span class="rk ${kcls(i.kind)}" style="flex:none;font-weight:600">${det}</span><span class="rp mu">${right}</span>${i.id?`<span class="chev">${IC.r}</span>`:""}</div>`)});
   const own=x.hold.slice().sort((a,b)=>b.w-a.w);if(own.length)rows.push(`<div class="mu" style="font-size:11px;margin-top:8px;line-height:1.5">Ägs av ${own.slice(0,8).map(h=>`<b class="tlk" data-go="#/radar/${enc(h.id)}">${esc(mgrName(h.inv))}</b> ${f(h.w,1)} %`).join(" · ")}${own.length>8?` · +${own.length-8}`:""}</div>`);
   return rows.join("")}
 /* Förvaltarlistan (radar_watch.json i repot) redigeras i appen med GitHub-tokenen. CIK slås upp av radarn vid nästa körning. */
@@ -3681,13 +3681,14 @@ async function radarWatchSheet(){
     // första gången: utgå från radarns nuvarande förvaltare
     j={managers:((RD&&RD.managers)||[]).map(m=>({n:m.n,cik:m.cik||undefined,key:(m.n||"").split(/[ ,]/)[0].toUpperCase()}))}}
   const L=j.managers||[];
-  const render=()=>`<h3>Förvaltare att skugga</h3><p class="mu" style="margin-top:-4px;font-size:12px">Radarn läser listan vid nästa körning (varje morgon, eller "Kör radarn nu"). Namnet söks hos SEC; nyckelordet måste finnas i SEC:s namn på förvaltaren så att rätt bolag väljs.</p>
-  ${L.map((m,i)=>`<div class="k" style="display:flex;justify-content:space-between;align-items:center;padding:5px 2px;border-bottom:1px solid var(--ln)"><span><b>${esc(m.n)}</b> <span class="mu" style="font-size:11px">${esc(m.key||"")}${m.cik?" · CIK "+m.cik:""}</span></span><button class="btn sm ghost" data-rm="${i}">Ta bort</button></div>`).join("")}
+  const render=()=>`<h3>Förvaltare att skugga</h3><p class="mu" style="margin-top:-4px;font-size:12px">Radarn läser listan vid nästa körning (varje morgon, eller "Kör radarn nu"). Namnet söks hos SEC; nyckelordet måste finnas i SEC:s namn på förvaltaren så att rätt bolag väljs. Svenska fonder hämtas i stället ur Finansinspektionens kvartalsvisa fondinnehav – ange en del av fondnamnet.</p>
+  ${L.map((m,i)=>`<div class="k" style="display:flex;justify-content:space-between;align-items:center;padding:5px 2px;border-bottom:1px solid var(--ln)"><span><b>${esc(m.n)}</b> <span class="mu" style="font-size:11px">${m.fi?"FI-fond · "+esc(m.fi):esc(m.key||"")}${m.cik?" · CIK "+m.cik:""}</span></span><button class="btn sm ghost" data-rm="${i}">Ta bort</button></div>`).join("")}
   <label class="fld" style="margin-top:10px"><span>Lägg till – namn (som hos SEC)</span><input id="rwn" placeholder="t.ex. Dragoneer Investment Group"></label>
   <label class="fld"><span>Nyckelord (del av SEC-namnet)</span><input id="rwk" placeholder="t.ex. DRAGONEER"></label>
+  <label class="fld"><span>Svensk fond – del av fondnamnet hos FI (lämna tomt för SEC-förvaltare)</span><input id="rwfi" placeholder="t.ex. Chelverton Global Tech"></label>
   <button class="btn wide" id="rwadd">Lägg till</button><button class="btn wide" id="rwsave" style="margin-top:8px">Spara till repot</button>`;
   const wire=()=>{$("#shb").querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{L.splice(+b.dataset.rm,1);$("#shb").innerHTML=render();wire()});
-    $("#rwadd").onclick=()=>{const nm=($("#rwn").value||"").trim(),k=($("#rwk").value||nm.split(/[ ,]/)[0]).trim().toUpperCase();if(!nm){toast("Ange namn");return}L.push({n:nm,key:k});$("#shb").innerHTML=render();wire()};
+    $("#rwadd").onclick=()=>{const nm=($("#rwn").value||"").trim(),k=($("#rwk").value||nm.split(/[ ,]/)[0]).trim().toUpperCase(),fi=($("#rwfi").value||"").trim();if(!nm){toast("Ange namn");return}L.push(fi?{n:nm,fi:fi,key:k}:{n:nm,key:k});$("#shb").innerHTML=render();wire()};
     $("#rwsave").onclick=async()=>{try{$("#rwsave").textContent="Sparar…";await ghPut("radar_watch.json",JSON.stringify({managers:L},null,2),sha,"Förvaltarlista: "+L.length+" förvaltare");closeSheet();toast("Sparat – gäller från nästa radarkörning");if(confirm("Kör radarn nu? (tar ca 15 minuter)"))runWf("radar.yml")}catch(e){toast("Kunde inte spara: "+e.message.slice(0,60));$("#rwsave").textContent="Spara till repot"}}};
   sheet(render(),wire)}
 /* ---------- RIKTKURSER OCH ANALYTIKERREVIDERINGAR (SPEC § 12 – information, styr inget; arbetslista 6, 2026-11-16) ----------
@@ -3734,13 +3735,13 @@ function rInvPage(cur,dd){const hl=(cur.holdings||[]).slice().sort((a,b)=>(b.w||
   view(`${topbar(null)}${dd}
   <div class="mod"><div class="mh"><h2>SENASTE RAPPORT</h2></div>
   ${ark?`<div class="kvr"><span>Innehav per</span><b>${esc(cur.asof||"–")}</b></div><div class="kvr"><span>Positioner</span><b>${cur.n_pos||hl.length}</b></div><div class="kvr"><span>Senaste dagen</span><b>${cnt("köp")} köp · ${cnt("sälj")} sälj</b></div><div class="kvr"><span>Källa</span><b>ARK:s dagliga fondfiler</b></div>`
-  :`<div class="kvr"><span>Period</span><b>${qLabel(cur.period)} · inlämnad ${dMon(cur.filed)}</b></div><div class="kvr"><span>Portföljvärde</span><b>${cur.value_musd>=1000?f(cur.value_musd/1000,0)+" mdr":f(cur.value_musd||0,0)+" M"} USD · ${cur.n_pos||hl.length} innehav</b></div><div class="kvr"><span style="flex:none">Mot föregående</span><b>${cnt("ny")} nya · ${cnt("ökat")} ökade<br>${cnt("minskat")} minskade · ${cnt("ut")} ut</b></div><div class="kvr"><span>Eftersläpning</span><b>13F släpar upp till 45 dagar</b></div>`}
+  :`<div class="kvr"><span>Period</span><b>${qLabel(cur.period)} · inlämnad ${dMon(cur.filed)}</b></div><div class="kvr"><span>Portföljvärde</span><b>${cur.value_musd>=1000?f(cur.value_musd/1000,0)+" mdr":f(cur.value_musd||0,0)+" M"} ${cur.ccy||"USD"} · ${cur.n_pos||hl.length} innehav</b></div><div class="kvr"><span style="flex:none">Mot föregående</span><b>${cnt("ny")} nya · ${cnt("ökat")} ökade<br>${cnt("minskat")} minskade · ${cnt("ut")} ut</b></div><div class="kvr"><span>Eftersläpning</span><b>13F släpar upp till 45 dagar</b></div>`}
   ${cur.stale?`<div class="kvr"><span>Status</span><b class="dn">lämnar inte längre – räknas inte i signalerna</b></div>`:""}${cur.err?`<div class="k dn" style="font-size:12px">${esc(cur.err)}</div>`:""}${cur.note?`<div class="k dn" style="font-size:12px">${esc(cur.note)}</div>`:""}</div>
   <div class="mod"><div class="mh"><h2>HÄNDELSER · MOT TOPP 20 OCH INNEHAV</h2></div>${rel.length?rel.map(evRow).join(""):`<div class="k mu" style="font-size:12px">Inga ${ark?"rörelser":"ändringar"} i aktier som ägs eller ligger i topp 20.</div>`}
   ${rest.length?(showAll?rest.map(evRow).join(""):"")+`<div class="more" data-act="revall">${showAll?"Visa färre":`Visa alla ${ev.length} händelser`} ${showAll?IC.d.replace("<svg",'<svg style="transform:rotate(180deg)"'):IC.d}</div>`:""}</div>
   <div class="mod"><div class="mh"><h2>STÖRSTA INNEHAV</h2></div>${hlShow.map(h=>{const t=h.t&&S[rCanon(h.t)]?rCanon(h.t):null;return`<div class="rrow" ${t?`data-act="gostock" data-t="${esc(t)}"`:""}><span class="rt">${t?esc(S[t].d):esc(h.t||(h.n||"?").slice(0,14))}</span><span class="rk mu">${f(h.w,1)} %${h.kind&&!["innehav","oförändrat"].includes(h.kind)?` · <span class="${["ny","ökat"].includes(h.kind)?"up":"dn"}">${esc(h.kind)}</span>`:""}</span><span class="rp">${t?tagOf(t):""}</span><span class="chev">${t?IC.r:""}</span></div>`}).join("")||'<div class="k mu">Inga innehav lästa.</div>'}
   ${hl.length>5?`<div class="more" data-act="rhall">${Ui.rhall?"Visa färre":`Visa alla ${hl.length}`} ${Ui.rhall?IC.d.replace("<svg",'<svg style="transform:rotate(180deg)"'):IC.d}</div>`:""}</div>
-  <div class="mod"><div class="mh"><h2>OM FÖRVALTAREN</h2></div><div class="k mu" style="font-size:13px;line-height:1.45">${ark?"ARK Invests aktiva fonder; dagens innehavsfil mot gårdagens.":"Källa: SEC EDGAR 13F-HR, jämförd med föregående kvartal: nya innehav, ökningar och minskningar, avslutade."} Information – styr inget i förslaget (SPEC § 12).</div>
+  <div class="mod"><div class="mh"><h2>OM FÖRVALTAREN</h2></div><div class="k mu" style="font-size:13px;line-height:1.45">${ark?"ARK Invests aktiva fonder; dagens innehavsfil mot gårdagens.":cur.kind==="fi"?"Källa: Finansinspektionens kvartalsvisa fondinnehav (svensk värdepappersfond), jämfört med föregående kvartal: nya innehav, ökningar och minskningar, avslutade. Publiceras ca två månader efter kvartalsskiftet; värden i SEK."+(cur.cash_pct!=null?" Likvida medel "+f(cur.cash_pct,1)+" %.":"")+(cur.shorts&&cur.shorts.length?" Korta positioner ("+cur.shorts.length+"): "+cur.shorts.slice(0,8).map(x=>x.t||x.n).join(", ")+" – räknas inte som köp/sälj.":""):"Källa: SEC EDGAR 13F-HR, jämförd med föregående kvartal: nya innehav, ökningar och minskningar, avslutade."} Information – styr inget i förslaget (SPEC § 12).</div>
   <div class="kvr"><span>Status</span><b class="${cur.stale?"dn":"up"}">${cur.stale?"inaktiv":"aktiv"} · ${inv.indexOf(cur)+1} av ${inv.length}</b></div>${cur.cik?`<div class="kvr"><span>CIK</span><b>${cur.cik}</b></div>`:""}</div>
   <div class="acts" style="margin-top:4px"><button class="btn sm ghost" data-act="radarwatch">Förvaltare att skugga</button>${runLink("radar.yml","Kör radarn nu ›")}</div>`)}
 function vRadar(arg){
@@ -3784,7 +3785,7 @@ function vRadarStock(t){const s=S[t];if(!s){location.hash="#/radar";return}const
   <div class="mod"><div class="mh"><h2>HÄNDELSER</h2></div>${items.length?rDetail({t,items,hold:[]}):'<div class="k mu">Inga radarhändelser för aktien.</div>'}</div>
   <div class="acts" style="margin-top:4px"><button class="btn sm ghost" data-go="#/stock/${enc(t)}">Aktiekortet</button><button class="btn sm ghost" data-go="#/chart/${enc(t)}">Graf</button></div>`)}
 function radarInfoSheet(){sheet(`<h3>Om radarn</h3><p class="mu" style="font-size:13px">Radarn visar vad utvalda institutioner gör – inget mer. Modellens rankning, köp och sälj påverkas inte av den (SPEC § 12). Källor:</p>
-<ul class="mu" style="font-size:12.5px;padding-left:18px"><li><b>13F</b> – kvartalsrapporter till SEC från förvaltarna i listan. Jämför senaste rapporten med den föregående: nya innehav, ökningar/minskningar över 20 %, avslutade. Släpar upp till 45 dagar.</li><li><b>13D/13G</b> – anmälningar om ägande ≥ 5 % i bolag i universumet, senaste 60 dagarna.</li><li><b>ARK</b> – ARK Invests dagliga innehavsfiler, dagens mot gårdagens.</li><li><b>Insyn</b> – Finansinspektionens insynsregister (Norden) och SEC:s Form 4 (USA): insiders köp och sälj på marknaden senaste 14 dagarna, bara bolag i universumet. Flera insiders som köper samtidigt ("klusterköp") är den insidersignal som har stöd i forskningen; räknas som "insyn N köp" i översikten.</li></ul>
+<ul class="mu" style="font-size:12.5px;padding-left:18px"><li><b>13F</b> – kvartalsrapporter till SEC från förvaltarna i listan. Jämför senaste rapporten med den föregående: nya innehav, ökningar/minskningar över 20 %, avslutade. Släpar upp till 45 dagar.</li><li><b>FI-rapport</b> – svenska värdepappersfonder i listan (t.ex. Finserve Chelverton) ur Finansinspektionens kvartalsvisa fondinnehav, jämförda på samma sätt; publiceras ca två månader efter kvartalsskiftet. Väger som 13F i stödet.</li><li><b>13D/13G</b> – anmälningar om ägande ≥ 5 % i bolag i universumet, senaste 60 dagarna.</li><li><b>ARK</b> – ARK Invests dagliga innehavsfiler, dagens mot gårdagens.</li><li><b>Insyn</b> – Finansinspektionens insynsregister (Norden) och SEC:s Form 4 (USA): insiders köp och sälj på marknaden senaste 14 dagarna, bara bolag i universumet. Flera insiders som köper samtidigt ("klusterköp") är den insidersignal som har stöd i forskningen; räknas som "insyn N köp" i översikten.</li></ul>
 <p class="mu" style="font-size:12.5px">Förvaltarlistan ändras med knappen "Förvaltare att skugga" längst ner i översikten. Översikten visar aktier där flera investerare gjort samma sak, de senaste rörelserna och ett kort per investerare med de tre största innehaven; välj en investerare i rullistan för hela innehavslistan med vikter. Aktiens egen radarsida ("Mer ›") visar vilka som äger den och alla händelser – det är där modellens kandidater kan stämmas av mot institutionerna. Listan sparas i <b>radar_watch.json</b> i repot (namn + nyckelord; CIK slås upp automatiskt). "Institutionellt stöd" i transaktionsloggen = köpliknande händelse utan säljliknande senaste 90 dagarna.</p>`)}
 function planApplySheet(pid,i){
   const p=getP(pid),it=p&&p.plan&&p.plan.items[i];if(!it)return;

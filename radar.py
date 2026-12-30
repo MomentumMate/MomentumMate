@@ -418,6 +418,87 @@ def fi_insyn(S, by_name, isin_map, days=14):
     return out
 
 # ---------------------------------------------------------------- huvud
+_FI_ZIP_CACHE = {}
+def fi_fund_zip(f):
+    """Hämtar och cachar en av FI:s kvartalsfiler (ca 6,5 MB, alla svenska värdepappersfonder)."""
+    import zipfile
+    if f["fn"] not in _FI_ZIP_CACHE:
+        r = requests.get(f["url"], headers={"User-Agent": UA["User-Agent"]}, timeout=180); r.raise_for_status()
+        _FI_ZIP_CACHE[f["fn"]] = zipfile.ZipFile(io.BytesIO(r.content))
+    return _FI_ZIP_CACHE[f["fn"]]
+
+def fi_parse_fund(raw):
+    """En fonds kvartals-XML (schemas.fi.se/publika/vardepappersfonder) → period, namn, ISIN, förmögenhet, positioner per ISIN."""
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(raw)
+    def tx(el, tag):
+        for e in el.iter():
+            if e.tag.split("}")[-1] == tag: return (e.text or "").strip()
+        return ""
+    out = {"period": tx(root, "Kvartalsslut"), "name": tx(root, "Fond_namn"), "isin": tx(root, "Fond_ISIN-kod"),
+           "nav": float(tx(root, "Fondförmögenhet") or 0), "cash": float(tx(root, "Likvida_medel") or 0), "pos": {}, "shorts": {}}
+    for el in root.iter():
+        if el.tag.split("}")[-1] != "FinansielltInstrument": continue
+        isin = tx(el, "ISIN-kod_instrument"); nm = tx(el, "Instrumentnamn")
+        if not isin and not nm: continue
+        try: sh = float(tx(el, "Antal") or 0)
+        except ValueError: sh = 0.0
+        try: v = float(tx(el, "Marknadsvärde_instrument") or 0)
+        except ValueError: v = 0.0
+        try: w = float(tx(el, "Andel_av_fondförmögenhet_instrument") or 0)
+        except ValueError: w = 0.0
+        row = {"n": nm, "s": abs(sh), "v": abs(v), "w": abs(w), "ccy": tx(el, "Valuta"), "land": tx(el, "Landkod_Emittent"), "slag": tx(el, "Tillgångsslag_enligt_LVF_5_kap")}
+        key = isin or nm
+        (out["shorts"] if sh < 0 else out["pos"])[key] = row
+    return out
+
+def manager_fi(m, isin_map, by_name):
+    """Svensk fond ur FI:s kvartalsvisa fondinnehav (ärende #8, 2026-12-30). m["fi"] = del av fondnamnet i FI:s fil. Samma form som manager_13f."""
+    files = fi_fund_files()
+    if not files: return {"n": m["n"], "fi": m["fi"], "err": "FI:s lista över kvartalsfiler kunde inte läsas"}
+    tables, meta = [], []
+    for f in files[:2]:
+        z = fi_fund_zip(f)
+        hit = [n for n in z.namelist() if m["fi"].lower() in n.split("\\")[-1].lower() and n.lower().endswith(".xml")]
+        if not hit: tables.append(None); meta.append(None); continue
+        tables.append(fi_parse_fund(z.read(hit[0]))); meta.append(f)
+    if not tables[0]: return {"n": m["n"], "fi": m["fi"], "err": f"ingen fond med '{m['fi']}' i FI:s senaste kvartalsfil"}
+    cur, prev = tables[0], tables[1]
+    fn_ts = re.search(r"(\d{4}-\d{2}-\d{2})", meta[0]["fn"]); filed = fn_ts.group(1) if fn_ts else TODAY.isoformat()
+    out = {"n": cur["name"] or m["n"], "fi": m["fi"], "fund_isin": cur["isin"], "src": "FI", "ccy": "SEK", "filed": filed, "period": cur["period"],
+           "n_pos": len(cur["pos"]), "value_musd": round(cur["nav"] / 1e6), "cash_pct": round(cur["cash"] / cur["nav"] * 100, 1) if cur["nav"] else None,
+           "note": "Källa: Finansinspektionens kvartalsvisa fondinnehav (publiceras ca två månader efter kvartalsskiftet). Värden i SEK."}
+    if cur["period"] and (TODAY - dt.date.fromisoformat(cur["period"])).days > 200: out["stale"] = True
+    tot = cur["nav"] or sum(r["v"] for r in cur["pos"].values()) or 1.0
+    def tick(isin, nm):
+        return isin_map.get(isin) or by_name.get(norm_name(nm)) or ""
+    ev, hold = [], []
+    for k, r in cur["pos"].items():
+        if r["slag"] and "Värdepapper" not in r["slag"] and "Fondandel" not in r["slag"]: pass
+        t = tick(k, r["n"]); w = r["v"] / tot * 100
+        p = prev["pos"].get(k) if prev else None
+        if prev is None: kind = "innehav"
+        elif p is None or p["s"] < r["s"] * 0.05: kind = "ny"
+        elif p["s"] > 0 and r["s"] > p["s"] * 1.2: kind = "ökat"
+        elif p["s"] > 0 and r["s"] < p["s"] * 0.8: kind = "minskat"
+        else: kind = "oförändrat"
+        row = {"t": t, "n": r["n"], "kind": kind, "w": round(w, 2), "v": round(r["v"] / 1e6, 1), "sh": r["s"], "psh": (p["s"] if p else None), "ccy": r["ccy"]}
+        hold.append(row)
+        if kind in ("ny", "ökat", "minskat"): ev.append(row)
+    if prev:
+        for k, p in prev["pos"].items():
+            if k not in cur["pos"]: ev.append({"t": tick(k, p["n"]), "n": p["n"], "kind": "ut", "w": 0, "v": 0, "sh": 0, "psh": p["s"]})
+    order = {"ny": 0, "ökat": 1, "ut": 2, "minskat": 3}
+    ev.sort(key=lambda e: (order.get(e["kind"], 9), -e["w"])); hold.sort(key=lambda e: -e["w"])
+    out["events"] = ev[:120]; out["holdings"] = hold[:60]; out["top3"] = hold[:3]
+    if cur["shorts"]:
+        out["shorts"] = sorted([{"t": tick(k, r["n"]), "n": r["n"], "w": round(r["v"] / tot * 100, 2), "sh": r["s"]} for k, r in cur["shorts"].items()], key=lambda e: -e["w"])[:40]
+        out["note"] += f" Fonden har {len(cur['shorts'])} korta positioner (visas separat, räknas inte som köp/sälj)."
+    unmapped = sum(1 for h in hold if not h["t"])
+    if unmapped: out["unmapped"] = unmapped
+    return out
+
+
 def main():
     S, by_name, isin_map = load_universe()
     own = own_tickers()
@@ -430,12 +511,13 @@ def main():
     managers = []
     for m in watch:
         try:
-            res = manager_13f(m, cache); managers.append(res)
+            res = manager_fi(m, isin_map, by_name) if m.get("fi") else manager_13f(m, cache); managers.append(res)
             log(f"  13F {res['n']}: " + (res.get("err") or f"{res.get('period')} ({res.get('n_pos')} positioner, {res.get('value_musd')} MUSD, {len(res.get('events', []))} händelser)"))
         except Exception as e:
             managers.append({"n": m["n"], "cik": m.get("cik"), "err": str(e)[:80]}); log(f"  13F {m['n']}: FEL {str(e)[:80]}")
     json.dump(cache, open(CUSIP_CACHE, "w", encoding="utf-8"), separators=(",", ":"))
-    src["13F"] = {"ok": sum(1 for m in managers if not m.get("err")), "n": len(managers)}
+    src["13F"] = {"ok": sum(1 for m in managers if not m.get("err") and not m.get("fi")), "n": sum(1 for m in managers if not m.get("fi"))}
+    if any(m.get("fi") for m in managers): src["FI"] = {"ok": sum(1 for m in managers if m.get("fi") and not m.get("err")), "n": sum(1 for m in managers if m.get("fi"))}
 
     # 13D/13G
     try:
@@ -474,7 +556,7 @@ def main():
         if t and t in S: by.setdefault(t, []).append(e)
     for m in managers:
         for e in m.get("events", []):
-            if e["kind"] in ("ny", "ökat", "minskat", "ut"): add(e["t"], {"src": "13F", "who": m["n"], "kind": e["kind"], "date": m.get("filed"), "w": e["w"]})
+            if e["kind"] in ("ny", "ökat", "minskat", "ut"): add(e["t"], {"src": "FI" if m.get("fi") else "13F", "who": m["n"], "kind": e["kind"], "date": m.get("filed"), "w": e["w"]})
     for e in f13: add(e["t"], {"src": "13DG", "who": e.get("who") or e["form"], "kind": "anmälan ≥ 5 %", "date": e["date"], "form": e["form"]})
     for e in trades: add(e["t"], {"src": "ARK", "who": e["fund"], "kind": e["kind"], "date": e["date"], "d": e["d"], "w": e["w"]})
     for e in insyn: add(e["t"], {"src": "INSYN", "who": e["who"], "kind": e["kind"], "date": e["date"], "amt": e["amt"], "ccy": e["ccy"]})
@@ -488,7 +570,7 @@ def main():
         funds.append({"id": fund, "n": "ARK " + fund, "kind": "ark", "asof": v.get("asof"), "n_pos": len(hl), "holdings": hl[:60], "top3": hl[:3],
                       "events": [e for e in trades if e["fund"] == fund][:60], "stale": bool(old),
                       "note": "Filen på ark-funds.com har inte uppdaterats sedan dess – fonden räknas inte i signalerna" if old else None})
-    for m in managers: m["id"] = f"m{m.get('cik') or m['n']}"; m["kind"] = "13f"
+    for m in managers: m["id"] = f"m{m.get('cik') or m['n']}"; m["kind"] = "fi" if m.get("fi") else "13f"
     # konsensus: aktier där flera investerare gjort samma sak (13F senaste rapport, ARK senaste dag, 13D/13G)
     cons = {}
     def c_add(t, who, side, date):
@@ -570,7 +652,23 @@ def fi_fund_probe(needle="Chelverton"):
                 except Exception: pass
             i = (txt or "").lower().find(needle.lower()); print((txt or "")[max(0, i - 3000):i + 3000])
 
+
+def fi_fund_test():
+    """Provkör FI-fonderna i radar_watch.json utan att skriva radar.json."""
+    S, by_name, isin_map = load_universe()
+    watch = jload("radar_watch.json", {}).get("managers") or []
+    for m in [x for x in watch if x.get("fi")]:
+        res = manager_fi(m, isin_map, by_name)
+        if res.get("err"): log(f"FI {m['n']}: FEL {res['err']}"); continue
+        log(f"FI {res['n']} ({res.get('fund_isin')}): period {res['period']}, publicerad {res['filed']}, {res['n_pos']} positioner, {res['value_musd']} MSEK, kassa {res.get('cash_pct')} %, {len(res['events'])} händelser, omatchade tickers {res.get('unmapped', 0)}")
+        log("  topp: " + "; ".join(f"{h['t'] or '?'} {h['n'][:22]} {h['w']} % ({h['kind']})" for h in res["holdings"][:12]))
+        log("  händelser: " + "; ".join(f"{e['kind']} {e['t'] or e['n'][:18]} {e['w']} %" for e in res["events"][:20]))
+        if res.get("shorts"): log("  korta: " + "; ".join(f"{x['t'] or x['n'][:18]} {x['w']} %" for x in res["shorts"][:12]))
+        miss = [h["n"] for h in res["holdings"] if not h["t"]]
+        if miss: log("  omatchade: " + "; ".join(miss[:15]))
+
 if __name__ == "__main__":
     if "--filings" in sys.argv: probe_filings(sys.argv[sys.argv.index("--filings") + 1])
+    elif "--fitest" in sys.argv: fi_fund_test()
     elif "--fiprobe" in sys.argv: fi_fund_probe(sys.argv[sys.argv.index("--fiprobe") + 1] if len(sys.argv) > sys.argv.index("--fiprobe") + 1 else "Chelverton")
     else: main()

@@ -13,6 +13,9 @@ on:
       fi:
         description: "Sök fond i FI:s kvartalsvisa fondinnehav (t.ex. Chelverton) – visar filformatet"
         required: false
+      fitest:
+        description: "Provkör FI-fonderna i radar_watch.json (skriv 'ja')"
+        required: false
 
 jobs:
   probe:
@@ -39,4 +42,8 @@ jobs:
         run: python radar.py --fiprobe "$FI"
         env:
           FI: ${{ github.event.inputs.fi }}
+          RADAR_CONTACT: ${{ secrets.RADAR_CONTACT }}
+      - if: github.event.inputs.fitest != ''
+        run: python radar.py --fitest
+        env:
           RADAR_CONTACT: ${{ secrets.RADAR_CONTACT }}
