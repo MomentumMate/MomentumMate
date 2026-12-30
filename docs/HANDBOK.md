@@ -192,6 +192,7 @@ Kandidater över alla marknader; knapparna **Kandidater** (alla 5 + nästan-kand
 - Radarn är information. Som avgörare inom topp 20 testas den tidigast 2027 (kräver ett års egen logg).
 
 ### Nyheter
+Mate-arket (tryck på figuren) har fliken **Nyheter**: innehavens nyheter nyast först med klockslag, NY-märkning för det som kommit sedan fliken senast öppnades – samma underlag som notisen "Nyheter om innehav" (2026-12-30).
 Rullistan Alla nyheter / Svenska källor, flikarna **Alla / Innehav / Kandidater / Marknad**, grupperat per dag; i *Alla* varvas innehav, kandidater och marknad inom varje dag (2026-12-29) så att inget flöde fyller sidan ensamt. Varje nyhet: ticker + ÄGS/KANDIDAT eller MARKNAD · klockslag, rubrik, källa; tryck öppnar källan. Svenska källor (DI/Dagens industri, EFN, Placera, Privata Affärer, Börskollen, Realtid, SVT, DN, Nordnet, Investing.com Sverige, MarketScreener Sverige, Google News börsen) garanteras 30 av 80 platser i flödet.
 
 ### Sök
