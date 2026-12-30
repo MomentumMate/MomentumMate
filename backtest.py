@@ -477,9 +477,13 @@ LAST_DIAG = {"snap": [], "exits": []}   # diagnostik från senaste run() med cfg
 def run(close, vol, cfg, vix=None):
     LAST_DIAG["snap"] = []; LAST_DIAG["exits"] = []
     """Simulerar strategin. Returnerar kapitalkurva och nyckeltal."""
-    sc, _ = score_panel(close, vol, cfg)
+    sc, M121P = score_panel(close, vol, cfg)
     # ---- Tester 2026-11-23 (TESTPLAN_3.0 T9/T10) ----
     SIG60 = close.pct_change().rolling(60, min_periods=40).std() * math.sqrt(252)
+    # ---- T17 (2026-12-30): köpfilter – samma villkor vid köp som i hållregeln; diagnostik i A ----
+    S50P = close.rolling(50, min_periods=40).mean()
+    if cfg.get("buy_m121"): sc = sc.where(M121P > 0)          # T17-a: 12-1 (kalender) måste vara > 0 för att köpas
+    if cfg.get("buy_s50"):  sc = sc.where(close > S50P)       # T17-b: kursen måste ligga över SMA50 för att köpas
     if cfg.get("vol_cap"):          # T9: aktier med årsvolatilitet (60 d) över taket får inte köpas
         sc = sc.where(~(SIG60 > cfg["vol_cap"]))
     if cfg.get("tie_mode"):         # T10: avgörare vid (nästan) lika poäng – jämnaste eller lugnaste först i stället för brantaste
@@ -585,7 +589,7 @@ def run(close, vol, cfg, vix=None):
     # Dagsomsättning (20 d) i kronor per aktie – för slippage och rapport. Räknas bara när den behövs.
     ADV = ((close * vol).rolling(20, min_periods=12).mean() * pd.Series({t: fx_sek(t) for t in close.columns})
            if (cfg.get("slip") or cfg.get("report_adv")) and vol is not None else None)
-    X = LAST_DIAG["x"] = {"cost": 0.0, "slip": 0.0, "traded": 0.0, "adv_buy": [], "vol_buy": []}   # enheter: andel av startkapital
+    X = LAST_DIAG["x"] = {"cost": 0.0, "slip": 0.0, "traded": 0.0, "adv_buy": [], "vol_buy": [], "b_n": 0, "b_m0": 0, "b_u50": 0, "m0_first": 0, "m0_ret": [], "ok_ret": [], "u50_ret": []}   # enheter: andel av startkapital
     cur_i = [0]
     def fee(val_units, t, side):
         """val_units är positionens andel av kapitalet (1.0 = hela). Returnerar samma enhet.
@@ -738,6 +742,9 @@ def run(close, vol, cfg, vix=None):
                     else: h["cbad"] = 0
                     if h["cbad"] >= cfg.get("confirm_days", 5): why = bad
                 if why:
+                    if h.get("m0") and why == "12-1 negativt" and held_days <= 40: X["m0_first"] += 1
+                    (X["m0_ret"] if h.get("m0") else X["ok_ret"]).append(px / h["px"] - 1)
+                    if h.get("u50"): X["u50_ret"].append(px / h["px"] - 1)
                     if cfg.get("diag"): LAST_DIAG["exits"].append((d, t, why, held_days, px / h["px"] - 1))
                     pf = fpx(t, i, px)
                     cash += h["sh"] * pf - fee(h["sh"] * pf, t, "sell"); hold_days.append(held_days); trades.append((why, t, d)); del hold[t]
@@ -850,7 +857,7 @@ def run(close, vol, cfg, vix=None):
                     cash -= amt
                     if ADV is not None: X["adv_buy"].append(float(ADV.iat[i, close.columns.get_loc(t)]))
                     _v = SIG60.iat[i, close.columns.get_loc(t)]; X["vol_buy"].append(float(_v)) if _v == _v else None
-                    hold[t] = {"sh": sh, "px": px, "peak": px, "i": i}; trades.append(("buy", t, d))
+                    hold[t] = {"sh": sh, "px": px, "peak": px, "i": i, "m0": bool(M121P.iat[i, close.columns.get_loc(t)] <= 0) if M121P.iat[i, close.columns.get_loc(t)] == M121P.iat[i, close.columns.get_loc(t)] else False, "u50": bool(px < S50P.iat[i, close.columns.get_loc(t)]) if S50P.iat[i, close.columns.get_loc(t)] == S50P.iat[i, close.columns.get_loc(t)] else False}; X["b_m0"] += 1 if hold[t]["m0"] else 0; X["b_u50"] += 1 if hold[t]["u50"] else 0; X["b_n"] += 1; trades.append(("buy", t, d))
 
         # --- ombalansering ---
         if d in rebs:
@@ -992,7 +999,7 @@ def run(close, vol, cfg, vix=None):
                         cash -= amt
                         if ADV is not None: X["adv_buy"].append(float(ADV.iat[i, close.columns.get_loc(t)]))
                         _v = SIG60.iat[i, close.columns.get_loc(t)]; X["vol_buy"].append(float(_v)) if _v == _v else None
-                        hold[t] = {"sh": sh, "px": px, "peak": px, "i": i}; trades.append(("buy", t, d))
+                        hold[t] = {"sh": sh, "px": px, "peak": px, "i": i, "m0": bool(M121P.iat[i, close.columns.get_loc(t)] <= 0) if M121P.iat[i, close.columns.get_loc(t)] == M121P.iat[i, close.columns.get_loc(t)] else False, "u50": bool(px < S50P.iat[i, close.columns.get_loc(t)]) if S50P.iat[i, close.columns.get_loc(t)] == S50P.iat[i, close.columns.get_loc(t)] else False}; X["b_m0"] += 1 if hold[t]["m0"] else 0; X["b_u50"] += 1 if hold[t]["u50"] else 0; X["b_n"] += 1; trades.append(("buy", t, d))
                 # Extra platser (test 2026-11-04): kassa som blivit över när eftersläntrare INTE fylls på
                 # får köpa nya topp-N-aktier utöver målantalet, högst rw_extra stycken.
                 if cfg.get("rw_extra") and cash > 0 and len(row) >= cfg["n"]:
@@ -1005,7 +1012,7 @@ def run(close, vol, cfg, vix=None):
                         amt = min(target, cash); px = fpx(t, i, px)
                         sh = (amt - fee(amt, t, "buy")) / px
                         cash -= amt
-                        hold[t] = {"sh": sh, "px": px, "peak": px, "i": i}; trades.append(("buy", t, d))
+                        hold[t] = {"sh": sh, "px": px, "peak": px, "i": i, "m0": bool(M121P.iat[i, close.columns.get_loc(t)] <= 0) if M121P.iat[i, close.columns.get_loc(t)] == M121P.iat[i, close.columns.get_loc(t)] else False, "u50": bool(px < S50P.iat[i, close.columns.get_loc(t)]) if S50P.iat[i, close.columns.get_loc(t)] == S50P.iat[i, close.columns.get_loc(t)] else False}; X["b_m0"] += 1 if hold[t]["m0"] else 0; X["b_u50"] += 1 if hold[t]["u50"] else 0; X["b_n"] += 1; trades.append(("buy", t, d))
         eq.append(value(i)); eqdates.append(d)
 
     e = pd.Series(eq, index=pd.DatetimeIndex(eqdates)).dropna()
@@ -1757,6 +1764,11 @@ def main():
         if which in ("volcap", "t9"):
             VAR["--- T9 volatilitetstak vid köp: årsvolatilitet (60 d) över taket får inte köpas ---"] = None
             for vc in (0.80, 1.00, 1.20): VAR[f"T9-{int(vc*100)}. A + inga köp över {int(vc*100)} % volatilitet"] = dict(M2, vol_cap=vc)
+        if which in ("buyfilter", "t17"):
+            VAR["--- T17 köpfilter: samma villkor vid köp som i hållregeln (2026-12-30) ---"] = None
+            VAR["T17-a. Köp bara om 12-1 > 0"] = dict(M2, buy_m121=True)
+            VAR["T17-b. Köp bara om kurs > SMA50"] = dict(M2, buy_s50=True)
+            VAR["T17-c. Båda"] = dict(M2, buy_m121=True, buy_s50=True)
         if which in ("steady", "t10"):
             VAR["--- T10 jämna trender: avgörare bland aktier med (nästan) lika poäng ---"] = None
             VAR["T10-a. Jämnast trend (R² 120 d) först i stället för brantast"] = dict(M2, tie_m121=False, tie_mode="r2")
@@ -1782,6 +1794,13 @@ def main():
             e, tr, hd = run(sub, subv, cfg); st_ = stats(e, tr, y2, hd)
             vb = LAST_DIAG["x"].get("vol_buy") or []
             if vb: st_["median_vol_vid_köp_%"] = round(float(np.nanmedian(vb)) * 100, 1)
+            xx = LAST_DIAG["x"]
+            if xx.get("b_n"):
+                st_["T17_diag"] = {"köp": xx["b_n"], "köp_med_12-1≤0": xx["b_m0"], "köp_under_SMA50": xx["b_u50"],
+                                   "12-1≤0_sålda_vid_första_prövningen": xx["m0_first"],
+                                   "median_avk_12-1≤0_%": round(float(np.median(xx["m0_ret"])) * 100, 1) if xx["m0_ret"] else None,
+                                   "median_avk_övriga_%": round(float(np.median(xx["ok_ret"])) * 100, 1) if xx["ok_ret"] else None,
+                                   "median_avk_under_SMA50_%": round(float(np.median(xx["u50_ret"])) * 100, 1) if xx["u50_ret"] else None}
             return st_, e
         for nm, over in VAR.items():
             if over is None: print(f"\n   {nm}"); continue
@@ -1798,6 +1817,7 @@ def main():
                 print(f"   {nm:<70}{st['CAGR_%']:>7} %  Sharpe {st['Sharpe']}  Calmar {st['Calmar']}  nedgång {st['max_nedgång_%']} %  köp/år {st['köp_per_år']:>5}"
                       f"  | halvor Sharpe {h1.get('Sharpe')} / {h2.get('Sharpe')}  | dubbla {dk.get('CAGR_%')} % {dk.get('Sharpe')} {dk.get('Calmar')}  | Q+1 {q1.get('CAGR_%')} % {q1.get('Sharpe')} {q1.get('Calmar')}"
                       f"  utgångar {st.get('utgångar')}  vol vid köp {st.get('median_vol_vid_köp_%')} %")
+                if st.get("T17_diag"): print(f"      T17-diagnostik: {st['T17_diag']}")
             except Exception as ex:
                 print(f"   {nm:<70} FEL {str(ex)[:80]}"); res[nm] = {"fel": str(ex)[:120]}
         # --- prövning mot beslutsregeln ---
