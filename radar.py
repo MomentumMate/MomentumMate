@@ -522,6 +522,55 @@ def probe_filings(arg):
         if "13F" in rec["form"][i]:
             print(f"  {rec['form'][i]:10s} inlämnad {rec['filingDate'][i]} period {rec.get('reportDate', [''] * 999)[i]} {rec['accessionNumber'][i]}")
 
+
+# ---- FI:s kvartalsvisa fondinnehav (svenska värdepappersfonder) – sond 2026-12-30, ärende #8 ----
+FI_FUNDS_URL = "https://fi.se/en/our-registers/quarterly-fund-holdings"
+
+def fi_fund_files():
+    """Lista FI:s zip-filer (nyaste först) ur registersidan."""
+    r = requests.get(FI_FUNDS_URL, headers={"User-Agent": UA["User-Agent"]}, timeout=60); r.raise_for_status()
+    names = sorted(set(re.findall(r"Fondinnehav[_ ](\d{4})Q(\d)[_ ]([\d-]+ [\d.]+)\.zip", r.text)), reverse=True)
+    out = []
+    for y, q, ts in names:
+        fn = f"Fondinnehav_{y}Q{q}_{ts}.zip"
+        out.append({"year": int(y), "q": int(q), "fn": fn, "url": "https://fi.se/FondInnehavLista/download?filnamn=" + requests.utils.quote(fn)})
+    return out
+
+def fi_fund_probe(needle="Chelverton"):
+    import zipfile
+    files = fi_fund_files()
+    log(f"FI fondinnehav: {len(files)} filer; nyaste {files[:3]}")
+    if not files: return
+    r = requests.get(files[0]["url"], headers={"User-Agent": UA["User-Agent"]}, timeout=180); r.raise_for_status()
+    z = zipfile.ZipFile(io.BytesIO(r.content)); names = z.namelist()
+    log(f"  {files[0]['fn']}: {len(r.content)} byte, {len(names)} poster; exempel {names[:5]}")
+    hits = [n for n in names if needle.lower() in n.lower()]
+    log(f"  filnamn med '{needle}': {hits[:10]}")
+    cand = hits or names[:1]
+    for n in cand[:2]:
+        raw = z.read(n); txt = None
+        for enc in ("utf-8-sig", "utf-16", "cp1252"):
+            try: txt = raw.decode(enc); break
+            except Exception: pass
+        log(f"  --- {n} ({len(raw)} byte) ---"); print((txt or "")[:4000])
+    if not hits:
+        # sök i innehållet
+        found = []
+        for n in names:
+            try: raw = z.read(n)
+            except Exception: continue
+            if needle.lower().encode() in raw.lower() or needle.lower().encode("utf-16-le") in raw.lower():
+                found.append(n)
+                if len(found) >= 5: break
+        log(f"  filer vars innehåll nämner '{needle}': {found}")
+        for n in found[:1]:
+            raw = z.read(n); txt = None
+            for enc in ("utf-8-sig", "utf-16", "cp1252"):
+                try: txt = raw.decode(enc); break
+                except Exception: pass
+            i = (txt or "").lower().find(needle.lower()); print((txt or "")[max(0, i - 3000):i + 3000])
+
 if __name__ == "__main__":
     if "--filings" in sys.argv: probe_filings(sys.argv[sys.argv.index("--filings") + 1])
+    elif "--fiprobe" in sys.argv: fi_fund_probe(sys.argv[sys.argv.index("--fiprobe") + 1] if len(sys.argv) > sys.argv.index("--fiprobe") + 1 else "Chelverton")
     else: main()

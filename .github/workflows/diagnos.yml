@@ -10,6 +10,9 @@ on:
       sec:
         description: "Förvaltare (CIK eller namn) – listar alla 13F-filings hos SEC"
         required: false
+      fi:
+        description: "Sök fond i FI:s kvartalsvisa fondinnehav (t.ex. Chelverton) – visar filformatet"
+        required: false
 
 jobs:
   probe:
@@ -31,4 +34,9 @@ jobs:
         run: python radar.py --filings "$SEC"
         env:
           SEC: ${{ github.event.inputs.sec }}
+          RADAR_CONTACT: ${{ secrets.RADAR_CONTACT }}
+      - if: github.event.inputs.fi != ''
+        run: python radar.py --fiprobe "$FI"
+        env:
+          FI: ${{ github.event.inputs.fi }}
           RADAR_CONTACT: ${{ secrets.RADAR_CONTACT }}
