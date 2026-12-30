@@ -36,7 +36,7 @@ Handelsrytm: **en gång i månaden**, på månadens sista stängning räknas fö
 | `scanner.py` | Skanningen: hämtar listor och kurser, räknar poäng, bygger `data.json`, kurshistorik per aktie (gren `hist`), daghandelslista och live-kurser (gren `live`). |
 | `backtest.py` | Backtestet (10 år, EODHD, P3-basis). Strategitester via `--strat`, paritetstest mot appen via `--tie`/`--parity`. |
 | `datacheck.py` | Daglig datakontroll → `datacheck.json`/`.md`. Rött = spärr i appen. |
-| `radar.py` | Institutionell radar (13F, 13D/G, ARK, FI-insyn, SEC Form 4) → `radar.json`, `cusip_map.json`. |
+| `radar.py` | Institutionell radar (13F, 13D/G, ARK, FI-insyn, SEC Form 4, **svenska fonder ur FI:s kvartalsvisa fondinnehav** sedan 2026-12-30) → `radar.json`, `cusip_map.json` (även ISIN-uppslag). |
 | `analysts.py` | Riktkurser och upp-/nedgraderingar (Yahoo) för hela universumet → `analysts.json`, historik i `analysts_hist.json`. |
 | `parity_test.js` | Kör appens förslagsmotor och en oberoende referens skriven från SPEC på samma data; röd körning = appen avviker från SPEC. |
 | `SPEC.md`, `TESTPLAN_2.0.md`, `TESTPLAN_3.0.md`, `STATUS.md`, `docs/HANDBOK.md` | Dokumentationen; speglas i claude.ai-projektets mapp `claude/` (där även `DESIGN_3.0.md`). |
@@ -90,6 +90,7 @@ Appen kan starta skanning, live-jobb, datakontroll, radar och uppslag direkt (kr
 | **OpenFIGI** | CUSIP → ticker | Cache i `cusip_map.json`. |
 | **ARK** | Dagliga fondinnehav | ARKW/ARKF/ARKX-filerna på ark-funds.com uppdateras inte (märkta, utanför signalerna). |
 | **FI insynsregistret** | Nordisk insyn (CSV-export, ISIN → ticker) | 14 dagar bakåt. |
+| **FI kvartalsvisa fondinnehav** | Svenska värdepappersfonders innehav per kvartal (zip med XML per fond; Finserve Chelverton m.fl. i `radar_watch.json`, fältet `fi`) | Publiceras ca två månader efter kvartalsskiftet; bara långa aktiepositioner räknas. |
 | **Google News/RSS** | Nyheter | – |
 
 ---
@@ -187,7 +188,7 @@ Kandidater över alla marknader; knapparna **Kandidater** (alla 5 + nästan-kand
 ### Radar (institutionell radar, SPEC § 12)
 - **Rullista**: Alla investerare + varje förvaltare/fond i bokstavsordning. Investerarsida: senaste rapport, innehav med vikter, händelser (ny/ökat/minskat/ut), 13F-NT-notering, "lämnar inte längre"-flagga.
 - **Institutionellt stöd** (2026-11-24, ersätter flikarna Konsensus, Flöde, Mest ägda, Ackumulering, Nya köp, Ökade innehav, Övertygelse, Tidiga signaler): en lista där varje aktie får poäng 0–100 = **Bredd** 0–30 (ägare bland de 24 förvaltarna, största portföljvikt, fler/färre ägare än förra kvartalet) + **Flöde** 0–50 (ny +1, ökat +0,5–1, minskat −0,4–1, ut −1, viktat med portföljvikten; ARK ±0,4; insiders sälj högst −1; 25 = neutralt) + **Färska signaler** 0–20 (insiderköp – ≥ 5 Mkr eller ledningen väger mest – och 13D/13G, halveras på 60 dagar). Raden visar förklaring ("7 äger · 4 ökar · 1 ny · insiderköp"), taggar AKTIVIST / BRETT ÄGD (≥ 8 ägare) / LÅG BEVAKNING, ålder på senaste händelsen och pil ▲▼ mot placeringen för en vecka sedan (räknad i appen ur händelsernas datum); utfälld: poängdelarna, alla händelser med uppskattad 13F-inköpskurs, ägarna. Övriga flikar: **Små och medelstora** (samma lista, börsvärde < 50 mdr kr), **Säljs mest** (svagast flöde först), **Aktivister** (13D), **Stora insiderköp** (≥ 5 Mkr eller ledningen, märkt ÄGS/TOPP 20/LEDNING), **Sektorer** (förvaltarnas köp/sälj per sektor, utfällbara), **Sektorstyrka** (kursstyrka per sektor). Tickern öppnar aktiens huvudsida.
-- **Förvaltare att skugga**: redigerbar lista (`radar_watch.json`), "Kör radarn nu". Info-ark förklarar källor och eftersläpning.
+- **Förvaltare att skugga**: redigerbar lista (`radar_watch.json`), "Kör radarn nu"; SEC-förvaltare (namn + nyckelord) eller **svensk fond** (del av fondnamnet hos FI – källan FI-rapport, väger som 13F). Info-ark förklarar källor och eftersläpning.
 - Radarn är information. Som avgörare inom topp 20 testas den tidigast 2027 (kräver ett års egen logg).
 
 ### Nyheter
