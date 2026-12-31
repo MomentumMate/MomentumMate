@@ -10,3 +10,4 @@ En rad per körning: ISO-tid · antal ärenden lästa · vad som gjordes per är
 2026-12-30T18:28:19Z · 1 · #10 (fråga + text, wish): svar om att håll/sälj läser 12-1 och SMA200 enligt SPEC § 6 (Clenow styr bara rankning/köp); Mate · Just nu visar nu skälet för förslagsradernas SÄLJ/ÖKA först – gren pl/10, app 2026-12-30-f, paritetstest grönt, main fast-forwardad och pushad, etikett driftsatt, ärendet stängt
 2026-12-31T06:28:08Z · 1 ärende läst · #11 (önskemål, tolka gröna MOMENTUM SLUT-rader mot röda SÄLJ i Mate · Just nu): orsak hittad – regelraderna fick alltid grön färg (nyckel ABSM/SMA, inte SELL/TRIM) och dubblerades med SÄLJ-raden; byggt på pl/11, app 2026-12-31-a, paritetstest grönt, main fast-forwardad, kvittens med förklaring av § 6, etikett driftsatt, ärendet stängt
 2026-12-31T10:23:28Z · 0 ärenden lästa · inga ärenden
+2026-12-31T14:23Z · 0 ärenden lästa · inga ärenden
