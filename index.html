@@ -448,7 +448,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-31-a";
+const APPV="2026-12-31-b";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -619,8 +619,8 @@ function detail(s,mk,extra="",pre="",flags=""){
   let hold="",sig="";
   if(h&&p){const n=(profileFor(allTotals().tot)||{}).n||20,tw=100/n,inBand=h.w>=tw*.75&&h.w<=tw*1.25;
     hold=SEC("inneh","Innehav","",`${kv("Antal · GAV",`${f(h.h.q,h.h.q%1?2:0)} st · ${f(h.h.c)} ${esc(s.cur)}`)}${kv("Värde",`${kr(h.val)} kr · <span class="${cls(h.ret)}">${sg(h.ret,1)}</span>`)}${kv("Vikt mot mål",`${f(h.w,1)} % · band ${f(tw*.75,2)}–${f(tw*1.25,2)} %`,inBand?"":"dn")}${kv("Köpt",`${dMon(h.h.d)} ${String(h.h.d).slice(0,4)}${rk?` · plats ${rk}`:""}`)}`,null,`data-lp="holdmenu" data-t="${esc(t)}" data-pid="${p.id}"`);
-    const nxt=(()=>{try{return monthCheckWindow(p).nextISO}catch(e){return null}})();
-    sig=SEC("sig","Signaler","",`${kv("Status",SIGL[h.sig.k]||"–",h.sig.k)}${(h.sig.why||[]).slice(0,3).map((w,i)=>kv(i?"":"Orsak",esc(w),w.length>40?"lft":"")).join("")}${kv("Senaste prövning",p.mchk?dMon(p.mchk)+" "+String(p.mchk).slice(0,4):"–")}${nxt?kv("Nästa prövning",dMon(nxt)+" "+String(nxt).slice(0,4)):""}${pre.rule?urgHTML(pre.rule.k):""}`,null,`data-lp="sigmenu" data-t="${esc(t)}" data-pid="${p.id}"`)}
+    const MWc=(()=>{try{return monthCheckWindow(p)}catch(e){return null}})(),nxt=MWc?MWc.nextISO:null,mwOpen=!!(MWc&&MWc.open&&!MWc.done);
+    sig=SEC("sig","Signaler","",`${kv("Status",SIGL[h.sig.k]||"–",h.sig.k)}${(h.sig.why||[]).slice(0,3).map((w,i)=>kv(i?"":"Orsak",esc(w),w.length>40?"lft":"")).join("")}${kv("Senaste prövning",p.mchk?dMon(p.mchk)+" "+String(p.mchk).slice(0,4):"–")}${mwOpen?kv("Prövning",`<span class="or">Fönstret öppet · ${dMon(MWc.dueISO)}</span> – räkna om hela prövningen`):nxt?kv("Nästa prövning",dMon(nxt)+" "+String(nxt).slice(0,4)):""}${pre.rule?urgHTML(pre.rule.k):""}`,null,`data-lp="sigmenu" data-t="${esc(t)}" data-pid="${p.id}"`)}
   // FLAGGOR (SPEC § 12 – information)
   const lv=(s.sr||[]),sup=lv.filter(z=>z.role==="stöd").sort((a,b)=>b.lvl-a.lvl)[0],res=lv.filter(z=>z.role==="motstånd").sort((a,b)=>a.lvl-b.lvl)[0];
   const stl={upp:"Högre toppar och bottnar",ned:"Lägre toppar och bottnar",sidled:"Sidled",kil:"Smalnande intervall",vidgande:"Vidgande svängar"}[s.strc&&s.strc.k];
