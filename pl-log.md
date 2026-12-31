@@ -11,3 +11,4 @@ En rad per körning: ISO-tid · antal ärenden lästa · vad som gjordes per är
 2026-12-31T06:28:08Z · 1 ärende läst · #11 (önskemål, tolka gröna MOMENTUM SLUT-rader mot röda SÄLJ i Mate · Just nu): orsak hittad – regelraderna fick alltid grön färg (nyckel ABSM/SMA, inte SELL/TRIM) och dubblerades med SÄLJ-raden; byggt på pl/11, app 2026-12-31-a, paritetstest grönt, main fast-forwardad, kvittens med förklaring av § 6, etikett driftsatt, ärendet stängt
 2026-12-31T10:23:28Z · 0 ärenden lästa · inga ärenden
 2026-12-31T14:23Z · 0 ärenden lästa · inga ärenden
+2026-12-31T18:23:26Z · 0 ärenden lästa · inga ärenden
