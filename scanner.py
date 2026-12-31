@@ -48,6 +48,7 @@ BENZ = os.getenv("BENZINGA_KEY")
 CHUNK = 60          # tickers per nedladdning
 WORKERS = 5         # parallella anrop för info/nyheter
 NEWS_KEEP = 6
+MIN_DAYS = 5        # minsta kurshistorik för att en aktie ska tas med (nynoterade; poäng 0 tills måtten finns)
 
 # ----------------------------------------------------------------------------------
 # TICKERLISTOR
@@ -1543,7 +1544,10 @@ def earn_react(cd, eds, n=8):
 def build(t, d, intr, info, news, mk0, sent=None, nf=None):
     """Räknar fram en aktiepost. Ren funktion – inget nätverk."""
     d = repair_closes(d.dropna(subset=["Close"]))
-    if len(d) < 61: return None
+    # 2026-12-31 (ägarens beslut, ANT/Anthropic noterad 19 nov): golvet sänkt 61 → MIN_DAYS handelsdagar. En nynoterad aktie
+    # kommer med i universumet (kurs, graf, innehav, sök) men får poäng 0 tills Clenow/SMA finns och är NYNOTERAD enligt
+    # SPEC § 9 tills tolv månaders historik finns – den kan aldrig rankas eller köpas. Appen tolererar null i måtten (nb/sh).
+    if len(d) < MIN_DAYS: return None
     us = is_us(t)
     # 2026-11-23: finns redan en dagsstängning för intradagsdagen (skanning efter börsens stängning) används den officiella
     # stängningen – inte senaste 5-minutersstapeln, som med prepost=True är efterhandelns kurs (fel i ~400 USA-aktier, t.ex. ZS +16 %).
@@ -1556,7 +1560,7 @@ def build(t, d, intr, info, news, mk0, sent=None, nf=None):
         vols = d["Volume"].iloc[:-1]; past = d.iloc[:-1]
     elif intr:
         past = d[d.index.date < intr["day"]]
-        if len(past) < 60: return None
+        if len(past) < MIN_DAYS - 1: return None
         prev = past.iloc[-1]; px = intr["last"]; closes = past["Close"].tolist() + [px]
         cdates = list(past.index) + [pd.Timestamp(intr["day"])]
         opn, pre_high, pre_vol = intr["open"], intr["pre_high"], intr["pre_vol"]
@@ -2438,7 +2442,7 @@ def main():
             if r:
                 r["m"] = uni[t]; recs[t] = r
             else:
-                dropped.append([t, "för kort kurshistorik (under 61 handelsdagar)", uni[t]])
+                dropped.append([t, f"för kort kurshistorik (under {MIN_DAYS} handelsdagar)", uni[t]])
         except Exception as e:
             dropped.append([t, "analysfel: " + str(e)[:60], uni[t]])
             print("Hoppar över", t, "–", e)
@@ -2527,7 +2531,7 @@ def select_light(light_only, ld, uni, mk_by):
     scored = {}
     for t in light_only:
         d = ld.get(t)
-        if d is None or len(d) < 61: continue
+        if d is None or len(d) < MIN_DAYS: continue
         try:
             px = float(d["Close"].iloc[-1]); dv = float((d["Close"] * d["Volume"]).iloc[-20:].mean())
             if px < 1 or dv < LIGHT_MIN_DV: continue
