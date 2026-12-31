@@ -1,10 +1,12 @@
+
 # Aktier som inte fångas av något bevakat index.
 # De hämtas och analyseras EXAKT som alla andra aktier: samma poängmodell,
-# samma rankning, samma signaler. Ingen bonus, inget avdrag.
 # Lägg filen i repots rot. Uppdatera via Portfölj → ⋯ → 📄 Innehav till skannern.
-
-TSM          # Taiwan Semiconductor, ADR i New York – utländskt bolag, saknas i S&P 500
-SMSN.IL      # Samsung Electronics GDS, London – utländskt bolag, saknas i FTSE
+# samma rankning, samma signaler. Ingen bonus, inget avdrag.
+ANT
 CRDO         # Credo Technology
 OKTA         # Okta
+SMSN.IL      # Samsung Electronics GDS, London – utländskt bolag, saknas i FTSE
+TSM          # Taiwan Semiconductor, ADR i New York – utländskt bolag, saknas i S&P 500
+YUBICO.ST
 ZS           # Zscaler
