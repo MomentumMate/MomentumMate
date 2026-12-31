@@ -448,7 +448,7 @@ function dataGate(){
   if(exp&&upd<exp.getTime()-12*3600000)return`Datakontrollen har inte körts sedan ${new Date(upd).toLocaleString("sv-SE")} – den väntades natten till ${exp.toLocaleDateString("sv-SE")}.`;
   return null}
 /* ---------- PORTFÖLJER (sparas i webbläsaren) ---------- */
-const APPV="2026-12-30-f";
+const APPV="2026-12-31-a";
 const LS="mm_portfolios_v1";
 let P=(()=>{try{const j=JSON.parse(localStorage.getItem(LS));if(j&&j.ps)return j}catch(e){}return{ps:[],cur:null,snap:{}}})();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
@@ -1572,8 +1572,11 @@ const nmS=s=>`<b>${esc(s?s.d:"?")}</b>`;
 function insights(){
   const out=[];
   P.ps.forEach(p=>{const c=calc(p);
-    rulesOf(c).forEach(a=>{const s=a.r.s;out.push({id:"rule:"+p.id+a.r.h.t+a.k+Math.round(a.r.ret/5),pr:120,al:1,lab:RLAB[a.k],cls:a.k==="SELL"||a.k==="TRIM"?"dn":"up",txt:`${esc(s?s.d:a.r.h.t)} i ${esc(p.name)}: <b>${RLAB[a.k]}</b> ${a.q} st (ca ${kr(a.amt)} kr). ${esc(a.why)}`,go:"#/portfolio/"+p.id})});
-    c.rows.forEach(r=>{const s=r.s;if(!s)return;const k=r.sig.k,W=r.sig.why||[],why=esc(W[0]);
+    /* Hållregeln bruten i det öppna prövningsfönstret (ruleSignals, § 6): alltid en försäljning av hela innehavet. Etiketten är SÄLJ i rött
+       och skälet (MOMENTUM SLUT = 12-1 ≤ 0, TREND BRUTEN = under SMA200) står i texten (#11 2026-12-31 – raderna var gröna med regelns
+       namn som etikett, vilket såg ut som en köpsignal; nyckeln är ABSM/SMA, aldrig SELL/TRIM). Raden nedan hoppar över samma innehav. */
+    rulesOf(c).forEach(a=>{const s=a.r.s;out.push({id:"rule:"+p.id+a.r.h.t+a.k+Math.round(a.r.ret/5),pr:120,al:1,lab:"SÄLJ",cls:"dn",txt:`${esc(s?s.d:a.r.h.t)} i ${esc(p.name)}: <b>${RLAB[a.k]}</b> – sälj ${a.q} st (ca ${kr(a.amt)} kr). ${esc(a.why).replace(/ – sälj hela innehavet\./,".")}`,go:"#/portfolio/"+p.id})});
+    c.rows.forEach(r=>{const s=r.s;if(!s||r.rule)return;const k=r.sig.k,W=r.sig.why||[],why=esc(W[0]);
       /* Förslagsrader (coreWhy) har tre rader: fakta · plats · skäl. I Mate visas skälet först (#10 2026-12-30) – annars
          ser det ut som om 12-1 styr försäljningen; hållregeln är 12-1 > 0 och kurs > SMA200 (§ 6), Clenow styr bara rankningen. */
       const reason=W.length>2?esc(W.slice(2).join(" ").trim()):"",fact=why.replace(/\.$/,"")+(W[1]?", "+esc(W[1]).toLowerCase().replace(/\.$/,""):"");
@@ -1656,7 +1659,7 @@ function mateSheet(){
   const all=insights(),todo=all.filter(i=>i.al).slice(0,6),info=all.filter(i=>!i.al).slice(0,4);
   const row=i=>`<div class="rrow" ${i.go?`data-go="${i.go}"`:""}><span class="rt ${i.cls||""}" style="width:84px;font-size:11px;letter-spacing:.5px">${i.lab||""}</span><span class="rk" style="white-space:normal;font-size:13px;line-height:1.4">${i.txt}${i.rot?` <span class="lnk" data-act="rot" data-pid="${i.rot.pid}" data-a="${esc(i.rot.a)}" data-b="${esc(i.rot.b)}">Omfördela</span>`:""}</span>${i.go?`<span class="chev">${IC.r}</span>`:""}</div>`;
   sheet(`${head}${tabs}
-  <div class="cs"><div class="csh" style="cursor:default"><h3>Att göra</h3><span class="csr">${todo.length?todo.length+" punkter":"inget just nu"}</span></div><div class="csb">${todo.length?todo.map(row).join(""):'<div class="k mu" style="font-size:13px">Inga signaler eller dataproblem i portföljerna.</div>'}</div></div>
+  <div class="cs"><div class="csh" style="cursor:default"><h3>Att göra</h3><span class="csr">${todo.length?todo.length+" punkter":"inget just nu"}</span></div><div class="csb">${todo.length?todo.map(row).join(""):'<div class="k mu" style="font-size:13px">Inga signaler eller dataproblem i portföljerna.</div>'}${todo.some(i=>i.lab==="SÄLJ")?'<div class="mu" style="font-size:11.5px;line-height:1.4;padding-top:8px;border-top:1px solid var(--bd)">SÄLJ = hållregeln bruten vid månadsprövningen (SPEC § 6): ett innehav behålls bara om <b>både</b> 12-1 &gt; 0 och kursen ligger över SMA200. Bryts ett av villkoren säljs hela innehavet – rankningsplats och det andra villkoret ändrar inget.</div>':""}</div></div>
   ${info.length?`<div class="cs"><div class="csh" style="cursor:default"><h3>Läget</h3></div><div class="csb">${info.map(row).join("")}</div></div>`:""}
   <div class="cs"><div class="csh" style="cursor:default"><h3>Fråga Mate</h3></div><div class="csb">
   <div class="chips scrollx" style="margin-bottom:10px">${[["Signaler","signaler"],["Min portfölj","min portfolj"],["Daghandel","daghandel"],["Momentum","momentum"],["Value","varde"],["Marknadsläge","marknad"]].map(x=>`<span class="chip" data-act="mq" data-q="${x[1]}">${x[0]}</span>`).join("")}</div>
