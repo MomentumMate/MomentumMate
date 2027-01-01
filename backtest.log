@@ -1,0 +1,245 @@
+  OMXS: 110 aktier
+  EODHD: planen omfattar inte fundamentaldata (403) – indexlistor, namn och nyckeltal hämtas från andra källor
+  SP500: 503 aktier
+Varning: Nasdaq API misslyckades (försök 1): HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=45)
+Varning: Nasdaq API misslyckades (försök 2): HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=45)
+  Nasdaq-100 från egen listfil (101)
+  NASDAQ: 102 aktier
+  DOW: 30 aktier
+  OMXC: 27 aktier
+  OSE: 31 aktier
+  OMXH: 17 aktier
+  DAX: 48 aktier
+  CAC: 43 aktier
+  FTSE: 68 aktier
+  AEX: 23 aktier
+  SMI: 18 aktier
+  IBEX: 20 aktier
+  MIB: 20 aktier
+  SP400: 400 aktier
+  SP600: 602 aktier
+  STOXX600: 589 tickers med börssuffix
+  STOXX600: 589 aktier
+  ADR: 84 aktier
+  SMSN: 2 aktier
+Universum: 2297 aktier – Europa/övrigt 497, Norden 203, USA 1597
+Hämtar 2297 aktier 2015-11-28 → 2027-01-01 …
+  Datakälla: EODHD (nyckel hittad), Yahoo som reserv
+  EODHD 200/2297
+  EODHD 400/2297
+  EODHD 600/2297
+  EODHD 800/2297
+  EODHD 1000/2297
+  EODHD 1200/2297
+  EODHD 1400/2297
+  EODHD 1600/2297
+  EODHD 1800/2297
+  EODHD 2000/2297
+  EODHD 2200/2297
+  EODHD gav 2255 av 2297 – 42 hämtas från Yahoo
+  1–42 av 42 …
+  FELKURSFILTER: 4 aktier bortfiltrerade (felet består):
+    ABVX.PA        2025-07-23 +510 %, kommer inte tillbaka inom 5 dagar
+    CLSK           2018-09-19 +387 %, kommer inte tillbaka inom 5 dagar
+    IVT            2021-08-06 -90 %, kommer inte tillbaka inom 5 dagar
+    QLINEA.ST      2025-02-21 -82 %, kommer inte tillbaka inom 5 dagar
+  2293 aktier med data, 3114 handelsdagar
+Nedladdat: Europa/övrigt 496, Norden 202, USA 1595
+
+=== JÄMFÖRELSE: likaviktat snitt av universumet (INTE ett riktigt index) ===
+   slutkapital       6.563
+   CAGR_%            18.29
+   volatilitet_%     17.5
+   Sharpe            1.05
+   max_nedgång_%     -39.3
+   Calmar            0.47
+   affärer           0
+   köp               0
+   köp_per_år        0.0
+   innehavstid_dagar None
+   längsta_innehav_dagarNone
+   utgångar          {}
+
+=== Grundfall (12-1, vol-just, band 10/20, stopp 12 %) ===
+   slutkapital       5.791
+   CAGR_%            16.99
+   volatilitet_%     33.7
+   Sharpe            0.5
+   max_nedgång_%     -56.6
+   Calmar            0.3
+   affärer           2666
+   köp               1338
+   köp_per_år        119.5
+   innehavstid_dagar 21
+   längsta_innehav_dagar241
+   utgångar          {'stop': 966, 'band': 360}
+
+=== Utan volatilitetsjustering ===
+   slutkapital       14.673
+   CAGR_%            27.11
+   volatilitet_%     36.1
+   Sharpe            0.75
+   max_nedgång_%     -56.0
+   Calmar            0.48
+   affärer           2674
+   köp               1342
+   köp_per_år        119.8
+   innehavstid_dagar 21
+   längsta_innehav_dagar246
+   utgångar          {'stop': 1074, 'band': 255}
+
+=== 6-1 i stället för 12-1 ===
+   slutkapital       8.398
+   CAGR_%            20.95
+   volatilitet_%     34.3
+   Sharpe            0.61
+   max_nedgång_%     -51.3
+   Calmar            0.41
+   affärer           2692
+   köp               1351
+   köp_per_år        120.6
+   innehavstid_dagar 28
+   längsta_innehav_dagar186
+   utgångar          {'stop': 713, 'band': 623}
+
+=== 3 mån utan skip (gamla modellen) ===
+   slutkapital       3.849
+   CAGR_%            12.81
+   volatilitet_%     27.2
+   Sharpe            0.47
+   max_nedgång_%     -42.6
+   Calmar            0.3
+   affärer           2640
+   köp               1325
+   köp_per_år        118.3
+   innehavstid_dagar 29
+   längsta_innehav_dagar148
+   utgångar          {'stop': 593, 'band': 718}
+
+=== Inget band (sälj utanför topp 10) ===
+   slutkapital       5.8
+   CAGR_%            17.01
+   volatilitet_%     34.4
+   Sharpe            0.49
+   max_nedgång_%     -61.7
+   Calmar            0.28
+   affärer           3002
+   köp               1506
+   köp_per_år        134.5
+   innehavstid_dagar 21
+   längsta_innehav_dagar211
+   utgångar          {'stop': 969, 'band': 526}
+
+=== Vitt band (sälj under plats 30) ===
+   slutkapital       5.556
+   CAGR_%            16.56
+   volatilitet_%     33.2
+   Sharpe            0.5
+   max_nedgång_%     -56.8
+   Calmar            0.29
+   affärer           2566
+   köp               1288
+   köp_per_år        115.0
+   innehavstid_dagar 21
+   längsta_innehav_dagar241
+   utgångar          {'stop': 960, 'band': 316}
+
+=== Stopp 7 % ===
+   slutkapital       6.44
+   CAGR_%            18.11
+   volatilitet_%     33.6
+   Sharpe            0.54
+   max_nedgång_%     -61.0
+   Calmar            0.3
+   affärer           4624
+   köp               2317
+   köp_per_år        206.9
+   innehavstid_dagar 11
+   längsta_innehav_dagar199
+   utgångar          {'stop': 2031, 'band': 274}
+
+=== Stopp 20 % ===
+   slutkapital       12.859
+   CAGR_%            25.63
+   volatilitet_%     34.1
+   Sharpe            0.75
+   max_nedgång_%     -56.3
+   Calmar            0.46
+   affärer           1690
+   köp               850
+   köp_per_år        75.9
+   innehavstid_dagar 31
+   längsta_innehav_dagar273
+   utgångar          {'stop': 363, 'band': 475}
+
+=== Utan stopp ===
+   slutkapital       15.29
+   CAGR_%            27.58
+   volatilitet_%     36.7
+   Sharpe            0.75
+   max_nedgång_%     -53.5
+   Calmar            0.52
+   affärer           1232
+   köp               621
+   köp_per_år        55.4
+   innehavstid_dagar 32
+   längsta_innehav_dagar302
+   utgångar          {'band': 611}
+
+=== Utan trendfilter (SMA200) ===
+   slutkapital       5.849
+   CAGR_%            17.09
+   volatilitet_%     33.8
+   Sharpe            0.51
+   max_nedgång_%     -56.6
+   Calmar            0.3
+   affärer           2666
+   köp               1338
+   köp_per_år        119.5
+   innehavstid_dagar 21
+   längsta_innehav_dagar241
+   utgångar          {'stop': 966, 'band': 360}
+
+=== 20 innehav ===
+   slutkapital       5.016
+   CAGR_%            15.5
+   volatilitet_%     27.9
+   Sharpe            0.56
+   max_nedgång_%     -50.3
+   Calmar            0.31
+   affärer           4752
+   köp               2386
+   köp_per_år        213.0
+   innehavstid_dagar 24
+   längsta_innehav_dagar246
+   utgångar          {'stop': 1616, 'band': 743}
+
+=== 5 innehav ===
+   slutkapital       6.988
+   CAGR_%            18.97
+   volatilitet_%     41.6
+   Sharpe            0.46
+   max_nedgång_%     -59.6
+   Calmar            0.32
+   affärer           1489
+   köp               747
+   köp_per_år        66.7
+   innehavstid_dagar 20
+   längsta_innehav_dagar168
+   utgångar          {'stop': 556, 'band': 185}
+
+=== Högt courtage (50 bp) ===
+   slutkapital       5.791
+   CAGR_%            16.99
+   volatilitet_%     33.7
+   Sharpe            0.5
+   max_nedgång_%     -56.6
+   Calmar            0.3
+   affärer           2666
+   köp               1338
+   köp_per_år        119.5
+   innehavstid_dagar 21
+   längsta_innehav_dagar241
+   utgångar          {'stop': 966, 'band': 360}
+
+Skrev backtest.json
