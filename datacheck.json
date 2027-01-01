@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-31T06:13:03Z",
+"updated": "2027-01-01T07:20:11Z",
 "status": "warn",
 "red": [],
 "markets": {
@@ -11,13 +11,13 @@
 },
 "USA": {
 "antal": 1597,
-"senaste": "2026-12-30",
+"senaste": "2026-12-31",
 "tysta": 6,
 "flaggade": 9
 },
 "Europa": {
 "antal": 497,
-"senaste": "2026-12-30",
+"senaste": "2026-12-31",
 "tysta": 2,
 "flaggade": 3
 }
@@ -72,73 +72,73 @@
 "har": 70,
 "antal": 71,
 "kalla": "2026-12-30",
-"skanning": "2026-12-31T02:04Z"
+"skanning": "2027-01-01T04:12Z"
 },
 "USA": {
-"har": 1591,
-"antal": 1599,
-"kalla": "2026-12-30",
-"skanning": "2026-12-31T02:04Z"
+"har": 1593,
+"antal": 1601,
+"kalla": "2026-12-31",
+"skanning": "2027-01-01T04:12Z"
 },
 "Europa .MI": {
 "har": 41,
 "antal": 41,
-"kalla": "2026-12-29",
-"skanning": "2026-12-31T02:04Z"
+"kalla": "2026-12-30",
+"skanning": "2027-01-01T04:12Z"
 },
 "Europa .L": {
 "har": 131,
 "antal": 132,
-"kalla": "2026-12-30",
-"skanning": "2026-12-31T02:04Z"
+"kalla": "2026-12-31",
+"skanning": "2027-01-01T04:12Z"
 },
 "Norden .ST": {
-"har": 119,
-"antal": 121,
+"har": 122,
+"antal": 122,
 "kalla": "2026-12-30",
-"skanning": "2026-12-31T02:04Z"
+"skanning": "2027-01-01T04:12Z"
 },
 "Europa .AS": {
 "har": 32,
 "antal": 32,
-"kalla": "2026-12-30",
-"skanning": "2026-12-31T02:04Z"
+"kalla": "2026-12-31",
+"skanning": "2027-01-01T04:12Z"
 },
 "Europa .SW": {
 "har": 62,
 "antal": 62,
 "kalla": "2026-12-30",
-"skanning": "2026-12-31T02:04Z"
+"skanning": "2027-01-01T04:12Z"
 },
 "Europa .PA": {
 "har": 73,
 "antal": 73,
-"kalla": "2026-12-30",
-"skanning": "2026-12-31T02:04Z"
+"kalla": "2026-12-31",
+"skanning": "2027-01-01T04:12Z"
 },
 "Europa .MC": {
 "har": 28,
 "antal": 28,
-"kalla": "2026-12-30",
-"skanning": "2026-12-31T02:04Z"
+"kalla": "2026-12-31",
+"skanning": "2027-01-01T04:12Z"
 },
 "Norden .OL": {
 "har": 34,
 "antal": 34,
 "kalla": "2026-12-30",
-"skanning": "2026-12-31T02:04Z"
+"skanning": "2027-01-01T04:12Z"
 },
 "Norden .CO": {
 "har": 30,
 "antal": 30,
 "kalla": "2026-12-30",
-"skanning": "2026-12-31T02:04Z"
+"skanning": "2027-01-01T04:12Z"
 },
 "Norden .HE": {
 "har": 20,
 "antal": 20,
 "kalla": "2026-12-30",
-"skanning": "2026-12-31T02:04Z"
+"skanning": "2027-01-01T04:12Z"
 }
 },
 "sources": {
