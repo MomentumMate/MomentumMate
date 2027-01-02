@@ -1,14 +1,14 @@
-# Datakontroll 2027-01-01T07:20:11Z – WARN
+# Datakontroll 2027-01-02T06:15:49Z – WARN
 
 
 | Marknad | Aktier | Senaste stängning | Tysta | Flaggade |
 |---|---|---|---|---|
 | Norden | 203 | 2026-12-30 | 0 | 0 |
 | USA | 1597 | 2026-12-31 | 6 | 9 |
-| Europa | 497 | 2026-12-31 | 2 | 3 |
+| Europa | 497 | 2026-12-31 | 1 | 3 |
 
 **Flaggade aktier (12):**
-- 1COV.DE: tyst sedan 2026-11-11
+- 1COV.DE: ingen kursdata (tom serie)
 - DV: tyst sedan 2026-11-27
 - HZO: tyst sedan 2026-11-30
 - IRDM: tyst sedan 2026-12-17
